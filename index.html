@@ -71,7 +71,9 @@ th{background:#5b5bf0;color:#fff}
 @media(max-width:680px){.ipo-flow{flex-direction:column;gap:6px}.ipo-arrow{transform:rotate(90deg);padding:2px 0}}
 ol{padding-left:22px}li{margin:6px 0}
 .tip{background:var(--hi);color:#14213d;padding:10px 14px;border-radius:8px;margin-top:14px}
-.back{margin-bottom:6px}.muted{color:var(--mute)}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;box-shadow:0 3px 10px rgba(20,33,61,.06);transition:border-color .15s,color .15s,transform .15s}
+.back:hover{border-color:var(--acc);color:var(--acc);transform:translateX(-2px)}
+.muted{color:var(--mute)}
 footer{text-align:center;color:var(--mute);padding:20px 16px 40px;font-size:14px}
 #bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#5b5bf0,#ff7a59,#12b886);z-index:20}
 .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -1483,7 +1485,10 @@ function learnView(){
    </div>
 
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap">
-     <button class="sm-btn" ${ptIdx===0?"disabled":""} onclick="ptIdx--;learnView();scrollTo(0,0)">← Previous Point</button>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+       <button class="sm-btn" onclick="go('projects')">← Modules</button>
+       <button class="sm-btn" ${ptIdx===0?"disabled":""} onclick="ptIdx--;learnView();scrollTo(0,0)">← Previous Point</button>
+     </div>
      ${ptIdx<m.points.length-1
        ?`<button class="sm-btn p" onclick="ptIdx++;learnView();scrollTo(0,0)">Next Point ➔</button>`
        :`<button class="sm-btn t" onclick="go('test','${m.id}')">Finish &amp; Take Full Test ➔</button>`}
