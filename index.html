@@ -32,8 +32,8 @@ main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
 .big:not(.p){box-shadow:0 6px 18px rgba(0,0,0,.1)}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
 .stats span{font-size:13px;background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px;color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(20,33,61,.07);transition:transform .15s,box-shadow .15s}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 4px 14px rgba(20,33,61,.07);transition:transform .15s,box-shadow .15s}
 .box:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,33,61,.14)}
 .box h3{font-size:18px}.box p{margin:0;color:var(--mute)}
 .search{width:100%;font:inherit;padding:14px 18px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,33,61,.08);background:var(--card);color:var(--ink);margin:6px 0 16px}
@@ -46,7 +46,7 @@ main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
 .tabs button{font:inherit;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer}
 .tabs button.on{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;border-color:transparent}
-.win{background:var(--code);border-radius:14px;box-shadow:0 20px 50px rgba(60,50,160,.35);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.win{background:var(--code);border-radius:14px;box-shadow:0 20px 50px rgba(60,50,160,.35);overflow:hidden;border:1px solid rgba(255,255,255,.08);margin:12px 0}
 .win .bar{display:flex;gap:7px;align-items:center;padding:11px 16px;background:rgba(255,255,255,.06)}
 .win .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}
 .win .bar i:nth-child(2){background:#ffbd2e}.win .bar i:nth-child(3){background:#27c93f}
@@ -56,7 +56,7 @@ main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
 pre{background:var(--code);color:var(--codeink);padding:16px 20px;margin:0;overflow-x:auto;font-size:14.5px;line-height:1.65;tab-size:4}
 .k{color:#c792ea}.s{color:#c3e88d}.n{color:#f78c6c}.c{color:#7f8aa3;font-style:italic}.fn{color:#82aaff}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:var(--card)}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:15px}
 th{background:#5b5bf0;color:#fff}
 .ipo-flow{display:flex;align-items:stretch;gap:12px;margin:12px 0;flex-wrap:wrap}
@@ -96,9 +96,45 @@ footer{text-align:center;color:var(--mute);padding:20px 16px 40px;font-size:14px
 .h i{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font:700 clamp(7px,2.2vw,24px)/1 'JetBrains Mono',ui-monospace,monospace;font-style:normal;color:inherit;user-select:none}
 .h.t i{top:0}.h.b i{bottom:0}
 .f,.g{visibility:hidden}.on .f,.on .g{visibility:visible}
+
+/* Interactive Learning, Progress Dashboard & Assessment Styles */
+.dash-card{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 22px;margin:16px 0 24px;box-shadow:0 10px 28px rgba(47,91,234,.1)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.dash-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dash-stat b{display:block;font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--acc)}
+.dash-stat span{font-size:13px;color:var(--mute)}
+.mod-card{display:flex;flex-direction:column;justify-content:space-between;border-top:5px solid var(--c,#5b5bf0)}
+.badge{display:inline-block;font:600 12px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:999px;background:rgba(91,91,240,.14);color:var(--acc);margin-bottom:8px}
+.badge.ok{background:rgba(18,184,148,.16);color:#12b886}
+.mod-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sm-btn{font:600 14px 'Bricolage Grotesque',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:10px;cursor:pointer;transition:transform .15s,background .15s}
+.sm-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--ink)}
+.sm-btn:disabled{opacity:.45;cursor:not-allowed}
+.sm-btn.p{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;border:0}
+.sm-btn.t{background:rgba(18,184,148,.14);color:#12b886;border-color:rgba(18,184,148,.35)}
+.stepper-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.step-pill{font:600 13px 'JetBrains Mono',monospace;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;transition:all .15s}
+.step-pill.cur{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;border-color:transparent}
+.step-pill.done{border-color:#12b886;color:#12b886}
+.obj-box{background:rgba(91,91,240,.08);border-left:4px solid #5b5bf0;padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0 18px}
+.think-box{background:rgba(255,122,89,.1);border-left:4px solid #ff7a59;padding:14px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.point-quiz{background:var(--bg);border:2px solid var(--acc);border-radius:14px;padding:18px;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:10px;margin:7px 0;cursor:pointer;transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateX(3px)}
+.opt.sel{border-color:var(--acc);background:rgba(91,91,240,.14);font-weight:600}
+.opt.ok{border-color:#12b886;background:rgba(18,184,148,.18);color:var(--ink);font-weight:600}
+.opt.bad{border-color:#fa5252;background:rgba(250,82,82,.18);color:var(--ink)}
+.fb{font-size:14.5px;margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(18,184,148,.12);border-left:3px solid #12b886}
+.fb.err{background:rgba(250,82,82,.12);border-left-color:#fa5252}
+.score-banner{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;padding:20px 22px;border-radius:16px;margin:18px 0}
+.test-hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:12px 16px;border-radius:12px;margin:14px 0}
+.pbar{width:100%;height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#5b5bf0,#12b886);transition:width .3s}
+.q-block{padding:14px 0;border-bottom:1px solid var(--line)}
+.q-block:last-of-type{border-bottom:0}
 </style></head><body>
 <div id="bar"></div><header><span class="logo" onclick="go('home')">My Python Programs</span>
-<nav><button data-v="home">Home</button><button data-v="syllabus">Syllabus questions</button><button data-v="projects">Projects</button></nav></header>
+<nav><button data-v="home">Home</button><button data-v="syllabus">Syllabus questions</button><button data-v="projects">Learn &amp; Test</button></nav></header>
 <main id="app"></main><footer>Built with Python practice and curiosity 🐍</footer>
 <script>
 const PROGRAMS=[
@@ -646,9 +682,584 @@ algo:["Start","Initialize num_list and empty lists unique and repeat","Method 1:
 dry:{inp:"num_list = [1, 1, 2, 2, 3, 4, 5, ...]",rows:[["i = 1 (first)","unique = [1]"],["i = 1 (second)","already in unique -> repeat = [1]"],["After full loop","unique = [1, 2, 3, 4, 5, 7, 8]"],["repeat","[1, 2, 3, 4, 5]"],["Method 2: sorted(set(num_list))","[1, 2, 3, 4, 5, 7, 8]"]]},
 exp:"Method 1 preserves the exact order in which items first appeared by checking 'if i not in unique:' before appending. Method 2 is a fast one-liner using set()—since sets automatically discard duplicates—wrapped in sorted() to return an ordered list.",tip:""}
 ];
-const PROJECTS=[
-{title:"Your first project goes here",desc:"Add a block to the PROJECTS list at the top of the script: a title, a short description and its code. It will show up on this page.",tech:"Python"}
+
+/* ===== STEP-BY-STEP BEGINNER CURRICULUM (ZERO TO FLUENT, UNIVERSAL FOR ALL STUDENTS) ===== */
+const MODULES=[
+{
+  id:"M1",
+  unit:"Module 1 • Absolute Zero",
+  title:"What is a Program & What is Python?",
+  objective:"Start from scratch: understand how computers follow instructions, why programming languages exist, and where Python fits.",
+  outcomes:[
+    "Define a computer program and a programming language in plain English",
+    "Compare Machine, Assembly, High-Level, and Scripting languages",
+    "Apply the Problem → Logic (IPO) → Code → Result workflow"
+  ],
+  points:[
+    {
+      title:"Can a Computer Think? What is a Computer Program?",
+      idea:"A computer cannot think on its own—it follows exact step-by-step instructions written by humans. A computer program is simply a collection of instructions executed by a computer to perform a specific task (like calculating grades, guiding GPS routes, or checking an ATM balance).",
+      flow:"Human Idea  ➔  Programming Language  ➔  Processor (0s & 1s)  ➔  Result",
+      engTitle:"The Universal IPO Model",
+      engDesc:"Every program follows three stages: Input (data received), Process (calculations/logic), and Output (final result displayed).",
+      code:`# A complete 3-line Python program (Input -> Process -> Output)
+voltage = 12
+current = 2
+print("Electrical Power (Watts):", voltage * current)`,
+      thinkQ:"Does learning Python syntax alone automatically make someone a good problem solver?",
+      thinkA:"No! First solve the problem logically on paper (Problem → Logic), then use Python as a tool to express that solution.",
+      quiz:{
+        q:"What is a computer program?",
+        opts:["A physical hardware chip inside the CPU","A collection of instructions executed by a computer to perform a specific task","An internet browser","A binary cable"],
+        ans:1,
+        why:"A program is an ordered set of instructions that tells the computer how to solve a problem."
+      }
+    },
+    {
+      title:"Evolution of Programming Languages (0s & 1s to Python)",
+      idea:"Processors only understand binary (0s and 1s). Writing large software in binary is nearly impossible for humans to read or debug, so languages evolved toward human-readable syntax.",
+      table:[
+        ["Language Level","How It Looks","Translator Needed","Human Readability"],
+        ["Machine Language","01100010 10101010","None (Direct CPU)","Very Low (Hardware-dependent)"],
+        ["Assembly Language","ADD 5, 6 (Mnemonics)","Assembler","Low-Moderate"],
+        ["High-Level (C, Java, Python)","print('Hello')","Compiler or Interpreter","High (Beginner friendly)"],
+        ["Scripting (Python, JS)","Sequential scripts","Interpreter / Runtime","High (Great for automation)"]
+      ],
+      engTitle:"Assembler vs Compiler vs Interpreter",
+      engDesc:"An Assembler translates Assembly mnemonics. A Compiler translates an entire High-Level program at once, while an Interpreter executes code line-by-line.",
+      code:`# Instead of writing binary 01100010, we write readable Python:
+print("Hello, World!")`,
+      thinkQ:"Why don't beginners start by learning Machine Language (binary) first?",
+      thinkA:"Binary is tied to specific processor hardware and makes reading, debugging, and building real-world logic far too difficult.",
+      quiz:{
+        q:"What translates Assembly mnemonics (like ADD 5, 6) into machine-level binary?",
+        opts:["Interpreter","Compiler","Assembler","Operating System"],
+        ans:2,
+        why:"An Assembler converts assembly mnemonics into binary machine code."
+      }
+    },
+    {
+      title:"What is Python & Why Start Here?",
+      idea:"Created by Guido van Rossum in 1991, Python is a free, high-level, interpreted programming language designed around readability, simplicity, and productivity. It runs across Windows, macOS, and Linux.",
+      engTitle:"Where Python Is Used Everywhere",
+      engDesc:"Students and engineers across all branches use Python for calculations, automation scripts, data analysis, web apps, robotics, and Artificial Intelligence.",
+      code:`# Python reads almost like plain English:
+for step in range(1, 4):
+    print(f"Step {step}: Ready to code!")`,
+      thinkQ:"What happens when you change the text inside print('...') and run the program again?",
+      thinkA:"The computer follows your updated instruction and displays the new output immediately—proving that computers strictly obey the instructions we write.",
+      quiz:{
+        q:"Python is best classified as which type of language?",
+        opts:["Low-level binary machine code","High-level, interpreted programming language","Assembly mnemonic language","Database query hardware"],
+        ans:1,
+        why:"Python is a high-level language executed via an interpreter, prioritizing human readability."
+      }
+    }
+  ],
+  takeaways:[
+    "A computer program is a set of instructions; logic (IPO) always comes before syntax.",
+    "Languages evolved from Machine (0s/1s) → Assembly → High-Level → Scripting.",
+    "Python is cross-platform, readable, and used across AI, data science, web, and automation."
+  ],
+  test:[
+    {q:"Which language level directly uses binary 0s and 1s?",opts:["Assembly Language","Machine Language","High-Level Language","Scripting Language"],ans:1,why:"Machine language consists of binary instructions directly understood by the processor."},
+    {q:"Assembly language uses symbolic codes called:",opts:["Flowcharts","Mnemonics","Bytecode","Tags"],ans:1,why:"Assembly replaces binary with short mnemonics like ADD or MOV."},
+    {q:"What converts assembly language into machine language?",opts:["Compiler","Interpreter","Assembler","Debugger"],ans:2,why:"An assembler translates assembly instructions into machine code."},
+    {q:"Which sequence represents the right problem-solving workflow?",opts:["Code → Problem → Logic","Problem → Logic → Code → Result","Syntax → Hardware → Output","Result → Code → Problem"],ans:1,why:"Understand the problem and design the logic first, then write and test the code."},
+    {q:"Who created Python (first released in 1991)?",opts:["Dennis Ritchie","Guido van Rossum","James Gosling","Bjarne Stroustrup"],ans:1,why:"Guido van Rossum created Python with an emphasis on code readability."}
+  ]
+},
+{
+  id:"M2",
+  unit:"Module 2 • Syntax & Interaction",
+  title:"Identifiers, Variables, Indentation & User I/O",
+  objective:"Write clean, bug-free Python code using valid variable names, indentation, comments, input(), print(), and f-strings.",
+  outcomes:[
+    "Distinguish valid and invalid Python identifiers and reserved keywords",
+    "Structure code blocks properly using mandatory indentation",
+    "Create interactive IPO programs using input(), type conversion, and f-strings"
+  ],
+  points:[
+    {
+      title:"Identifiers, Reserved Keywords & Variables",
+      idea:"A variable is a named container that stores data in memory. The name you give it is an identifier. Identifiers must start with a letter or underscore (_), never a digit, cannot contain spaces or hyphens, are case-sensitive, and cannot be reserved keywords (like if, else, for, while, True).",
+      table:[
+        ["Identifier","Valid?","Why?"],
+        ["student_name / _marks","✅ Valid","Starts with a letter or underscore"],
+        ["student1","✅ Valid","Digits are allowed after the first character"],
+        ["1student","❌ Invalid","Cannot begin with a digit"],
+        ["student-name / student name","❌ Invalid","Hyphens and spaces are forbidden"],
+        ["if = 10","❌ Invalid","'if' is a reserved Python keyword"]
+      ],
+      engTitle:"Dynamic Typing",
+      engDesc:"Python automatically figures out the data type (int, float, str, bool) when you assign a value—no manual type declaration needed.",
+      code:`marks = 85              # int
+student_name = "Aarav"  # str
+Marks = 92              # Different variable (case-sensitive!)`,
+      thinkQ:"Are `Student_Name = 'A'` and `student_name = 'B'` the same variable in Python?",
+      thinkA:"No. Python is strictly case-sensitive, so `Student_Name` and `student_name` are two completely separate variables.",
+      quiz:{
+        q:"Which of the following is a VALID Python identifier?",
+        opts:["2marks","student-name","_total_marks","student name"],
+        ans:2,
+        why:"_total_marks starts with an underscore and contains only valid characters."
+      }
+    },
+    {
+      title:"Comments & Mandatory Indentation",
+      idea:"Comments start with `#` and explain code to human readers (Python ignores them). Indentation (4 leading spaces) defines which lines belong inside an `if`, `elif`, `else`, or loop block.",
+      engTitle:"Debugging Common Beginner Mistakes",
+      engDesc:"Forgetting a comma inside print() causes a SyntaxError, and forgetting spaces after a colon (`:`) causes an IndentationError.",
+      code:`# Comments explain logic; indentation defines blocks
+marks = 85
+if marks >= 40:
+    print("Pass")
+    print("Well done!")`,
+      thinkQ:"What happens if `print('Pass')` under `if marks >= 40:` is not indented?",
+      thinkA:"Python immediately raises an IndentationError because every statement ending with `:` requires an indented block beneath it.",
+      quiz:{
+        q:"Why is indentation required in Python?",
+        opts:["To make files look pretty","To define the structure of code blocks","To convert text to numbers","To compress memory"],
+        ans:1,
+        why:"Python uses indentation instead of curly braces `{}` to group statements into blocks."
+      }
+    },
+    {
+      title:"Interactive Programs: input(), print() & f-Strings",
+      idea:"`input()` pauses the program to read data typed by the user and ALWAYS returns a string (`str`). Wrap it in `int()` or `float()` for math, and format output cleanly with f-strings: `f\"Text {variable}\"`.",
+      flow:"input() [str]  ➔  int() / float()  ➔  Calculation  ➔  print(f\"...\")",
+      engTitle:"Interactive Addition Program",
+      engDesc:"By taking input from the user instead of hardcoding values, the same program works for any inputs.",
+      code:`a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+total = a + b
+print(f"Sum of {a} and {b} is {total}")`,
+      thinkQ:"If a user types `25` into `x = input('Enter: ')` without `int()`, what happens when you run `print(x + x)`?",
+      thinkA:"It prints `'2525'` instead of `50`, because `x` is still a string (`str`), and `+` joins strings together!",
+      quiz:{
+        q:"What does `f\"{name} scored {marks}\"` do in Python?",
+        opts:["Converts marks to a float","Embeds variable values directly inside readable string output","Creates a single-line comment","Checks equality"],
+        ans:1,
+        why:"f-strings evaluate variables inside `{}` and insert their values into the text."
+      }
+    }
+  ],
+  takeaways:[
+    "Identifiers start with a letter or `_`, are case-sensitive, and cannot be keywords.",
+    "Indentation (4 spaces) defines code blocks in Python; `#` marks comments.",
+    "input() always returns a string (`str`); convert with int() or float() before doing math."
+  ],
+  test:[
+    {q:"Which function accepts input from the user?",opts:["print()","input()","scan()","read()"],ans:1,why:"input() reads user text from standard input."},
+    {q:"What data type does input() always return?",opts:["int","float","str","bool"],ans:2,why:"input() always returns a string (str)."},
+    {q:"Which of these is a reserved keyword in Python?",opts:["marks","total","if","student"],ans:2,why:"'if' is a reserved keyword."},
+    {q:"What error occurs when statements inside an `if` block lack leading spaces?",opts:["ValueError","IndentationError","TypeError","ZeroDivisionError"],ans:1,why:"Python raises an IndentationError when block indentation is missing."},
+    {q:"What is the purpose of `# Calculate area` in a Python script?",opts:["Runs a calculation","Explains code to humans (ignored by Python)","Creates a string variable","Stops execution"],ans:1,why:"Comments document code for human readers and are ignored by the interpreter."}
+  ]
+},
+{
+  id:"M3",
+  unit:"Module 3 • Operators & Modules",
+  title:"Arithmetic, Relational, Logical, Bitwise & Math/Random",
+  objective:"Calculate expressions with proper operator precedence, combine conditions, manipulate bits, and use math & random modules.",
+  outcomes:[
+    "Apply all 7 arithmetic operators (+, -, *, /, //, %, **) and precedence rules",
+    "Combine conditions with relational (==, !=, <, >) and logical (and, or, not) operators",
+    "Use bitwise operators (&, |, ^, <<, >>), math functions, and random.randint()"
+  ],
+  points:[
+    {
+      title:"Arithmetic Operators & Precedence",
+      idea:"Python has 7 arithmetic operators: `+`, `-`, `*`, `/` (always float), `//` (floor division—drops decimals), `%` (modulo—remainder), and `**` (power). Python evaluates `**` first, then `* / // %`, then `+ -`, unless parentheses `()` override the order.",
+      engTitle:"Real-World Example: Electricity Bill Calculator",
+      engDesc:"For 250 units at ₹8/unit, `250 // 100` gives `2` full 100-unit blocks and `250 % 100` gives `50` remaining units.",
+      code:`units, rate = 250, 8
+print("Bill =", units * rate)          # 2000
+print("100-blocks =", units // 100)    # 2
+print("Remainder =", units % 100)      # 50
+print("10 + 5 * 2 =", 10 + 5 * 2)      # 20`,
+      thinkQ:"What does `print((10 + 5) * 2)` output compared to `print(10 + 5 * 2)`?",
+      thinkA:"`(10 + 5) * 2` outputs `30` because parentheses are always evaluated first.",
+      quiz:{
+        q:"What is the result of `17 // 5` in Python?",
+        opts:["3.4","3","2","1"],
+        ans:1,
+        why:"Floor division `//` truncates the decimal part (17 ÷ 5 = 3.4 → 3)."
+      }
+    },
+    {
+      title:"Relational, Logical & Membership Operators",
+      idea:"Relational operators (`==`, `!=`, `>`, `<`, `>=`, `<=`) compare values and return `True` or `False`. Logical operators combine Booleans: `and` (both True), `or` (at least one True), `not` (flips True/False). `in` checks if an item exists in a sequence.",
+      engTitle:"Eligibility & Range Checks",
+      engDesc:"Combine conditions cleanly—Python even supports chained comparisons like `20 <= temp <= 40`.",
+      code:`marks, attendance = 65, 80
+eligible = (marks >= 50) and (attendance >= 75)
+print("Eligible:", eligible)            # True
+
+sensors = ["Temperature", "Pressure"]
+print("Temperature" in sensors)         # True`,
+      thinkQ:"If `x = 10`, what does `print(not(x > 5))` output?",
+      thinkA:"`False` — `x > 5` is `True`, and `not` reverses it to `False`.",
+      quiz:{
+        q:"Which operator checks whether two values are equal?",
+        opts:["=","==","!=","is not"],
+        ans:1,
+        why:"`==` tests equality, whereas single `=` assigns a value to a variable."
+      }
+    },
+    {
+      title:"Bitwise Operators, math & random Modules",
+      idea:"Bitwise operators (`&` AND, `|` OR, `^` XOR, `<<` left shift, `>>` right shift) work on binary bits. The `math` module offers `sqrt()`, `ceil()`, `floor()`, `pi`, and `radians()` (trig functions expect radians!). `random.randint(a, b)` returns a random integer between `a` and `b` inclusive.",
+      engTitle:"Trigonometry & Random Sensor Values",
+      engDesc:"Convert degrees to radians with `math.radians()` before calling `math.sin()`.",
+      code:`import math, random
+
+vertical = 100 * math.sin(math.radians(30))
+print("Vertical Force =", round(vertical, 2))  # 50.0
+print("5 ^ 3 =", 5 ^ 3)                        # 6
+print("Random 1..100 =", random.randint(1, 100))`,
+      thinkQ:"Why do we write `math.radians(30)` inside `math.sin(...)`?",
+      thinkA:"Because Python's trigonometric functions take angles in radians (180° = π radians), not degrees.",
+      quiz:{
+        q:"Which function converts degrees into radians?",
+        opts:["math.degree()","math.radian()","math.radians()","math.convert()"],
+        ans:2,
+        why:"math.radians(deg) converts degrees to radians."
+      }
+    }
+  ],
+  takeaways:[
+    "/ returns a float, // returns floor division, % returns remainder, ** computes powers.",
+    "Operator precedence evaluates () first, then **, then * / // %, then + -, then comparisons, then not/and/or.",
+    "Trig functions in `math` use radians; `random.randint(a, b)` includes both endpoints."
+  ],
+  test:[
+    {q:"Which operator returns the remainder of a division?",opts:["/","//","%","**"],ans:2,why:"`%` is the modulo operator."},
+    {q:"What is the output of `print(10 + 5 * 3)`?",opts:["45","25","18","35"],ans:1,why:"Multiplication runs before addition: 5 * 3 = 15, then 10 + 15 = 25."},
+    {q:"Which operator performs Bitwise XOR?",opts:["&","|","^","~"],ans:2,why:"`^` is Bitwise XOR."},
+    {q:"Which function calculates the square root of a number?",opts:["math.root()","math.sqrt()","math.sq()","math.pow()"],ans:1,why:"math.sqrt(x) computes √x."},
+    {q:"Which operator checks if a value exists inside a sequence?",opts:["is","in","==","&"],ans:1,why:"`in` checks membership in lists, tuples, and strings."}
+  ]
+},
+{
+  id:"M4",
+  unit:"Module 4 • Strings & Slicing",
+  title:"String Indexing, Slicing & String Methods",
+  objective:"Access characters using positive and negative indices, extract substrings with slicing, and transform text with built-in methods.",
+  outcomes:[
+    "Access characters via 0-based positive indexing and -1 negative indexing",
+    "Slice substrings using string[start:end:step] and reverse text with [::-1]",
+    "Use upper(), lower(), strip(), replace(), split(), find(), count(), and len()"
+  ],
+  points:[
+    {
+      title:"String Indexing & Immutability",
+      idea:"Strings are sequences of characters. Positive indexing starts at `0` from the left; negative indexing starts at `-1` from the right. Strings are immutable—existing characters cannot be overwritten in place.",
+      table:[
+        ["Character","P","Y","T","H","O","N"],
+        ["Positive Index","0","1","2","3","4","5"],
+        ["Negative Index","-6","-5","-4","-3","-2","-1"]
+      ],
+      code:`word = "PYTHON"
+print(word[0], word[2])     # P T
+print(word[-1], word[-2])   # N O
+print("Length:", len(word)) # 6`,
+      engTitle:"Why Immutability Matters",
+      engDesc:"Running `word[0] = 'J'` raises a TypeError. To modify text, build a new string using slicing or methods.",
+      thinkQ:"For `word = 'PYTHON'`, what does `word[-2]` return?",
+      thinkA:"`'O'` — index `-1` is `'N'` (the last letter), so `-2` is `'O'`.",
+      quiz:{
+        q:"What is the index of the first character in a Python string?",
+        opts:["1","0","-1","2"],
+        ans:1,
+        why:"Python uses 0-based indexing."
+      }
+    },
+    {
+      title:"String Slicing: [start : end : step]",
+      idea:"Slicing extracts a substring with `string[start:end]`. `start` is included, `end` is excluded. Omitting `start` begins at 0; omitting `end` goes to the end. A negative step `[::-1]` reverses the string.",
+      engTitle:"Practical Example: Extracting an Email Username",
+      engDesc:"Find `@` with `.find('@')` and slice everything before it using `email[:pos]`.",
+      code:`word = "PYTHON"
+print(word[1:4])            # YTH
+print(word[:3], word[3:])   # PYT HON
+print(word[::-1])           # NOHTYP
+
+email = "alex@example.com"
+print("Username:", email[:email.find("@")])  # alex`,
+      thinkQ:"For `name = 'PROGRAM'`, what does `print(name[3:])` output?",
+      thinkA:"`'GRAM'` — index 3 is `'G'`, and omitting the end index continues to the end.",
+      quiz:{
+        q:"What is the output of `text = 'PYTHON'; print(text[1:4])`?",
+        opts:["PYT","YTH","YTHO","THON"],
+        ans:1,
+        why:"Indices 1, 2, and 3 are 'Y', 'T', 'H' (index 4 is excluded)."
+      }
+    },
+    {
+      title:"Common String Methods",
+      idea:"String methods are called with dot notation (`text.method()`) and return a new string or value.",
+      table:[
+        ["Method","What It Does","Example"],
+        [".strip()","Removes leading & trailing spaces","'  hi  '.strip() → 'hi'"],
+        [".upper() / .lower()","Converts to UPPER or lower case","'Py'.upper() → 'PY'"],
+        [".replace(old, new)","Replaces matching text","'C++'.replace('C++', 'Python')"],
+        [".split()","Splits string into a list","'a b c'.split() → ['a', 'b', 'c']"],
+        [".find(sub) / .count(sub)","Returns index / occurrence count","'banana'.count('a') → 3"]
+      ],
+      engTitle:"Cleaning & Splitting User Input",
+      engDesc:"Chaining `.strip()` and `.split()` is the cleanest way to sanitize user input.",
+      code:`raw = "  Python Programming  "
+clean = raw.strip()
+print(clean.upper())                     # PYTHON PROGRAMMING
+print(clean.replace("Python", "Modern")) # Modern Programming
+print(clean.split())                     # ['Python', 'Programming']`,
+      thinkQ:"What does `'Engineers'.count('e')` return?",
+      thinkA:"`2` — lowercase `'e'` appears twice (the capital `'E'` at index 0 is distinct because Python is case-sensitive).",
+      quiz:{
+        q:"Which method removes spaces from both the beginning and end of a string?",
+        opts:[".trim()",".strip()",".clean()",".split()"],
+        ans:1,
+        why:"string.strip() removes leading and trailing whitespace."
+      }
+    }
+  ],
+  takeaways:[
+    "Positive indexing starts at 0; negative indexing starts at -1 from the right.",
+    "Slicing `s[start:end]` includes `start` and excludes `end`; `s[::-1]` reverses a string.",
+    "Strings are immutable; methods like `.strip()`, `.replace()`, and `.split()` return new objects."
+  ],
+  test:[
+    {q:"How do you reverse a string `s` using slicing?",opts:["s.reverse()","s[::-1]","s[-1:0]","s[0:-1]"],ans:1,why:"A step of -1 steps backwards from the end to the start."},
+    {q:"What does `word = 'PYTHON'; print(word[-3:])` output?",opts:["PYT","HON","THO","ON"],ans:1,why:"-3 starts at 'H' and slices to the end ('HON')."},
+    {q:"Which function returns the number of characters in a string?",opts:["length()","size()","len()","count()"],ans:2,why:"len(s) returns the character count."},
+    {q:"Which method divides a sentence into a list of words?",opts:[".slice()",".split()",".divide()",".cut()"],ans:1,why:"s.split() breaks a string into a list."},
+    {q:"What happens if you try `s = 'cat'; s[0] = 'b'`?",opts:["s becomes 'bat'","TypeError (strings are immutable)","s becomes 'bcat'","SyntaxError"],ans:1,why:"Strings cannot be mutated in place."}
+  ]
+},
+{
+  id:"M5",
+  unit:"Module 5 • Flow Control & Loops",
+  title:"Conditionals (if/elif/else) & Loops (for / while)",
+  objective:"Make multi-way decisions and automate repetitive calculations using for loops, range(), while loops, and break.",
+  outcomes:[
+    "Write multi-branch conditions using if, elif, and else",
+    "Control loop sequences with range(start, stop, step)",
+    "Build sentinel loops with while True and exit early using break"
+  ],
+  points:[
+    {
+      title:"Multi-Branch Decisions (if / elif / else)",
+      idea:"Python checks conditions from top to bottom and runs ONLY the first branch that evaluates to `True`. Once a branch runs, all remaining `elif` and `else` blocks are skipped.",
+      engTitle:"Example: Leap Year & Quadratic Discriminant",
+      engDesc:"Combining comparisons with `and`/`or` inside `if / elif / else` handles real-world calendar and math rules cleanly.",
+      code:`y = 2024
+if (y % 4 == 0 and y % 100 != 0) or (y % 400 == 0):
+    print(f"{y} is a leap year")
+else:
+    print(f"{y} is not a leap year")`,
+      thinkQ:"In an `if / elif / else` block, if BOTH the `if` condition and the `elif` condition are True, how many blocks execute?",
+      thinkA:"Only ONE—the first True block (`if`). Python skips the `elif` once a match has already executed.",
+      quiz:{
+        q:"Why was the year 1900 NOT a leap year?",
+        opts:["1900 is odd","1900 % 4 != 0","1900 is divisible by 100 but not by 400","1900 is before 2000"],
+        ans:2,
+        why:"Century years divisible by 100 are only leap years if also divisible by 400."
+      }
+    },
+    {
+      title:"for Loops & range(start, stop, step)",
+      idea:"A `for` loop repeats an action for every item in a sequence or `range()`. `range(1, n + 1)` counts from `1` up to `n` (`stop` is excluded). A negative step like `range(5, 0, -1)` counts backwards.",
+      engTitle:"Accumulator Pattern (Sum & Factorial)",
+      engDesc:"Initialize an accumulator before the loop (`total = 0` for addition, `fact = 1` for multiplication) and update it on each step.",
+      code:`# Countdown using negative step
+for i in range(5, 0, -1):
+    print(i, end=" ")       # 5 4 3 2 1`,
+      thinkQ:"Why must `fact` start at `1` instead of `0` when computing factorial (`fact = fact * i`)?",
+      thinkA:"Multiplying by `0` would keep `fact` equal to `0` on every step, whereas `1` preserves products and handles `0! = 1`.",
+      quiz:{
+        q:"Which numbers does `range(2, 6)` generate?",
+        opts:["2, 3, 4, 5, 6","2, 3, 4, 5","3, 4, 5, 6","2, 4, 6"],
+        ans:1,
+        why:"range(start, stop) includes start (2) and stops before stop (6)."
+      }
+    },
+    {
+      title:"while Loops & Early Exit with break",
+      idea:"Use a `while` loop when repeating until a condition changes. When reading unknown numbers of inputs until a stop value (like `0`), use `while True:` and exit immediately with `break`.",
+      engTitle:"Early Exit Optimization in Prime Checks",
+      engDesc:"When checking if `n` is prime, as soon as any divisor divides `n` evenly (`n % i == 0`), `break` stops the loop immediately.",
+      code:`n = 9
+is_prime = True
+for i in range(2, n):
+    if n % i == 0:
+        is_prime = False
+        break
+print("Prime?", is_prime)  # False`,
+      thinkQ:"What does the `break` statement do when executed inside a loop?",
+      thinkA:"It immediately terminates the innermost loop and jumps to the first statement after the loop.",
+      quiz:{
+        q:"What does `range(10, 4, -2)` generate?",
+        opts:["10, 8, 6, 4","10, 8, 6","10, 6, 4","8, 6, 4"],
+        ans:1,
+        why:"Starts at 10, steps by -2, and stops before reaching 4."
+      }
+    }
+  ],
+  takeaways:[
+    "At most one branch runs in an if / elif / else chain.",
+    "range(start, stop, step) never includes the `stop` value.",
+    "Use `break` to exit a loop early as soon as your answer is determined."
+  ],
+  test:[
+    {q:"How many times does `for _ in range(4):` execute?",opts:["3","4","5","0"],ans:1,why:"range(4) produces 0, 1, 2, 3 (4 iterations)."},
+    {q:"What does `print(1, end=' ')` followed by `print(2)` output?",opts:["1 on line 1, 2 on line 2","1 2","12","1, 2"],ans:1,why:"end=' ' prints a space instead of a newline."},
+    {q:"What does `break` do inside a `while` or `for` loop?",opts:["Skips one iteration","Exits the loop immediately","Restarts from 0","Pauses for 1 second"],ans:1,why:"break exits the loop immediately."},
+    {q:"Which range expression counts from 1 to 10 inclusive?",opts:["range(1, 10)","range(1, 11)","range(0, 10)","range(10)"],ans:1,why:"Stop is exclusive, so range(1, 11) yields 1 through 10."},
+    {q:"If `num = 0`, what prints in: `if num > 0: print('A') elif num < 0: print('B') else: print('C')`?",opts:["A","B","C","Nothing"],ans:2,why:"Both > 0 and < 0 are False, so the fallback `else` block prints C."}
+  ]
+},
+{
+  id:"M6",
+  unit:"Module 6 • Collections",
+  title:"Lists, Tuples, enumerate() & Sets",
+  objective:"Store multiple values in lists and tuples, iterate with indices using enumerate(), and remove duplicates using sets.",
+  outcomes:[
+    "Create, concatenate (+), and modify lists using .append()",
+    "Distinguish mutable lists [] from immutable tuples ()",
+    "Use enumerate(), negative indexing [-2], and set() deduplication"
+  ],
+  points:[
+    {
+      title:"Lists [] vs Tuples ()",
+      idea:"A list (`[10, 20, 30]`) is ordered and mutable—you can add items with `.append()` or join two lists with `+`. A tuple (`(10, 20, 30)`) is ordered but immutable—once created, its items cannot be added, removed, or modified.",
+      code:`nums = [10, 20]
+nums.append(30)           # [10, 20, 30]
+combined = nums + [40]    # [10, 20, 30, 40]
+fixed = tuple(combined)   # (10, 20, 30, 40)`,
+      engTitle:"Checking if a List is Empty",
+      engDesc:"An empty list `[]` evaluates to `False`, so `if not my_list:` is the clean Pythonic way to check for empty input.",
+      thinkQ:"What does `[1, 2] + [3, 4]` evaluate to in Python?",
+      thinkA:"`[1, 2, 3, 4]` — `+` concatenates two lists end-to-end rather than adding elements mathematically.",
+      quiz:{
+        q:"What is the main difference between a Python list and a tuple?",
+        opts:["Tuples only hold numbers","Lists are mutable; tuples are immutable","Lists use () and tuples use []","Tuples cannot be looped over"],
+        ans:1,
+        why:"Lists can be changed after creation, whereas tuples are immutable."
+      }
+    },
+    {
+      title:"Traversing with enumerate() & Negative Indices",
+      idea:"`enumerate(lst)` pairs every element with its 0-based index `(idx, val)` during a `for` loop. Negative indices count from the right: `lst[-1]` is the last item and `lst[-2]` is the second-to-last.",
+      code:`colors = ["red", "green", "blue"]
+for idx, val in enumerate(colors):
+    print(f"Index {idx} -> {val}")
+print("Second from end:", colors[-2])  # green`,
+      engTitle:"Finding the Maximum Safely",
+      engDesc:"Always initialize `largest = nums[0]` (after checking the list isn't empty) instead of `0` so negative lists like `[-10, -3, -25]` work properly.",
+      thinkQ:"Why does initializing `largest = 0` fail on `[-10, -3, -25]`?",
+      thinkA:"Because `0` is greater than every negative number in the list, so the loop would wrongly report `0` as the largest number!",
+      quiz:{
+        q:"What pair of values does `enumerate(lst)` yield on each loop iteration?",
+        opts:["(value, index)","(index, value)","(first, last)","(key, length)"],
+        ans:1,
+        why:"enumerate() yields (index, element) starting from index 0."
+      }
+    },
+    {
+      title:"Removing Duplicates with set() & sorted()",
+      idea:"A Python `set` stores only unique elements and automatically discards duplicates. Wrapping `set(nums)` inside `sorted()` produces an ascending list of unique values—ideal for finding the second largest distinct number (`unique_sorted[-2]`).",
+      code:`nums = [10, 25, 25, 8, 19]
+unique_sorted = sorted(set(nums))
+print("Unique sorted:", unique_sorted)     # [8, 10, 19, 25]
+print("Second largest:", unique_sorted[-2]) # 19`,
+      engTitle:"Joining List Strings with ''.join()",
+      engDesc:"Use `''.join(pins)` to combine a list of characters like `['I', '.', 'I']` back into a single string `'I.I'`.",
+      thinkQ:"If `nums = [5, 5, 2]`, why do we convert to `set(nums)` before picking index `[-2]` for the second largest number?",
+      thinkA:"Without `set()`, sorting `[5, 5, 2]` gives `[2, 5, 5]` and index `[-2]` would wrongly pick `5` again instead of `2`.",
+      quiz:{
+        q:"What does `sorted(set([4, 4, 1, 9]))[-2]` return?",
+        opts:["9","4","1","[1, 4]"],
+        ans:1,
+        why:"set() leaves {1, 4, 9}, sorted() makes [1, 4, 9], and index [-2] picks 4."
+      }
+    }
+  ],
+  takeaways:[
+    "Lists `[]` are mutable; tuples `()` are immutable; empty sequences are falsy (`if not lst:`).",
+    "enumerate(lst) cleanly unpacks `(index, value)` pairs in loops.",
+    "`sorted(set(nums))` removes duplicates and returns a sorted list."
+  ],
+  test:[
+    {q:"What does `bool([])` evaluate to in Python?",opts:["True","False","None","TypeError"],ans:1,why:"An empty list is falsy in Python."},
+    {q:"What does `['I'] * 3` produce?",opts:["['III']","['I', 'I', 'I']","3","TypeError"],ans:1,why:"Multiplying a list by N repeats its elements N times."},
+    {q:"Which method adds an element to the end of a list?",opts:[".add()",".append()",".push()",".insert_end()"],ans:1,why:"list.append(item) appends item in place."},
+    {q:"What does `''.join(['P', 'y', 't', 'h', 'o', 'n'])` return?",opts:["['Python']","'Python'","'P y t h o n'","None"],ans:1,why:"''.join(list) joins strings with an empty separator."},
+    {q:"What does `sorted(set([7, 7, 3, 10]))[-2]` return?",opts:["10","7","3","[3, 7]"],ans:1,why:"Unique sorted list is [3, 7, 10], and [-2] is 7."}
+  ]
+}
 ];
+
+/* ===== LOCAL STORAGE PROGRESS & SCORE ENGINE ===== */
+const STORE_KEY="py_hub_progress_v1";
+function loadProg(){
+ try{
+   const d=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");
+   return {points:d.points||{},tests:d.tests||{}};
+ }catch(e){return {points:{},tests:{}};}
+}
+function saveProg(p){localStorage.setItem(STORE_KEY,JSON.stringify(p));}
+function markPointDone(mId,pIdx){
+ const p=loadProg();
+ p.points[`${mId}_${pIdx}`]=true;
+ saveProg(p);
+}
+function saveTestScore(mId,got,total,sec){
+ const p=loadProg();
+ const prev=p.tests[mId];
+ const pct=Math.round(got/total*100);
+ p.tests[mId]={
+   got,total,pct,sec,
+   bestPct:prev?Math.max(prev.bestPct,pct):pct,
+   attempts:(prev?prev.attempts:0)+1,
+   date:new Date().toLocaleDateString()
+ };
+ saveProg(p);
+}
+function exportProgress(){
+ const p=loadProg();
+ const blob=new Blob([JSON.stringify(p,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="my-python-progress.json";
+ a.click();
+}
+function importProgress(){
+ const inp=document.createElement("input");
+ inp.type="file";inp.accept=".json";
+ inp.onchange=e=>{
+   const f=e.target.files[0];if(!f)return;
+   const r=new FileReader();
+   r.onload=()=>{
+     try{
+       const d=JSON.parse(r.result);
+       if(d&&typeof d==="object"){
+         saveProg({points:d.points||{},tests:d.tests||{}});
+         render();
+       }
+     }catch(err){alert("Invalid progress file.");}
+   };
+   r.readAsText(f);
+ };
+ inp.click();
+}
+function resetProgress(){
+ if(confirm("Reset all saved lesson progress and test scores?")){
+   localStorage.removeItem(STORE_KEY);
+   render();
+ }
+}
+
 const $=s=>document.querySelector(s),app=$("#app");
 const COL=["#5b5bf0","#ff7a59","#12b886","#e64980","#f59f00","#15aabf","#9b5cff","#40c057","#fa5252","#4c6ef5"];
 function cleanCode(c){
@@ -657,13 +1268,13 @@ function cleanCode(c){
  const min=indents.length?Math.min(...indents):0;
  return lines.map(l=>l.slice(min)).join("\n");
 }
-function copyCode(btn){
- const p=PROGRAMS.find(x=>x.id===cur);if(!p)return;
- navigator.clipboard.writeText(cleanCode(p.code)).then(()=>{btn.textContent="Copied!";setTimeout(()=>btn.textContent="Copy",1500)});
+function copyCode(btn,raw){
+ const text=raw!==undefined?raw:cleanCode((PROGRAMS.find(x=>x.id===cur)||{}).code||"");
+ navigator.clipboard.writeText(text).then(()=>{btn.textContent="Copied!";setTimeout(()=>btn.textContent="Copy",1500)});
 }
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const KW=new Set(["import","from","if","elif","else","for","in","and","or","not","def","return","while","break","True","False"]);
-const FN=new Set(["print","input","int","float","map","round","range","split","ceil","randint","sqrt","len","join","tuple","append","enumerate","sorted","set","list","str","sum"]);
+const FN=new Set(["print","input","int","float","map","round","range","split","ceil","randint","sqrt","len","join","tuple","append","enumerate","sorted","set","list","str","sum","bool"]);
 function hl(src){
  return src.replace(/#.*$|"""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|\b[A-Za-z_]\w*\b|\b\d+(?:\.\d+)?\b/gm,tok=>{
   const e=esc(tok);
@@ -675,16 +1286,32 @@ function hl(src){
   return e;
  });
 }
+
 let view="home",q="",cur=null,tab="code";
-function go(v,id){view=v;cur=id||null;tab="code";render();scrollTo(0,0)}
+let modId=null,ptIdx=0,thinkOpen={},ptAns={},ptChecked={};
+let testState=null,timerInt=null;
+
+function go(v,id){
+ clearInterval(timerInt);
+ view=v;cur=id||null;tab="code";
+ if(v==="learn"){modId=id;ptIdx=0;thinkOpen={};ptAns={};ptChecked={};}
+ if(v==="test"){startTest(id);}
+ render();scrollTo(0,0);
+}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 function render(){
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===(view==="detail"?"syllabus":view)));
- if(view==="home")home();else if(view==="syllabus")syllabus();else if(view==="projects")projects();else detail();
+ const navKey=(view==="detail")?"syllabus":(view==="learn"||view==="test")?"projects":view;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===navKey));
+ if(view==="home")home();
+ else if(view==="syllabus")syllabus();
+ else if(view==="projects")projects();
+ else if(view==="learn")learnView();
+ else if(view==="test")testView();
+ else detail();
 }
 function home(){app.innerHTML=`<div class="flip" id="flip" role="img" aria-label="A board that flips between welcome messages"></div><section class="hero"><div><h1>Learn Python <span class="mark">one program at a time</span></h1>
-<p>Welcome! This site holds my Python programs. Every program comes with its code, an IPO flow, an algorithm, a dry run and a simple explanation for beginners.</p>
-<div class="cta"><button class="big p" onclick="go('syllabus')">Syllabus questions</button><button class="big" onclick="go('projects')">Projects</button></div><div class="stats"><span>${PROGRAMS.length} programs</span><span>Dry runs</span><span>Beginner friendly</span></div></div><div class="win"><div class="bar"><i></i><i></i><i></i><b>hello.py</b></div><pre><code><span class="k">for</span> i <span class="k">in</span> <span class="fn">range</span>(<span class="n">3</span>):
+<p>Welcome! An open, beginner-friendly Python learning hub for students everywhere. Start from absolute zero—what a program is—all the way to 38 solved programs with IPO flows, dry runs, point quizzes, and saved progress.</p>
+<div class="cta"><button class="big p" onclick="go('projects')">Start Learning from Zero</button><button class="big" onclick="go('syllabus')">Syllabus Programs (Q1–Q38)</button></div><div class="stats"><span>${PROGRAMS.length} solved programs</span><span>${MODULES.length} beginner modules</span><span>Auto-saved scores</span></div></div><div class="win"><div class="bar"><i></i><i></i><i></i><b>hello.py</b></div><pre><code><span class="k">for</span> i <span class="k">in</span> <span class="fn">range</span>(<span class="n">3</span>):
     <span class="fn">print</span>(<span class="s">f"Hello, Python {i}"</span>)
 
 <span class="c"># output</span>
@@ -695,7 +1322,7 @@ Hello, Python 2</code></pre></div></section>
 <div class="box"><h3>🐍 What is Python?</h3><p>A free, beginner-friendly programming language. Its code reads almost like English, so you can focus on solving problems.</p></div>
 <div class="box"><h3>🚀 What can you build?</h3><p>Websites, games, data analysis, automation scripts, apps with AI, and much more.</p></div>
 <div class="box"><h3>✨ Why start here?</h3><p>Short syntax, no semicolons, and indentation shows structure. You can run a program with a few lines.</p></div>
-<div class="box"><h3>🧭 How to use this site</h3><p>Pick a question or search by topic. Open the tabs in order: Code, IPO, Algorithm, Dry run, Explanation.</p></div></div>
+<div class="box"><h3>📊 Track Your Learning</h3><p>Every point quiz and module test automatically saves your score in your browser so you can see what you've mastered.</p></div></div>
 <h2 style="margin-top:30px">What is IPO?</h2>
 <div class="ipo-flow">
   <div class="ipo-step"><span class="lbl">📥 Input</span><p>The data the program asks for.</p></div>
@@ -704,14 +1331,237 @@ Hello, Python 2</code></pre></div></section>
   <div class="ipo-arrow">➔</div>
   <div class="ipo-step"><span class="lbl">📤 Output</span><p>The result shown to the user.</p></div>
 </div>
-<h2 style="margin-top:44px">How every program is explained</h2><div class="path" id="path"><div class="fill" id="fill"></div><div class="step"><b>1</b><h3>Code</h3><p>Read the program and run it yourself.</p></div><div class="step"><b>2</b><h3>IPO</h3><p>Spot the input, the process and the output.</p></div><div class="step"><b>3</b><h3>Algorithm</h3><p>Follow the steps in plain English.</p></div><div class="step"><b>4</b><h3>Dry run</h3><p>Trace sample values line by line.</p></div><div class="step"><b>5</b><h3>Explanation</h3><p>Learn why it works, in simple words.</p></div></div>`}
+<h2 style="margin-top:44px">How every topic &amp; program is structured</h2><div class="path" id="path"><div class="fill" id="fill"></div><div class="step"><b>1</b><h3>Code</h3><p>Read clean, syntax-highlighted Python code.</p></div><div class="step"><b>2</b><h3>IPO</h3><p>Spot the input, the process and the output.</p></div><div class="step"><b>3</b><h3>Algorithm</h3><p>Follow the steps in plain English.</p></div><div class="step"><b>4</b><h3>Dry run</h3><p>Trace sample values line by line.</p></div><div class="step"><b>5</b><h3>Learn, Quiz &amp; Save Progress</h3><p>Learn point-by-point from scratch, take tests, and track your scores.</p></div></div>`}
 function syllabus(){app.innerHTML=`<h1>Syllabus questions</h1><p class="muted">Search by name, topic or question number, like “list”, “duplicate” or “Q38”.</p>
 <input class="search" id="s" type="search" placeholder="Search programs" value="${esc(q)}" aria-label="Search programs"><div class="list" id="l"></div>`;
  const s=$("#s");s.oninput=()=>{q=s.value;list()};list();}
 function list(){const t=q.trim().toLowerCase();
  const r=PROGRAMS.filter(p=>(p.id+" "+p.title+" "+p.tags).toLowerCase().includes(t));
  $("#l").innerHTML=r.length?r.map(p=>`<button class="item" style="--c:${COL[PROGRAMS.indexOf(p)%COL.length]}" onclick="go('detail','${p.id}')"><span class="q">${p.id}</span><span>${esc(p.title)}</span><span class="tag">${esc(p.tags.split(" ").slice(0,3).join(", "))}</span></button>`).join(""):`<p class="muted">No program matches “${esc(q)}”. Try a shorter word like “area” or “list”.</p>`}
-function projects(){app.innerHTML=`<h1>Projects</h1><div class="facts">`+PROJECTS.map(p=>`<div class="box"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><p class="mono" style="margin-top:10px;font-size:13px">${esc(p.tech)}</p></div>`).join("")+`</div>`}
+
+function projects(){
+ const prog=loadProg();
+ const totalPts=MODULES.reduce((s,m)=>s+m.points.length,0);
+ const donePts=Object.keys(prog.points).length;
+ const testEntries=Object.values(prog.tests);
+ const avgPct=testEntries.length?Math.round(testEntries.reduce((s,t)=>s+t.bestPct,0)/testEntries.length):0;
+
+ const learnedList=MODULES.map(m=>{
+   const doneItems=m.points.filter((_,pi)=>prog.points[`${m.id}_${pi}`]).map(pt=>pt.title);
+   const tRes=prog.tests[m.id];
+   if(!doneItems.length&&!tRes)return "";
+   return `<div style="padding:8px 0;border-top:1px solid var(--line);font-size:14.5px">
+     <strong>${esc(m.title)}:</strong>
+     ${doneItems.length?`<span style="color:#12b886">✓ Learned (${doneItems.join(", ")})</span>`:`<span class="muted">0/${m.points.length} points completed</span>`}
+     ${tRes?` • <strong>Best Test Score: ${tRes.got}/${tRes.total} (${tRes.bestPct}%)</strong>`:""}
+   </div>`;
+ }).join("");
+
+ app.innerHTML=`<h1>Learn Python from Scratch &amp; Track Progress</h1>
+ <p class="muted">Designed for complete beginners: start from <strong>Module 1</strong> to learn what programming is, check your understanding with a <strong>Point Quiz</strong> at the end of every point, and take timed <strong>Topic Tests</strong>. Your progress and scores are saved automatically.</p>
+
+ <div class="dash-card">
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+     <h3 style="margin:0">📊 My Saved Learning &amp; Score Report</h3>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+       <button class="sm-btn" onclick="exportProgress()">⬇ Save Backup (.json)</button>
+       <button class="sm-btn" onclick="importProgress()">⬆ Load Backup</button>
+       <button class="sm-btn" onclick="resetProgress()">↺ Reset</button>
+     </div>
+   </div>
+   <div class="dash-grid">
+     <div class="dash-stat"><b>${donePts} / ${totalPts}</b><span>Points Learned (${Math.round(donePts/totalPts*100)}%)</span></div>
+     <div class="dash-stat"><b>${testEntries.length} / ${MODULES.length}</b><span>Topic Tests Completed</span></div>
+     <div class="dash-stat"><b>${testEntries.length?avgPct+"%":"—"}</b><span>Average Best Test Score</span></div>
+   </div>
+   ${learnedList||`<p class="muted" style="margin:6px 0 0;font-size:14px">No points completed yet—open Module 1 below to start learning and recording your progress!</p>`}
+ </div>
+
+ <div class="facts">`+MODULES.map((m,idx)=>{
+   const mDone=m.points.filter((_,pi)=>prog.points[`${m.id}_${pi}`]).length;
+   const tRes=prog.tests[m.id];
+   return `
+   <div class="box mod-card" style="--c:${COL[idx%COL.length]}">
+     <div>
+       <div style="display:flex;gap:6px;flex-wrap:wrap">
+         <span class="badge">${esc(m.unit)} • ${mDone}/${m.points.length} pts</span>
+         ${tRes?`<span class="badge ok">Best Score: ${tRes.got}/${tRes.total} (${tRes.bestPct}%)</span>`:""}
+       </div>
+       <h3>${esc(m.title)}</h3>
+       <p>${esc(m.objective)}</p>
+     </div>
+     <div class="mod-actions">
+       <button class="sm-btn p" onclick="go('learn','${m.id}')">${mDone>0?"📖 Continue Learning":"📖 Start Learning"}</button>
+       <button class="sm-btn t" onclick="go('test','${m.id}')">⏱️ ${tRes?"Retake Test":"Take Test"} (${m.test.length} Qs)</button>
+     </div>
+   </div>`;
+ }).join("")+`</div>`;
+}
+
+function learnView(){
+ const m=MODULES.find(x=>x.id===modId);if(!m)return go('projects');
+ const prog=loadProg();
+ const pt=m.points[ptIdx];
+ const isSavedDone=!!prog.points[`${m.id}_${ptIdx}`];
+ const doneCount=m.points.filter((_,i)=>prog.points[`${m.id}_${i}`]||ptChecked[i]).length;
+
+ const pills=m.points.map((p,i)=>{
+   const done=!!prog.points[`${m.id}_${i}`]||!!ptChecked[i];
+   const cls="step-pill"+(i===ptIdx?" cur":done?" done":"");
+   return `<button class="${cls}" onclick="ptIdx=${i};learnView();scrollTo(0,0)">${done?"✓ ":""}Point ${i+1}: ${esc(p.title.split(":")[0])}</button>`;
+ }).join("");
+
+ let tableHtml="";
+ if(pt.table){
+   tableHtml=`<div class="scroll"><table><tr>${pt.table[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${pt.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ }
+
+ const flowHtml=pt.flow?`<div class="obj-box" style="border-left-color:#12b886;background:rgba(18,184,148,.08)"><strong class="mono" style="font-size:14px">${esc(pt.flow)}</strong></div>`:"";
+
+ const chosen=ptAns[ptIdx];
+ const checked=!!ptChecked[ptIdx];
+ const qOpts=pt.quiz.opts.map((o,oi)=>{
+   let cls="opt";
+   if(checked){
+     if(oi===pt.quiz.ans)cls+=" ok";
+     else if(chosen===oi)cls+=" bad";
+   }else if(chosen===oi)cls+=" sel";
+   return `<button class="${cls}" ${checked?"disabled":""} onclick="ptAns[${ptIdx}]=${oi};learnView()">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
+ }).join("");
+
+ const qFeedback=checked
+   ?`<div class="fb ${chosen===pt.quiz.ans?"":"err"}">${chosen===pt.quiz.ans?"✅ Spot on! Saved to your progress. ":"❌ Not quite. "}${esc(pt.quiz.why)}</div>`
+   :`<button class="sm-btn p" style="margin-top:8px" onclick="checkPointQuiz()">Check Point ${ptIdx+1} Understanding</button>`;
+
+ const allDone=doneCount===m.points.length;
+ const summaryCard=allDone?`
+   <div class="score-banner">
+     <h3 style="margin:0 0 6px">🎉 You completed all ${m.points.length} points in ${esc(m.title)}!</h3>
+     <p style="margin:0 0 10px;opacity:.95"><strong>Key Takeaways:</strong></p>
+     <ul style="margin:0 0 14px;padding-left:20px">${m.takeaways.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+     <button class="sm-btn" style="background:#101828;color:#fff;border:0" onclick="go('test','${m.id}')">⏱️ Take Full Module Test (${m.test.length} Questions) ➔</button>
+   </div>`:"";
+
+ app.innerHTML=`<button class="tbtn back" onclick="go('projects')">← All learning modules &amp; progress</button>
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+   <div><span class="badge">${esc(m.unit)}</span>${isSavedDone?` <span class="badge ok">✓ Completed</span>`:""}<h1 style="margin:0">${esc(m.title)}</h1></div>
+   <button class="sm-btn t" onclick="go('test','${m.id}')">⏱️ Take Topic Test (${m.test.length} Qs)</button>
+ </div>
+
+ <div class="obj-box">
+   <strong>🎯 Learning Outcomes:</strong>
+   <ul style="margin:6px 0 0;padding-left:20px">${m.outcomes.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
+ </div>
+
+ <div class="stepper-nav">${pills}</div>
+
+ <div class="box">
+   <span class="mono muted" style="font-size:13px">POINT ${ptIdx+1} OF ${m.points.length}</span>
+   <h2 style="margin-top:4px">${esc(pt.title)}</h2>
+   <p style="font-size:16.5px;color:var(--ink)">${esc(pt.idea)}</p>
+   ${flowHtml}
+   ${tableHtml}
+   <h3 style="margin-top:16px">⚙️ ${esc(pt.engTitle)}</h3>
+   <p>${esc(pt.engDesc)}</p>
+   <div class="win"><div class="bar"><i></i><i></i><i></i><b>point_${ptIdx+1}.py</b><button class="copy-btn" onclick="copyCode(this, MODULES.find(x=>x.id==='${m.id}').points[${ptIdx}].code)">Copy</button></div><pre><code>${hl(pt.code)}</code></pre></div>
+
+   <div class="think-box">
+     <strong>🤔 Think &amp; Apply:</strong> ${esc(pt.thinkQ)}
+     <div style="margin-top:8px">
+       ${thinkOpen[ptIdx]
+         ?`<p style="margin:0;color:var(--ink)"><strong>Answer:</strong> ${esc(pt.thinkA)}</p>`
+         :`<button class="sm-btn" onclick="thinkOpen[${ptIdx}]=true;learnView()">Reveal Answer</button>`}
+     </div>
+   </div>
+
+   <div class="point-quiz">
+     <h3 style="margin-bottom:4px">✅ Point ${ptIdx+1} Checkpoint Quiz</h3>
+     <p class="muted" style="margin:0 0 10px;font-size:14px">Evaluate how well you understood this point before moving on:</p>
+     <strong>${esc(pt.quiz.q)}</strong>
+     ${qOpts}
+     ${qFeedback}
+   </div>
+
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap">
+     <button class="sm-btn" ${ptIdx===0?"disabled":""} onclick="ptIdx--;learnView();scrollTo(0,0)">← Previous Point</button>
+     ${ptIdx<m.points.length-1
+       ?`<button class="sm-btn p" onclick="ptIdx++;learnView();scrollTo(0,0)">Next Point ➔</button>`
+       :`<button class="sm-btn t" onclick="go('test','${m.id}')">Finish &amp; Take Full Test ➔</button>`}
+   </div>
+ </div>
+ ${summaryCard}`;
+}
+
+function checkPointQuiz(){
+ if(ptAns[ptIdx]===undefined){alert("Select an option first to check your understanding!");return;}
+ ptChecked[ptIdx]=true;
+ const m=MODULES.find(x=>x.id===modId);
+ if(m&&ptAns[ptIdx]===m.points[ptIdx].quiz.ans){
+   markPointDone(modId,ptIdx);
+ }
+ learnView();
+}
+
+function startTest(id){
+ const m=MODULES.find(x=>x.id===id);if(!m)return;
+ const pool=[...m.test].sort(()=>Math.random()-.5);
+ testState={id,idx:0,ans:{},done:false,sec:0,pool};
+ timerInt=setInterval(()=>{if(testState&&!testState.done){testState.sec++;const el=$("#t-clock");if(el)el.textContent=fmtTime(testState.sec);}},1000);
+}
+const fmtTime=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+
+function testView(){
+ const m=MODULES.find(x=>x.id===testState?.id);if(!m)return go('projects');
+ const {pool,idx,ans,done,sec}=testState;
+ if(done){
+   clearInterval(timerInt);
+   const got=pool.filter((item,i)=>ans[i]===item.ans).length;
+   const pct=Math.round(got/pool.length*100);
+   saveTestScore(m.id,got,pool.length,sec);
+   const rev=pool.map((item,i)=>{
+     const ok=ans[i]===item.ans;
+     return `<div class="q-block">
+       <strong>${ok?"✅":"❌"} Q${i+1}. ${esc(item.q)}</strong>
+       <p style="margin:4px 0;font-size:14px">Your answer: <strong>${ans[i]!==undefined?esc(item.opts[ans[i]]):"Skipped"}</strong>${!ok?` • Correct: <strong style="color:#12b886">${esc(item.opts[item.ans])}</strong>`:""}</p>
+       <div class="fb ${ok?"":"err"}">${esc(item.why)}</div>
+     </div>`;
+   }).join("");
+   app.innerHTML=`<button class="tbtn back" onclick="go('projects')">← All learning modules &amp; progress</button>
+   <h1>Topic Test Results: ${esc(m.title)}</h1>
+   <div class="score-banner">
+     <h2 style="margin:0 0 6px">Final Score: ${got} / ${pool.length} (${pct}%) — Saved!</h2>
+     <p style="margin:0 0 14px">Time taken: <strong class="mono">${fmtTime(sec)}</strong> • ${pct>=80?"Excellent mastery of this topic!":pct>=60?"Good effort! Review the explanations below.":"Recommended: Revisit the step-by-step points and try again."}</p>
+     <div style="display:flex;gap:10px;flex-wrap:wrap">
+       <button class="sm-btn" style="background:#fff;color:#14213d;border:0" onclick="go('test','${m.id}')">↻ Retake Test</button>
+       <button class="sm-btn" style="background:#101828;color:#fff;border:0" onclick="go('learn','${m.id}')">📖 Review Lesson Points</button>
+       <button class="sm-btn" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="go('projects')">📊 View Full Progress Report</button>
+     </div>
+   </div>
+   <div class="box">${rev}</div>`;
+   return;
+ }
+ const curQ=pool[idx];
+ const pct=((idx+1)/pool.length)*100;
+ const opts=curQ.opts.map((o,oi)=>`<button class="opt ${ans[idx]===oi?"sel":""}" onclick="testState.ans[${idx}]=${oi};testView()">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`).join("");
+ app.innerHTML=`<button class="tbtn back" onclick="go('projects')">← Exit Test</button>
+ <h1>Topic Test: ${esc(m.title)}</h1>
+ <div class="test-hud">
+   <span>Question <strong>${idx+1}</strong> of <strong>${pool.length}</strong></span>
+   <span class="mono">⏱️ <strong id="t-clock">${fmtTime(sec)}</strong></span>
+   <div class="pbar"><i style="width:${pct}%"></i></div>
+ </div>
+ <div class="box">
+   <h3 style="margin-bottom:12px">${esc(curQ.q)}</h3>
+   ${opts}
+   <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px">
+     <button class="sm-btn" ${idx===0?"disabled":""} onclick="testState.idx--;testView()">← Previous</button>
+     ${idx<pool.length-1
+       ?`<button class="sm-btn p" onclick="testState.idx++;testView()">Next Question ➔</button>`
+       :`<button class="sm-btn p" onclick="testState.done=true;testView()">Finish &amp; Grade Test ✓</button>`}
+   </div>
+ </div>`;
+}
+
 function detail(){const p=PROGRAMS.find(x=>x.id===cur);
  const T=[["code","Code"],["ipo","IPO"],["algo","Algorithm"],["dry","Dry run"],["exp","Explanation"]];
  let b="";
@@ -732,7 +1582,7 @@ function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-inne
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
 const FC=` ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&=;:'"%,./?°`;
 const ACC=[["#dc2626","#b91c1c","#fff"],["#f97316","#ea580c","#fff"],["#facc15","#eab308","#171717"],["#16a34a","#15803d","#fff"],["#2563eb","#1d4ed8","#fff"],["#7c3aed","#6d28d9","#fff"],["#fff","#f5f5f5","#171717"]];
-const MSG=[["WELCOME TO","MY PYTHON PROGRAMS"],["LEARN ONE PROGRAM","AT A TIME"],["INPUT","PROCESS","OUTPUT"],["DRY RUN IT.","UNDERSTAND IT."],["Q1 TO Q38","SOLVED STEP BY STEP"]];
+const MSG=[["WELCOME TO","MY PYTHON PROGRAMS"],["LEARN ONE PROGRAM","AT A TIME"],["INPUT","PROCESS","OUTPUT"],["LEARN, QUIZ & TEST","YOUR PYTHON SKILLS"],["Q1 TO Q38","SOLVED STEP BY STEP"]];
 let cells=[],bt=null,bi=0;
 function initBoard(){clearInterval(bt);cells.forEach(k=>k.t.forEach(clearTimeout));cells=[];const el=$("#flip");if(!el)return;
  for(let r=0;r<6;r++)for(let c=0;c<22;c++){const d=document.createElement("div");d.className="fc";d.innerHTML='<div class="h t"><i></i></div><div class="h b"><i></i></div><div class="h t f"><i></i></div><div class="h b g"><i></i></div>';el.appendChild(d);cells.push({d,r,c,cur:" ",acc:null,t:[]})}
@@ -751,5 +1601,7 @@ function put(k,ch,a,anim){const d=k.d,q=d.querySelectorAll("i"),pa=k.acc,[ts,bs,
  bf.animate([{transform:"rotateX(90deg)"},{transform:"rotateX(0)"}],{duration:300,delay:175,easing:"cubic-bezier(.33,1.55,.64,1)",fill:"both"})}
 new MutationObserver(()=>{reveal();onScroll();initBoard()}).observe(app,{childList:true});
 render();
-</script><script data-goatcounter="https://tejassjoshii.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script></body></html>
+</script>
+<script data-goatcounter="https://tejassjoshii.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body></html>
