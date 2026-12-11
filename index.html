@@ -632,7 +632,7 @@ footer{text-align:center;color:var(--mute);padding:28px 16px 48px;font-size:14px
   </span>
   <nav>
     <button data-v="home">Home</button>
-    <button data-v="syllabus">Syllabus (44)</button>
+    <button data-v="syllabus">Syllabus (46)</button>
     <button data-v="projects">Learn &amp; Test</button>
   </nav>
   <div class="hdr-tools">
@@ -645,7 +645,7 @@ footer{text-align:center;color:var(--mute);padding:28px 16px 48px;font-size:14px
   <svg viewBox="0 0 48 48"><circle id="fab-ring" cx="24" cy="24" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"/></svg>
   <span>↑</span>
 </button>
-<footer>Built with Python practice and curiosity 🐍 • Q1–Q44 Syllabus &amp; Unit IV Track</footer>
+<footer>Built with Python practice and curiosity 🐍 • Q1–Q46 Syllabus &amp; Unit IV Track</footer>
 <script>
 const PROGRAMS=[
 {id:"Q1",title:"Area of circle and triangle",tags:"math area circle triangle radius height pi",
@@ -1191,114 +1191,86 @@ ipo:{i:"a list num_list containing duplicate integers",p:"Method 1 builds unique
 algo:["Start","Initialize num_list and empty lists unique and repeat","Method 1: loop through each item i in num_list","If i is not in unique, append it to unique; elif i is not in repeat, append it to repeat","Print unique and repeat","Method 2: convert num_list to a set and sort it into unique2, then print unique2","Stop"],
 dry:{inp:"num_list = [1, 1, 2, 2, 3, 4, 5, ...]",rows:[["i = 1 (first)","unique = [1]"],["i = 1 (second)","already in unique -> repeat = [1]"],["After full loop","unique = [1, 2, 3, 4, 5, 7, 8]"],["repeat","[1, 2, 3, 4, 5]"],["Method 2: sorted(set(num_list))","[1, 2, 3, 4, 5, 7, 8]"]]},
 exp:"Method 1 preserves the exact order in which items first appeared by checking 'if i not in unique:' before appending. Method 2 is a fast one-liner using set()—since sets automatically discard duplicates—wrapped in sorted() to return an ordered list.",tip:""},
-{id:"Q39",title:"Shopping cart manager using list methods",tags:"unit4 list append remove extend insert pop sum slicing",
-problem:"Unit IV (Part 1): Simulate an everyday shopping cart using list operations (append, extend, insert, remove, pop, sum, slicing).",
-code:`cart = [199, 349, 99]
-print("Items in cart:", cart)
+{id:"Q39",title:"Create and view a dictionary",tags:"dictionary dict create keys values type f-string",
+problem:"Program to create and view a dictionary.",
+code:`student = {"Name": "Tejas", "class": "FY", "div": "F", "Branch": "AIDS"}
+# Keys: "Name", "class", "div", "Branch"; values follow each colon (:)
 
-cart.append(250)          # add one item at end
-cart.extend([120, 80])    # add multiple items individually
-cart.insert(1, 499)       # insert at index 1
-print("Updated cart:", cart)
-
-cart.remove(99)           # remove first matching price
-last_item = cart.pop()    # remove & return last item
-print("Removed last item:", last_item)
-print("First 3 items:", cart[:3])
-print("Total bill: Rs.", sum(cart))`,
-ipo:{i:"initial cart item prices [199, 349, 99]",p:"add items with append/extend/insert, remove items with remove/pop, slice first 3, and compute sum(cart)",o:"updated cart states, popped item, slice, and total bill"},
-algo:["Start","Initialize cart = [199, 349, 99]","Use append(250), extend([120, 80]), and insert(1, 499) to add prices","Remove 99 with remove(99) and pop the last item with pop()","Slice the first 3 items using cart[:3]","Calculate and print the total bill using sum(cart)","Stop"],
-dry:{inp:"cart = [199, 349, 99]",rows:[["append(250) + extend([120, 80])","[199, 349, 99, 250, 120, 80]"],["insert(1, 499)","[199, 499, 349, 99, 250, 120, 80]"],["remove(99) & pop()","last_item = 80; cart = [199, 499, 349, 250, 120]"],["cart[:3]","[199, 499, 349]"],["sum(cart)","Total bill: Rs. 1417"]]},
-exp:"Lists preserve insertion order and allow duplicate prices, making them ideal for a shopping cart. Notice the difference between append() (adds one item—even a list—as a single element) and extend() (flattens multiple items individually into the list).",tip:"pop() returns the removed value, whereas remove() searches by value and returns None."},
-{id:"Q40",title:"Tuple unpacking & fixed GPS coordinate guard",tags:"unit4 tuple immutable unpacking coordinates typeerror",
-problem:"Unit IV (Part 2): Store fixed GPS coordinates in a tuple, unpack latitude and longitude in one line, and demonstrate tuple immutability.",
-code:`vit_campus = (18.4633, 73.8687)  # (lat, lon)
-lat, lon = vit_campus             # tuple unpacking
-print(f"Latitude: {lat}, Longitude: {lon}")
-
-# Single-element tuple needs a trailing comma!
-region = ("Pune",)
-print("Type:", type(region), "Reversed:", vit_campus[::-1])
-
-# Tuples protect fixed records from accidental edits:
-# vit_campus[0] = 0.0  -> TypeError: 'tuple' object does not support item assignment`,
-ipo:{i:"fixed campus GPS coordinates (18.4633, 73.8687)",p:"unpack tuple values into lat and lon, create a 1-element tuple with trailing comma, and reverse via slicing",o:"unpacked latitude & longitude, type confirmation, and reversed tuple"},
-algo:["Start","Store fixed coordinates in tuple vit_campus = (18.4633, 73.8687)","Unpack values in one line: lat, lon = vit_campus","Create a single-element tuple ('Pune',) using a trailing comma","Slice with [::-1] to display reversed coordinates","Stop"],
-dry:{inp:"vit_campus = (18.4633, 73.8687)",rows:[["lat, lon = vit_campus","lat = 18.4633, lon = 73.8687"],["region = ('Pune',)","<class 'tuple'>"],["vit_campus[::-1]","(73.8687, 18.4633)"],["vit_campus[0] = 0.0","Raises TypeError (protected!)"]]},
-exp:"Tuples are ordered and immutable—once created, values cannot be overwritten or deleted individually. Always include a trailing comma for a single-item tuple like ('Pune',), because ('Pune') without a comma is just a plain string.",tip:"The number of variables on the left during unpacking must match the tuple length, or Python raises a ValueError."},
-{id:"Q41",title:"Set operations & visitor log deduplication",tags:"unit4 set union intersection difference symmetric deduplicate",
-problem:"Unit IV (Part 3): Deduplicate a visitor log with set() and perform union, intersection, difference, and symmetric difference on two sets.",
-code:`log = ['R101', 'R102', 'R101', 'R103', 'R102']
-unique_visitors = set(log)
-print("Unique visitors:", unique_visitors)
-print("Total visits:", len(log), "| Unique:", len(unique_visitors))
-
-A = {0, 2, 4, 6, 8}
-B = {1, 2, 3, 4, 5}
-print("Union (A | B):", A | B)
-print("Intersection (A & B):", A & B)
-print("Difference (A - B):", A - B)
-print("Symmetric Diff (A ^ B):", A ^ B)`,
-ipo:{i:"a visitor log list with duplicates and two sets A and B",p:"convert log to a set to remove duplicates, then apply |, &, -, and ^ operators",o:"unique visitor set, counts, and all four set operation results"},
-algo:["Start","Convert list log to unique_visitors = set(log)","Print unique visitors, total count, and unique count","Define sets A and B","Compute Union (A | B), Intersection (A & B), Difference (A - B), and Symmetric Difference (A ^ B)","Print results","Stop"],
-dry:{inp:"log = ['R101','R102','R101','R103','R102']; A={0,2,4,6,8}, B={1,2,3,4,5}",rows:[["set(log)","{'R101', 'R102', 'R103'} (3 unique)"],["A | B","{0, 1, 2, 3, 4, 5, 6, 8}"],["A & B","{2, 4}"],["A - B","{0, 6, 8}"],["A ^ B","{0, 1, 3, 5, 6, 8}"]]},
-exp:"Sets use a hash table under the hood, making membership tests (x in set) roughly O(1) and automatically discarding duplicate entries. Remember: {} creates an empty dictionary, so always call set() for an empty set.",tip:"Use discard(x) instead of remove(x) if the item might not exist—discard() never raises a KeyError."},
-{id:"Q42",title:"Student marks lookup using dictionary methods",tags:"unit4 dictionary dict get setdefault fromkeys keys values items",
-problem:"Unit IV (Part 3): Look up student marks safely with .get(), initialize defaults with .fromkeys() and .setdefault(), and inspect keys, values, and items.",
-code:`marks = {'R101': 82, 'R102': 91, 'R103': 74}
-print("R102 marks:", marks.get('R102', "Not found"))
-print("R999 marks:", marks.get('R999', "Not found"))
-
-# setdefault() returns existing value or inserts default
-grade = marks.setdefault('R104', 85)
-print("After setdefault:", marks)
-
-# fromkeys() builds a dict with shared default value
-cities = ('Paris', 'Athens', 'Madrid')
-atlas = dict.fromkeys(cities, 'Europe')
-print("Fromkeys:", atlas)
-print("Pairs:", list(marks.items()))`,
-ipo:{i:"a student marks dictionary and a tuple of city names",p:"safely query keys with .get(), insert missing entries with .setdefault(), and generate a uniform dictionary with dict.fromkeys()",o:"lookup results, updated dictionary, and key-value pairs"},
-algo:["Start","Create marks dictionary mapping roll numbers to scores","Use marks.get(key, 'Not found') for safe lookups without KeyError","Use marks.setdefault('R104', 85) to insert a default if missing","Create atlas using dict.fromkeys(cities, 'Europe')","Print results and marks.items()","Stop"],
-dry:{inp:"marks = {'R101': 82, 'R102': 91, 'R103': 74}",rows:[["marks.get('R102', 'Not found')","91"],["marks.get('R999', 'Not found')","'Not found' (no crash)"],["marks.setdefault('R104', 85)","inserts 'R104': 85, returns 85"],["dict.fromkeys(cities, 'Europe')","{'Paris': 'Europe', 'Athens': 'Europe', 'Madrid': 'Europe'}"]]},
-exp:"Dictionaries store unique, immutable keys mapped to values with O(1) average lookup speed. Unlike marks['R999'] which crashes with a KeyError, .get() returns None or your custom default safely.",tip:"keys(), values(), and items() return live dictionary views—not static lists."},
-{id:"Q43",title:"Base conversion & character code inspector",tags:"unit4 conversion int binary hex oct ord chr complex dict",
-problem:"Unit IV (Part 4): Perform implicit and explicit data type conversions including binary int(s, 2), hex(), oct(), ord(), chr(), and dict(pairs).",
-code:`s = "101"
-print("Binary to int:", int(s, 2))       # 5
-print("As float:", float(s))             # 101.0
-
-num = 65
-print("chr(65):", chr(num), "| ord('A'):", ord('A'))
-print("hex(56):", hex(56), "| oct(56):", oct(56))
-
-pairs = (('a', 1), ('f', 2), ('g', 3))
-print("dict(pairs):", dict(pairs))
-print("complex(1, 2):", complex(1, 2))`,
-ipo:{i:"binary string '101', integer 65, and tuple of key-value pairs",p:"convert binary strings with int(s, 2), characters/codes with ord()/chr(), bases with hex()/oct(), and pairs with dict()",o:"converted integers, characters, base strings, dictionary, and complex number"},
-algo:["Start","Convert binary string '101' to base-10 int using int(s, 2) and float(s)","Convert ASCII/Unicode 65 to character with chr(65) and back with ord('A')","Convert 56 to hexadecimal and octal strings using hex() and oct()","Build a dictionary from nested pairs via dict(pairs) and create complex(1, 2)","Stop"],
-dry:{inp:"s = '101', num = 65",rows:[["int('101', 2)","5 (1×4 + 0×2 + 1×1)"],["chr(65) / ord('A')","'A' / 65"],["hex(56) / oct(56)","'0x38' / '0o70'"],["dict((('a',1),('f',2),('g',3)))","{'a': 1, 'f': 2, 'g': 3}"]]},
-exp:"Python converts types implicitly when safe (e.g., int + float -> float), and explicitly using int(a, base), float(), ord(), chr(), hex(), oct(), str(), complex(), and dict(). Form and input() data always arrives as text (str), so explicit conversion prevents bugs like '25' + '3' == '253'.",tip:"chr() and ord() are exact inverses for single Unicode characters."},
-{id:"Q44",title:"Clean & classify data with comprehensions",tags:"unit4 comprehension list set dict filter if-else isdigit",
-problem:"Unit IV (Part 4): Filter messy form inputs using a list comprehension and classify values using a dictionary comprehension with an if-else expression.",
-code:`raw_ages = ['21', '19', 'twenty', '22', '18']
-
-# Filter valid numeric strings and convert to int
-clean_ages = [int(a) for a in raw_ages if a.isdigit()]
-print("Valid ages:", clean_ages)
-
-# Classify each age using an if-else expression
-status = {a: ("adult" if a >= 18 else "minor") for a in clean_ages}
-print("Status:", status)
-
-# Set comprehension for unique even squares
-nums = [1, 2, 2, 3, 4, 5, 6]
-even_sq = {n * n for n in nums if n % 2 == 0}
-print("Unique even squares:", even_sq)`,
-ipo:{i:"messy string list raw_ages and integer list nums",p:"filter digits with a.isdigit() in a list comprehension, map adult/minor in a dict comprehension, and square evens in a set comprehension",o:"cleaned integer list, classification dict, and unique even squares set"},
-algo:["Start","Define raw_ages containing valid numbers and invalid text ('twenty')","Use [int(a) for a in raw_ages if a.isdigit()] to safely filter and convert","Use {a: ('adult' if a >= 18 else 'minor') for a in clean_ages} to classify each age","Use {n * n for n in nums if n % 2 == 0} to collect unique even squares","Print all results","Stop"],
-dry:{inp:"raw_ages = ['21', '19', 'twenty', '22', '18']",rows:[["a.isdigit() filter","keeps '21', '19', '22', '18'; drops 'twenty'"],["clean_ages","[21, 19, 22, 18]"],["status dict comp","{21: 'adult', 19: 'adult', 22: 'adult', 18: 'adult'}"],["even_sq set comp","{16, 4, 36} (unique squares of 2, 4, 6)"]]},
-exp:"Comprehensions build new lists, sets, or dictionaries in a single readable, C-optimized line. Put 'if condition' AFTER the for-loop to FILTER items out; put 'A if cond else B' BEFORE the for-loop to choose a value for every item without dropping any.",tip:"If a loop needs multiple statements or side effects like print(), stick to a regular for-loop for clarity."}
+print(type(student))
+print(student)
+print(f"Hello {student['Name']}")`,
+ipo:{i:"a predefined dictionary student with 4 key-value pairs",p:"inspect its type with type(), print the full dictionary, and look up student['Name']",o:"dictionary type, contents, and greeting using the 'Name' value"},
+algo:["Start","Create dictionary student with keys Name, class, div, Branch","Print type(student) to confirm <class 'dict'>","Print the full student dictionary","Access student['Name'] inside an f-string and print the greeting","Stop"],
+dry:{inp:"student = {'Name': 'Tejas', 'class': 'FY', 'div': 'F', 'Branch': 'AIDS'}",rows:[["type(student)","<class 'dict'>"],["print(student)","{'Name': 'Tejas', 'class': 'FY', 'div': 'F', 'Branch': 'AIDS'}"],["student['Name']","'Tejas' -> prints Hello Tejas"]]},
+exp:"A dictionary stores data as key: value pairs inside curly braces { }. Keys are unique identifiers (like 'Name') used to retrieve their matching values directly with square brackets student['Name']. Using single quotes inside f\"...\" ensures compatibility across all Python 3 versions.",tip:"In Python 3.11 and earlier, reusing double quotes inside a double-quoted f-string raises a SyntaxError, so always use single quotes inside {student['Name']}."},
+{id:"Q40",title:"Print values of a dictionary",tags:"dictionary dict values method view",
+problem:"Program to print all values of a dictionary.",
+code:`student = {"Name": "Tejas", "class": "FY", "div": "F", "Branch": "AIDS"}
+print(student.values())`,
+ipo:{i:"a dictionary student",p:"call the built-in .values() method on student",o:"a dict_values view of all stored values"},
+algo:["Start","Create dictionary student with key-value pairs","Call student.values() to collect all values","Print the result","Stop"],
+dry:{inp:"student = {'Name': 'Tejas', 'class': 'FY', 'div': 'F', 'Branch': 'AIDS'}",rows:[["student.values()","dict_values(['Tejas', 'FY', 'F', 'AIDS'])"],["print","dict_values(['Tejas', 'FY', 'F', 'AIDS'])"]]},
+exp:"The .values() method returns a live view object containing every value in the dictionary without its keys. If you need a regular list instead of a dict_values view, wrap it in list(student.values()).",tip:""},
+{id:"Q41",title:"Print keys of a dictionary",tags:"dictionary dict keys method view",
+problem:"Program to print all keys of a dictionary.",
+code:`student = {"Name": "Tejas", "class": "FY", "div": "F", "Branch": "AIDS"}
+print(student.keys())`,
+ipo:{i:"a dictionary student",p:"call the built-in .keys() method on student",o:"a dict_keys view of all dictionary keys"},
+algo:["Start","Create dictionary student with key-value pairs","Call student.keys() to retrieve all keys","Print the result","Stop"],
+dry:{inp:"student = {'Name': 'Tejas', 'class': 'FY', 'div': 'F', 'Branch': 'AIDS'}",rows:[["student.keys()","dict_keys(['Name', 'class', 'div', 'Branch'])"],["print","dict_keys(['Name', 'class', 'div', 'Branch'])"]]},
+exp:"The .keys() method returns a dynamic view of all keys in insertion order (since Python 3.7). It updates automatically if keys are later added or deleted from the dictionary.",tip:""},
+{id:"Q42",title:"Insert and delete items from a dictionary",tags:"dictionary dict insert delete del key",
+problem:"Program to insert a new key-value pair and delete an existing entry from a dictionary.",
+code:`dict1 = {"a": 1, "b": 2, "c": 3}
+dict1["d"] = 4
+del dict1["b"]
+print(dict1)`,
+ipo:{i:"dictionary dict1 = {'a': 1, 'b': 2, 'c': 3}",p:"insert key 'd' with value 4, then delete key 'b' using del",o:"the updated dictionary"},
+algo:["Start","Initialize dict1 = {'a': 1, 'b': 2, 'c': 3}","Assign dict1['d'] = 4 to insert a new entry","Run del dict1['b'] to remove key 'b' and its value","Print dict1","Stop"],
+dry:{inp:"dict1 = {'a': 1, 'b': 2, 'c': 3}",rows:[["dict1['d'] = 4","{'a': 1, 'b': 2, 'c': 3, 'd': 4}"],["del dict1['b']","{'a': 1, 'c': 3, 'd': 4}"],["print(dict1)","{'a': 1, 'c': 3, 'd': 4}"]]},
+exp:"Assigning to a new key (dict1['d'] = 4) inserts it; assigning to an existing key updates its value. The del keyword removes the specified key-value pair immediately (make sure the key exists first, or use .pop(key, None) to avoid a KeyError).",tip:""},
+{id:"Q43",title:"Sort a dictionary by value (ascending & descending)",tags:"dictionary dict sort sorted lambda values ascending descending",
+problem:"Program to sort a dictionary by its values in both ascending and descending order.",
+code:`dict1 = {"ravi": 89, "zoya": 98, "karan": 76}
+asc = dict(sorted(dict1.items(), key=lambda x: x[1]))
+desc = dict(sorted(dict1.items(), key=lambda x: x[1], reverse=True))
+print("Ascending:", asc)
+print("Descending:", desc)`,
+ipo:{i:"dictionary dict1 mapping student names to scores",p:"extract (key, value) pairs with .items(), sort by value x[1] using sorted() + lambda, and convert back with dict()",o:"two sorted dictionaries: ascending and descending by value"},
+algo:["Start","Initialize dict1 = {'ravi': 89, 'zoya': 98, 'karan': 76}","Sort dict1.items() by value (x[1]) in ascending order and wrap in dict()","Sort dict1.items() by value with reverse=True for descending order and wrap in dict()","Print asc and desc","Stop"],
+dry:{inp:"dict1 = {'ravi': 89, 'zoya': 98, 'karan': 76}",rows:[["dict1.items()","[('ravi', 89), ('zoya', 98), ('karan', 76)]"],["sorted(..., key=lambda x: x[1])","[('karan', 76), ('ravi', 89), ('zoya', 98)]"],["dict(asc)","{'karan': 76, 'ravi': 89, 'zoya': 98}"],["dict(desc) with reverse=True","{'zoya': 98, 'ravi': 89, 'karan': 76}"]]},
+exp:"Each item in dict1.items() is a tuple (key, value), so x[0] is the key and x[1] is the value. Passing key=lambda x: x[1] tells sorted() to compare values instead of keys, and wrapping the sorted list of tuples in dict() rebuilds a dictionary in that exact order.",tip:"Added print() statements for asc and desc so the sorted results display when run."},
+{id:"Q44",title:"Concatenate dictionaries to create a new one",tags:"dictionary dict concatenate unpack merge new_dict",
+problem:"Program to concatenate two dictionaries to create a brand-new dictionary.",
+code:`dict1 = {"a": 1, "b": 2}
+dict2 = {"c": 3, "d": 4, "e": 5}
+new_dict = {**dict1, **dict2}
+print(new_dict)`,
+ipo:{i:"two dictionaries dict1 and dict2",p:"unpack both dictionaries into a new dictionary literal using **",o:"a new concatenated dictionary new_dict"},
+algo:["Start","Initialize dict1 and dict2","Unpack both with new_dict = {**dict1, **dict2}","Print new_dict","Stop"],
+dry:{inp:"dict1 = {'a': 1, 'b': 2}, dict2 = {'c': 3, 'd': 4, 'e': 5}",rows:[["**dict1","unpacks 'a': 1, 'b': 2"],["**dict2","unpacks 'c': 3, 'd': 4, 'e': 5"],["new_dict","{'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5}"]]},
+exp:"The ** operator unpacks all key-value pairs from each dictionary into a fresh dictionary without modifying dict1 or dict2. If both share a key, the later dictionary (dict2) wins. In Python 3.9+, you can also write dict1 | dict2.",tip:""},
+{id:"Q45",title:"Check if a key exists in a dictionary",tags:"dictionary dict key exists membership in",
+problem:"Program to check whether a given key already exists in a dictionary.",
+code:`dict1 = {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5}
+if "b" in dict1:
+    print("b exists in dictionary")
+else:
+    print("b does not exist")`,
+ipo:{i:"dictionary dict1 and target key 'b'",p:"test key membership using 'b' in dict1",o:"message stating whether the key exists"},
+algo:["Start","Initialize dict1","Check if 'b' in dict1","If True, print 'b exists in dictionary'","Else print 'b does not exist'","Stop"],
+dry:{inp:"dict1 = {'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5}",rows:[["'b' in dict1","True (found key 'b')"],["print","b exists in dictionary"]]},
+exp:"Using 'key in dict1' checks only the dictionary's keys—not its values—and runs in O(1) average time thanks to Python's internal hash table.",tip:""},
+{id:"Q46",title:"Merge two dictionaries in place",tags:"dictionary dict merge update combine",
+problem:"Program to merge two Python dictionaries using update().",
+code:`dict1 = {"a": 1, "b": 2, "c": 3}
+dict2 = {"d": 4, "e": 5, "f": 6, "g": 7}
+dict1.update(dict2)
+print(dict1)`,
+ipo:{i:"two dictionaries dict1 and dict2",p:"call dict1.update(dict2) to copy all pairs from dict2 into dict1",o:"merged dictionary dict1"},
+algo:["Start","Initialize dict1 and dict2","Call dict1.update(dict2)","Print dict1","Stop"],
+dry:{inp:"dict1 = {'a': 1, 'b': 2, 'c': 3}, dict2 = {'d': 4, 'e': 5, 'f': 6, 'g': 7}",rows:[["dict1.update(dict2)","adds 'd', 'e', 'f', 'g' into dict1"],["print(dict1)","{'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5, 'f': 6, 'g': 7}"]]},
+exp:"Unlike {**dict1, **dict2} which creates a brand-new dictionary, dict1.update(dict2) modifies dict1 directly in place and returns None. Any matching keys in dict1 get overwritten with dict2's values.",tip:""}
 ];
 
 /* ===== STEP-BY-STEP BEGINNER CURRICULUM (ZERO TO FLUENT, UNIVERSAL FOR ALL STUDENTS) ===== */
@@ -2282,12 +2254,12 @@ function resetProgress(){
 const $=s=>document.querySelector(s),app=$("#app");
 const COL=["#5b5bf0","#ff6b4a","#10b981","#e64980","#f59f00","#0ea5e9","#8b5cf6","#22c55e","#ef4444","#4f46e5"];
 const CATS=[
-  {id:"all",label:"All (44)",ids:null},
+  {id:"all",label:"All (46)",ids:null},
   {id:"basics",label:"Basics & Math",ids:new Set(["Q1","Q2","Q3","Q4","Q8","Q9","Q10","Q11","Q19"])},
   {id:"cond",label:"Conditionals",ids:new Set(["Q5","Q6","Q7","Q12","Q13","Q14","Q15"])},
   {id:"loops",label:"Loops & Sequences",ids:new Set(["Q16","Q17","Q18","Q20","Q21","Q22","Q23","Q24","Q25","Q26","Q27"])},
   {id:"lists",label:"Lists & Tuples",ids:new Set(["Q28","Q29","Q30","Q31","Q32","Q33","Q34","Q35","Q36","Q37","Q38"])},
-  {id:"unit4",label:"Unit IV • DS & Comp",ids:new Set(["Q39","Q40","Q41","Q42","Q43","Q44"])}
+  {id:"dicts",label:"Dictionaries",ids:new Set(["Q39","Q40","Q41","Q42","Q43","Q44","Q45","Q46"])}
 ];
 
 function cleanCode(c){
@@ -2305,7 +2277,7 @@ function copyCode(btn,raw){
  });
 }
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const KW=new Set(["import","from","if","elif","else","for","in","and","or","not","def","return","while","break","True","False"]);
+const KW=new Set(["import","from","if","elif","else","for","in","and","or","not","def","return","while","break","True","False","del","lambda"]);
 const FN=new Set(["print","input","int","float","map","round","range","split","ceil","randint","sqrt","len","join","tuple","append","extend","insert","remove","pop","index","count","sort","reverse","min","max","enumerate","sorted","set","list","str","sum","bool","type","add","update","discard","union","intersection","difference","symmetric_difference","isdisjoint","issubset","issuperset","intersection_update","difference_update","symmetric_difference_update","copy","get","keys","values","items","fromkeys","setdefault","dict","frozenset","ord","chr","hex","oct","complex","isdigit"]);
 function hl(src){
  return src.replace(/#.*$|"""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|\b[A-Za-z_]\w*\b|\b\d+(?:\.\d+)?\b/gm,tok=>{
@@ -2407,7 +2379,7 @@ function syllabus(){
  const chips=CATS.map(c=>`<button class="chip ${cat===c.id?"on":""}" onclick="cat='${c.id}';syllabusChips();list(true)">${c.label}</button>`).join("");
  app.innerHTML=`
 <h1>Syllabus questions</h1>
-<p class="muted">Search by name, topic or question number—like “list”, “tuple”, “comprehension” or “Q44”—or filter by category.</p>
+<p class="muted">Search by name, topic or question number—like “list”, “dictionary”, “sort” or “Q46”—or filter by category.</p>
 <div class="search-wrap">
   <span class="search-ico" aria-hidden="true">🔍</span>
   <input class="search" id="s" type="search" placeholder="Search ${PROGRAMS.length} Python programs..." value="${esc(q)}" aria-label="Search programs">
@@ -3102,7 +3074,7 @@ if(finePointer&&!rm){
 /* ===== SPLIT-FLAP DEPARTURE BOARD ===== */
 const FC=` ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&=;:'"%,./?°`;
 const ACC=[["#dc2626","#b91c1c","#fff"],["#f97316","#ea580c","#fff"],["#facc15","#eab308","#171717"],["#16a34a","#15803d","#fff"],["#2563eb","#1d4ed8","#fff"],["#7c3aed","#6d28d9","#fff"],["#fff","#f5f5f5","#171717"]];
-const MSG=[["WELCOME TO","MY PYTHON PROGRAMS"],["LEARN ONE PROGRAM","AT A TIME"],["INPUT","PROCESS","OUTPUT"],["UNIT IV: LIST, TUPLE","SET, DICT & COMP"],["Q1 TO Q44","SOLVED STEP BY STEP"]];
+const MSG=[["WELCOME TO","MY PYTHON PROGRAMS"],["LEARN ONE PROGRAM","AT A TIME"],["INPUT","PROCESS","OUTPUT"],["UNIT IV: LIST, TUPLE","SET, DICT & COMP"],["Q1 TO Q46","SOLVED STEP BY STEP"]];
 let cells=[],bt=null,bi=0;
 function initBoard(){
  clearInterval(bt);cells.forEach(k=>k.t.forEach(clearTimeout));cells=[];
