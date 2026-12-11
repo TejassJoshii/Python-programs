@@ -1,143 +1,651 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Python Programs</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>My Python Programs — Learn One Program at a Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mute:#5b6784;--line:#d5dcea;--acc:#2f5bea;--hi:#ffe14d;--code:#101828;--codeink:#e6edf7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1424;--card:#171f35;--ink:#e8edf8;--mute:#95a1bf;--line:#2a3555;--acc:#7c9bff;--hi:#8a7400;--code:#080c18}}
-:root[data-theme=dark]{--bg:#0e1424;--card:#171f35;--ink:#e8edf8;--mute:#95a1bf;--line:#2a3555;--acc:#7c9bff;--hi:#8a7400;--code:#080c18}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --bg:#eef2fb;
+  --bg-elev:#ffffff;
+  --card:rgba(255,255,255,.86);
+  --card-solid:#ffffff;
+  --ink:#11182c;
+  --mute:#525f7f;
+  --line:rgba(20,33,61,.12);
+  --line-strong:rgba(20,33,61,.22);
+  --acc:#4f46e5;
+  --acc2:#8b5cf6;
+  --coral:#ff6b4a;
+  --mint:#10b981;
+  --hi:#fef08a;
+  --code:#0b1020;
+  --codeink:#e6edf7;
+  --shadow-sm:0 6px 18px rgba(17,24,44,.07);
+  --shadow-md:0 14px 36px rgba(17,24,44,.11);
+  --shadow-lg:0 26px 60px rgba(34,30,100,.18);
+  --glow:rgba(79,70,229,.14);
+  --radius:16px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#03050c;
+    --bg-elev:#0a1020;
+    --card:rgba(12,17,34,.74);
+    --card-solid:#0b1122;
+    --ink:#f1f5ff;
+    --mute:#98a8cc;
+    --line:rgba(148,163,196,.16);
+    --line-strong:rgba(148,163,196,.3);
+    --acc:#7c8cff;
+    --acc2:#a78bfa;
+    --coral:#ff7854;
+    --mint:#14b8a6;
+    --hi:#854d0e;
+    --code:#040711;
+    --shadow-sm:0 8px 24px rgba(0,0,0,.42);
+    --shadow-md:0 16px 42px rgba(0,0,0,.52);
+    --shadow-lg:0 30px 72px rgba(0,0,0,.68);
+    --glow:rgba(124,140,255,.2);
+  }
+}
+:root[data-theme=dark]{
+  --bg:#03050c;
+  --bg-elev:#0a1020;
+  --card:rgba(12,17,34,.74);
+  --card-solid:#0b1122;
+  --ink:#f1f5ff;
+  --mute:#98a8cc;
+  --line:rgba(148,163,196,.16);
+  --line-strong:rgba(148,163,196,.3);
+  --acc:#7c8cff;
+  --acc2:#a78bfa;
+  --coral:#ff7854;
+  --mint:#14b8a6;
+  --hi:#854d0e;
+  --code:#040711;
+  --shadow-sm:0 8px 24px rgba(0,0,0,.42);
+  --shadow-md:0 16px 42px rgba(0,0,0,.52);
+  --shadow-lg:0 30px 72px rgba(0,0,0,.68);
+  --glow:rgba(124,140,255,.2);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 74px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;background-image:radial-gradient(700px 450px at 90% -5%,rgba(124,92,255,.25),transparent),radial-gradient(550px 420px at -5% 25%,rgba(255,122,89,.18),transparent),radial-gradient(600px 400px at 70% 100%,rgba(18,184,148,.14),transparent);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.65 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+  transition:background-color .4s ease,color .35s ease;
+}
+
+/* Aesthetic Canvas Silk-Wave & Bokeh Backdrop */
+.bg-fx{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;
+  background:radial-gradient(120% 90% at 20% 0%,#150c2e 0%,#070512 52%,#04030a 100%);
+}
+:root[data-theme=light] .bg-fx{
+  background:radial-gradient(120% 90% at 20% 0%,#efe9fb 0%,#f7f5f2 55%,#fdfbf7 100%);
+}
+#bg-canvas,#fx-canvas{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+}
+#bg-canvas{z-index:-1}
+#fx-canvas{z-index:9997;display:none}
+html.custom-cursor #fx-canvas{display:block}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
 code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:10px 16px;flex-wrap:wrap;transition:padding .25s,box-shadow .25s}
-header.sm{padding:5px 16px;box-shadow:0 6px 20px rgba(20,33,61,.14)}
-.logo{font:800 20px 'Bricolage Grotesque',sans-serif;margin-right:auto;cursor:pointer;background:linear-gradient(transparent 62%,rgba(255,200,40,.7) 62%)}
-nav button,.tbtn{font:inherit;background:none;border:0;color:var(--ink);padding:6px 12px;cursor:pointer;border-radius:6px}
-nav button.on{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff}
+
+/* Top Scroll Progress Bar */
+#bar{
+  position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3.5px;width:100%;
+  transform-origin:0 50%;transform:scaleX(var(--p,0));
+  background:linear-gradient(90deg,var(--acc),var(--acc2),var(--coral),var(--mint));
+  box-shadow:0 0 12px rgba(91,91,240,.5);
+  z-index:50;pointer-events:none;
+}
+
+/* Sticky Glass Header */
+header{
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:25;
+  max-width:1040px;margin:10px auto 0;
+  background:color-mix(in srgb,var(--card-solid) 76%,transparent);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow-sm);
+  display:flex;gap:8px;align-items:center;padding:10px 16px;flex-wrap:wrap;
+  transition:padding .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,transform .3s ease,border-radius .3s ease;
+}
+@media(max-width:1060px){header{margin:8px 12px 0}}
+header.sm{
+  padding:7px 14px;
+  box-shadow:var(--shadow-md);
+  border-color:var(--line-strong);
+}
+.logo{
+  display:inline-flex;align-items:center;gap:9px;
+  font:800 19px 'Bricolage Grotesque',sans-serif;
+  margin-right:auto;cursor:pointer;
+  padding:4px 8px;border-radius:10px;
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#fff;font:800 15px 'JetBrains Mono',monospace;
+  box-shadow:0 6px 14px rgba(79,70,229,.3);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.08)}
+.logo-text{background:linear-gradient(transparent 66%,rgba(255,200,40,.55) 66%)}
+
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav button,.tbtn,.icon-btn{
+  position:relative;overflow:hidden;
+  font:600 14.5px 'Plus Jakarta Sans',system-ui,sans-serif;
+  background:none;border:1px solid transparent;color:var(--ink);
+  padding:7px 14px;cursor:pointer;border-radius:10px;
+  transition:color .2s,background-color .2s,transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s;
+}
+nav button:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+nav button.on{
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.32);
+}
+.hdr-tools{display:flex;gap:7px;align-items:center}
+.icon-btn{
+  width:36px;height:36px;padding:0;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--card);border-radius:10px;
+  font-size:16px;
+}
+.icon-btn:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.fx-pill{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:6px;
+  height:36px;padding:0 12px;border-radius:10px;
+  font:600 12.5px 'JetBrains Mono',monospace;
+  border:1px solid var(--line);background:var(--card);color:var(--mute);
+  cursor:pointer;transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.fx-pill:hover{border-color:var(--acc);color:var(--ink);transform:translateY(-1px)}
+.fx-pill .fx-dot{width:7px;height:7px;border-radius:50%;background:var(--mute);transition:all .25s ease}
+.fx-pill.on{
+  background:linear-gradient(135deg,rgba(124,140,255,.22),rgba(56,189,248,.18));
+  border-color:var(--acc);color:var(--ink);
+  box-shadow:0 0 18px rgba(124,140,255,.28);
+}
+.fx-pill.on .fx-dot{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:36px 0 10px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(34px,7vw,60px);font-weight:800;max-width:14ch}
-.hero p{max-width:60ch;color:var(--mute);font-size:18px}
-.mark{background:linear-gradient(transparent 58%,rgba(255,122,89,.55) 58%)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.big{font:600 16px 'Bricolage Grotesque',sans-serif;border:0;box-shadow:0 6px 18px rgba(91,91,240,.25);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 20px;cursor:pointer;transition:transform .15s}
-.big:hover{transform:translateY(-2px)}
-.big.p{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff}
-.big:not(.p){box-shadow:0 6px 18px rgba(0,0,0,.1)}
+
+main{max-width:1000px;margin:0 auto;padding:24px 18px 80px}
+
+/* Hero Section */
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center;padding:30px 0 14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding-top:16px}}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 12.5px 'JetBrains Mono',monospace;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 24%,transparent);
+  padding:5px 12px;border-radius:999px;margin-bottom:14px;
+}
+.hero-kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.hero h1{font-size:clamp(34px,6.2vw,58px);font-weight:800;max-width:14ch;margin-bottom:.35em}
+.hero p{max-width:58ch;color:var(--mute);font-size:17.5px}
+.mark{background:linear-gradient(transparent 58%,rgba(255,107,74,.45) 58%);padding:0 4px;border-radius:4px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 20px}
+
+/* Tactile Animated Buttons */
+.big,.sm-btn,.chip,.tabs button,.item,.opt,.copy-btn,.step-pill,.fab-top{
+  position:relative;overflow:hidden;
+  --bx:50%;--by:50%;
+}
+.big{
+  display:inline-flex;align-items:center;gap:9px;
+  font:700 15.5px 'Bricolage Grotesque',sans-serif;
+  border:1px solid var(--line-strong);
+  border-radius:14px;background:var(--card-solid);color:var(--ink);
+  padding:13px 22px;cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .25s ease;
+  will-change:transform;
+}
+.big:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--acc)}
+.big:active,.sm-btn:active,.tabs button:active,.chip:active{transform:scale(.965) !important}
+.big.p{
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#fff;border-color:transparent;
+  box-shadow:0 10px 26px rgba(79,70,229,.34);
+}
+.big.p:hover{box-shadow:0 16px 34px rgba(79,70,229,.45)}
+.big .arr{display:inline-block;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.big:hover .arr{transform:translateX(4px)}
+
+/* Specular hover sheen on primary buttons */
+.big.p::before,.sm-btn.p::before{
+  content:"";position:absolute;top:-50%;left:-65%;width:45%;height:200%;
+  background:linear-gradient(115deg,transparent,rgba(255,255,255,.32),transparent);
+  transform:rotate(20deg);
+  transition:left .65s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.big.p:hover::before,.sm-btn.p:hover::before{left:130%}
+
+/* Cursor-aware radial glow inside buttons & cards */
+.big::after,.sm-btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(140px circle at var(--bx) var(--by),rgba(255,255,255,.22),transparent 70%);
+  transition:opacity .25s ease;
+}
+.big:hover::after,.sm-btn:hover::after{opacity:1}
+
+/* Material ink ripple */
+.ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:currentColor;opacity:.22;
+  transform:scale(0);
+  animation:rippleAnim .58s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes rippleAnim{to{transform:scale(2.8);opacity:0}}
+
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.stats span{font-size:13px;background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px;color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:24px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 4px 14px rgba(20,33,61,.07);transition:transform .15s,box-shadow .15s}
-.box:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,33,61,.14)}
+.stats span{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 13px 'JetBrains Mono',monospace;
+  background:var(--card);border:1px solid var(--line);
+  padding:5px 13px;border-radius:999px;color:var(--mute);
+  backdrop-filter:blur(8px);
+}
+
+/* Cards & Interactive Surface Spotlight */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:20px}
+.box{
+  position:relative;
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;box-shadow:var(--shadow-sm);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .25s ease;
+}
+.box::before,.item::before,.dash-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 70%);
+  transition:opacity .3s ease;
+}
+.box:hover::before,.item:hover::before,.dash-card:hover::before{opacity:1}
+.box.hoverable:hover,.mod-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.facts .box:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
 .box h3{font-size:18px}.box p{margin:0;color:var(--mute)}
-.search{width:100%;font:inherit;padding:14px 18px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,33,61,.08);background:var(--card);color:var(--ink);margin:6px 0 16px}
-.list{display:grid;gap:10px}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 10px rgba(20,33,61,.06);padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:transform .15s,box-shadow .15s}
-.item:hover{transform:translateX(4px);box-shadow:0 8px 20px rgba(20,33,61,.14);border-color:var(--ink)}
-.item .q{font:600 14px 'JetBrains Mono',monospace;background:var(--c);color:#fff;padding:4px 9px;border-radius:8px;text-align:center;min-width:42px}
-.qq{background:var(--c);color:#fff;padding:2px 12px;border-radius:10px;font:600 .6em 'JetBrains Mono',monospace;vertical-align:middle;margin-right:8px}
-.tag{font-size:12px;color:var(--mute);margin-left:auto;text-align:right}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
-.tabs button{font:inherit;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer}
-.tabs button.on{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;border-color:transparent}
-.win{background:var(--code);border-radius:14px;box-shadow:0 20px 50px rgba(60,50,160,.35);overflow:hidden;border:1px solid rgba(255,255,255,.08);margin:12px 0}
-.win .bar{display:flex;gap:7px;align-items:center;padding:11px 16px;background:rgba(255,255,255,.06)}
+
+/* Search & Category Filter Chips */
+.search-wrap{position:relative;margin:10px 0 12px}
+.search-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none;font-size:16px}
+.search{
+  width:100%;font:inherit;padding:14px 44px 14px 44px;
+  border:1px solid var(--line-strong);border-radius:14px;
+  box-shadow:var(--shadow-sm);background:var(--card-solid);color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 16%,transparent)}
+.search-clear{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  border:0;background:var(--line);color:var(--ink);width:26px;height:26px;
+  border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:13px;
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.chip{
+  font:600 13.5px 'Plus Jakarta Sans',sans-serif;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--mute);
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.chip:hover{border-color:var(--acc);color:var(--ink);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(79,70,229,.28)}
+.count-pill{margin-left:auto;font:600 12.5px 'JetBrains Mono',monospace;color:var(--mute)}
+
+/* Syllabus Program List Grid */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:11px}
+@media(max-width:520px){.list{grid-template-columns:1fr}}
+.item{
+  display:flex;gap:12px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow-sm);padding:13px 15px;cursor:pointer;text-align:left;
+  font:inherit;color:var(--ink);width:100%;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .2s ease;
+}
+.item:hover{transform:translateY(-2px) translateX(3px);box-shadow:var(--shadow-md);border-color:var(--c,var(--acc))}
+.item .q{
+  font:700 13.5px 'JetBrains Mono',monospace;background:var(--c);color:#fff;
+  padding:5px 10px;border-radius:9px;text-align:center;min-width:46px;flex-shrink:0;
+  box-shadow:0 4px 10px color-mix(in srgb,var(--c) 35%,transparent);
+}
+.item-mid{display:flex;flex-direction:column;min-width:0}
+.item-title{font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-sub{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-go{margin-left:auto;color:var(--mute);font:700 15px 'JetBrains Mono',monospace;transition:transform .25s cubic-bezier(.22,1,.36,1),color .2s}
+.item:hover .item-go{transform:translateX(4px);color:var(--c,var(--acc))}
+
+.qq{background:var(--c);color:#fff;padding:3px 13px;border-radius:10px;font:700 .58em 'JetBrains Mono',monospace;vertical-align:middle;margin-right:8px;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%}
+.tabs button{
+  font:600 14.5px 'Plus Jakarta Sans',sans-serif;border:0;border-radius:10px;
+  background:transparent;color:var(--mute);padding:8px 16px;cursor:pointer;
+  transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+
+/* Code Window */
+.win{
+  background:var(--code);border-radius:16px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);margin:12px 0;
+  transition:transform .22s ease-out,box-shadow .3s ease;
+}
+.win .bar{display:flex;gap:7px;align-items:center;padding:11px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.06)}
 .win .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}
 .win .bar i:nth-child(2){background:#ffbd2e}.win .bar i:nth-child(3){background:#27c93f}
-.win .bar b{margin-left:8px;font:400 12px 'JetBrains Mono',monospace;color:#8a96b4}
-.copy-btn{margin-left:auto;font:600 12px 'JetBrains Mono',monospace;background:rgba(255,255,255,.1);color:#e6edf7;border:1px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:6px;cursor:pointer;transition:background .15s}
-.copy-btn:hover{background:rgba(255,255,255,.2)}
-pre{background:var(--code);color:var(--codeink);padding:16px 20px;margin:0;overflow-x:auto;font-size:14.5px;line-height:1.65;tab-size:4}
+.win .bar b{margin-left:8px;font:500 12px 'JetBrains Mono',monospace;color:#8a96b4}
+.copy-btn{
+  margin-left:auto;font:600 12px 'JetBrains Mono',monospace;
+  background:rgba(255,255,255,.1);color:#e6edf7;
+  border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:8px;cursor:pointer;
+  transition:background .2s,transform .2s,border-color .2s;
+}
+.copy-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.copy-btn.ok{background:rgba(16,185,129,.25);border-color:#10b981;color:#a7f3d0}
+pre{background:var(--code);color:var(--codeink);padding:18px 20px;margin:0;overflow-x:auto;font-size:14.5px;line-height:1.68;tab-size:4}
 .k{color:#c792ea}.s{color:#c3e88d}.n{color:#f78c6c}.c{color:#7f8aa3;font-style:italic}.fn{color:#82aaff}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:15px}
-th{background:#5b5bf0;color:#fff}
+
+.scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;background:var(--card-solid);margin:0}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top;font-size:15px}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:600}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--acc) 3%,transparent)}
+
 .ipo-flow{display:flex;align-items:stretch;gap:12px;margin:12px 0;flex-wrap:wrap}
-.ipo-step{flex:1;min-width:190px;padding:12px 14px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:0 10px 10px 0}
-.ipo-step:nth-of-type(2){border-left-color:#ff7a59}
-.ipo-step:nth-of-type(3){border-left-color:#12b886}
-.ipo-step .lbl{font:700 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-bottom:4px;display:block}
-.ipo-step:nth-of-type(2) .lbl{color:#ff7a59}
-.ipo-step:nth-of-type(3) .lbl{color:#12b886}
+.ipo-step{
+  flex:1;min-width:190px;padding:15px 17px;border-left:4px solid var(--acc);
+  background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-radius:0 14px 14px 0;box-shadow:var(--shadow-sm);
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.ipo-step:hover{transform:translateY(-3px)}
+.ipo-step:nth-of-type(2){border-left-color:var(--coral)}
+.ipo-step:nth-of-type(3){border-left-color:var(--mint)}
+.ipo-step .lbl{font:700 12.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin-bottom:5px;display:block}
+.ipo-step:nth-of-type(2) .lbl{color:var(--coral)}
+.ipo-step:nth-of-type(3) .lbl{color:var(--mint)}
 .ipo-step p{margin:0;font-size:15.5px;color:var(--ink)}
 .ipo-arrow{display:flex;align-items:center;justify-content:center;font:800 22px 'JetBrains Mono',monospace;color:var(--mute);padding:0 2px;user-select:none}
 @media(max-width:680px){.ipo-flow{flex-direction:column;gap:6px}.ipo-arrow{transform:rotate(90deg);padding:2px 0}}
-ol{padding-left:22px}li{margin:6px 0}
-.tip{background:var(--hi);color:#14213d;padding:10px 14px;border-radius:8px;margin-top:14px}
-.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;box-shadow:0 3px 10px rgba(20,33,61,.06);transition:border-color .15s,color .15s,transform .15s}
-.back:hover{border-color:var(--acc);color:var(--acc);transform:translateX(-2px)}
+
+ol{padding-left:22px}li{margin:7px 0}
+.tip{background:var(--hi);color:#14213d;padding:12px 16px;border-radius:12px;margin-top:14px;font-weight:500}
+:root[data-theme=dark] .tip{color:#fef3c7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tip{color:#fef3c7}}
+
+.back{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:16px;
+  background:var(--card);border:1px solid var(--line-strong);border-radius:12px;
+  padding:8px 15px;font-weight:600;box-shadow:var(--shadow-sm);
+  transition:border-color .2s,color .2s,transform .22s cubic-bezier(.22,1,.36,1);
+}
+.back:hover{border-color:var(--acc);color:var(--acc);transform:translateX(-3px)}
+.detail-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
 .muted{color:var(--mute)}
-footer{text-align:center;color:var(--mute);padding:20px 16px 40px;font-size:14px}
-#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#5b5bf0,#ff7a59,#12b886);z-index:20}
-.rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.hero .win{transform:translateY(calc(var(--py,0)*1px)) rotate(calc(var(--rot,0)*1deg));will-change:transform}
-.path{position:relative;margin:18px 0 10px;padding-left:50px}
-.path::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--line)}
-.path .fill{position:absolute;left:15px;top:0;width:4px;border-radius:4px;background:linear-gradient(#5b5bf0,#ff7a59);height:0}
-.step{position:relative;padding:2px 0 34px;opacity:.4;transition:opacity .4s}
-.step.on{opacity:1}
-.step b{position:absolute;left:-50px;top:0;width:34px;height:34px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font:700 14px 'JetBrains Mono',monospace;transition:all .4s}
-.step.on b{background:linear-gradient(135deg,#5b5bf0,#9b5cff);border-color:transparent;color:#fff;transform:scale(1.12)}
-.step h3{margin:0 0 2px}.step p{margin:0;color:var(--mute);max-width:55ch}
-@media(prefers-reduced-motion:reduce){.step,.step b,header{transition:none}}
-.flip{display:grid;grid-template-columns:repeat(22,1fr);gap:2px;max-width:860px;margin:0 auto 24px;padding:clamp(6px,1.6vw,16px);background:#0d1222;border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 24px 60px rgba(20,20,80,.35)}
+footer{text-align:center;color:var(--mute);padding:28px 16px 48px;font-size:14px}
+
+/* Scroll Reveal & Dropic Gravity-Drop Animations */
+.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.rv-drop{
+  opacity:0;
+  transform:perspective(900px) translate3d(0,-46px,0) scale(.94) rotateX(7deg);
+  transition:opacity .52s ease-out,transform .72s cubic-bezier(.34,1.42,.64,1);
+  will-change:transform,opacity;
+}
+.rv-left{transform:translateX(-24px)}
+.rv-right{transform:translateX(24px)}
+.rv-scale{transform:scale(.94)}
+.rv.in,.rv-drop.in{opacity:1;transform:none}
+
+/* Tab / View panel entrance */
+.panel-in{animation:panelFade .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes panelFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Hero Code Card Parallax + 3D Tilt */
+.hero .win{transform:translate3d(0,calc(var(--py,0)*1px),0) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(calc(var(--rot,0)*1deg));will-change:transform}
+
+/* Scroll-linked 5-step path */
+.path{position:relative;margin:20px 0 12px;padding-left:54px}
+.path::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--line)}
+.path .fill{position:absolute;left:16px;top:0;width:4px;border-radius:4px;background:linear-gradient(var(--acc),var(--coral),var(--mint));height:0;box-shadow:0 0 12px rgba(79,70,229,.45)}
+.step{position:relative;padding:2px 0 32px;opacity:.38;transform:translateX(6px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.step.on{opacity:1;transform:none}
+.step b{
+  position:absolute;left:-54px;top:0;width:36px;height:36px;border-radius:50%;
+  background:var(--card-solid);border:3px solid var(--line-strong);
+  display:grid;place-items:center;font:700 14px 'JetBrains Mono',monospace;
+  transition:all .4s cubic-bezier(.22,1,.36,1);
+}
+.step.on b{
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  border-color:transparent;color:#fff;transform:scale(1.14);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent);
+}
+.step h3{margin:0 0 4px}.step p{margin:0;color:var(--mute);max-width:56ch}
+
+/* Split-Flap Departure Board */
+.flip-wrap{position:relative;max-width:880px;margin:0 auto 24px}
+.flip{
+  display:grid;grid-template-columns:repeat(22,1fr);gap:2.5px;
+  padding:clamp(8px,1.8vw,16px);
+  background:linear-gradient(180deg,#11172d,#090d1b);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  box-shadow:0 24px 60px rgba(15,18,55,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  cursor:pointer;
+}
 .fc{position:relative;aspect-ratio:3/5;perspective:140px;overflow:hidden;border-radius:3px;border:1px solid #05070f}
-.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65);z-index:5}
+.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.72);z-index:5}
 .h{position:absolute;left:0;right:0;height:calc(50% - .5px);overflow:hidden;color:#fff;backface-visibility:hidden}
-.h.t{top:0;background:#27315a;border-radius:3px 3px 0 0;transform-origin:50% 100%}
-.h.b{bottom:0;background:#202949;border-radius:0 0 3px 3px;transform-origin:50% 0}
-.h.f{background:#2d3868;z-index:2}.h.g{z-index:2}
-.h i{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font:700 clamp(7px,2.2vw,24px)/1 'JetBrains Mono',ui-monospace,monospace;font-style:normal;color:inherit;user-select:none}
+.h.t{top:0;background:#232d56;border-radius:3px 3px 0 0;transform-origin:50% 100%}
+.h.b{bottom:0;background:#1b2345;border-radius:0 0 3px 3px;transform-origin:50% 0}
+.h.f{background:#2a3668;z-index:2}.h.g{z-index:2}
+.h i{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font:700 clamp(7px,2.2vw,23px)/1 'JetBrains Mono',ui-monospace,monospace;font-style:normal;color:inherit;user-select:none}
 .h.t i{top:0}.h.b i{bottom:0}
 .f,.g{visibility:hidden}.on .f,.on .g{visibility:visible}
 
 /* Interactive Learning, Progress Dashboard & Assessment Styles */
-.dash-card{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px 22px;margin:16px 0 24px;box-shadow:0 10px 28px rgba(47,91,234,.1)}
-.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
-.dash-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dash-card{
+  position:relative;
+  background:var(--card);backdrop-filter:blur(12px);
+  border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);
+  border-radius:18px;padding:20px 24px;margin:18px 0 26px;
+  box-shadow:0 14px 36px rgba(79,70,229,.12);
+}
+.dash-top{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin:14px 0}
+@media(max-width:600px){.dash-top{grid-template-columns:1fr;justify-items:center}}
+.ring-wrap{position:relative;width:96px;height:96px;display:grid;place-items:center}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:8}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}
+.ring-lbl{position:absolute;text-align:center;font:800 18px 'Bricolage Grotesque',sans-serif;line-height:1.1}
+.ring-lbl small{display:block;font:600 10px 'JetBrains Mono',monospace;color:var(--mute)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.dash-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
 .dash-stat b{display:block;font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--acc)}
 .dash-stat span{font-size:13px;color:var(--mute)}
-.mod-card{display:flex;flex-direction:column;justify-content:space-between;border-top:5px solid var(--c,#5b5bf0)}
-.badge{display:inline-block;font:600 12px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:999px;background:rgba(91,91,240,.14);color:var(--acc);margin-bottom:8px}
-.badge.ok{background:rgba(18,184,148,.16);color:#12b886}
+
+.mod-card{display:flex;flex-direction:column;justify-content:space-between;border-top:5px solid var(--c,var(--acc))}
+.badge{display:inline-block;font:600 12px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc);margin-bottom:8px}
+.badge.ok{background:rgba(16,185,129,.16);color:var(--mint)}
+.mod-pbar{width:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+.mod-pbar i{display:block;height:100%;background:var(--c,var(--acc));border-radius:999px;transition:width .5s cubic-bezier(.22,1,.36,1)}
 .mod-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.sm-btn{font:600 14px 'Bricolage Grotesque',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:10px;cursor:pointer;transition:transform .15s,background .15s}
-.sm-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--ink)}
-.sm-btn:disabled{opacity:.45;cursor:not-allowed}
-.sm-btn.p{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;border:0}
-.sm-btn.t{background:rgba(18,184,148,.14);color:#12b886;border-color:rgba(18,184,148,.35)}
+
+.sm-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 14px 'Bricolage Grotesque',sans-serif;
+  border:1px solid var(--line-strong);background:var(--card-solid);color:var(--ink);
+  padding:9px 15px;border-radius:11px;cursor:pointer;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s,box-shadow .2s;
+}
+.sm-btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc);box-shadow:var(--shadow-sm)}
+.sm-btn:disabled{opacity:.42;cursor:not-allowed}
+.sm-btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;box-shadow:0 6px 18px rgba(79,70,229,.28)}
+.sm-btn.t{background:rgba(16,185,129,.14);color:var(--mint);border-color:rgba(16,185,129,.35)}
+
 .stepper-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.step-pill{font:600 13px 'JetBrains Mono',monospace;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;transition:all .15s}
-.step-pill.cur{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;border-color:transparent}
-.step-pill.done{border-color:#12b886;color:#12b886}
-.obj-box{background:rgba(91,91,240,.08);border-left:4px solid #5b5bf0;padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0 18px}
-.think-box{background:rgba(255,122,89,.1);border-left:4px solid #ff7a59;padding:14px 16px;border-radius:0 12px 12px 0;margin:14px 0}
-.point-quiz{background:var(--bg);border:2px solid var(--acc);border-radius:14px;padding:18px;margin-top:18px}
-.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:10px;margin:7px 0;cursor:pointer;transition:all .15s}
-.opt:hover:not(:disabled){border-color:var(--acc);transform:translateX(3px)}
-.opt.sel{border-color:var(--acc);background:rgba(91,91,240,.14);font-weight:600}
-.opt.ok{border-color:#12b886;background:rgba(18,184,148,.18);color:var(--ink);font-weight:600}
-.opt.bad{border-color:#fa5252;background:rgba(250,82,82,.18);color:var(--ink)}
-.fb{font-size:14.5px;margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(18,184,148,.12);border-left:3px solid #12b886}
-.fb.err{background:rgba(250,82,82,.12);border-left-color:#fa5252}
-.score-banner{background:linear-gradient(135deg,#5b5bf0,#9b5cff);color:#fff;padding:20px 22px;border-radius:16px;margin:18px 0}
-.test-hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:12px 16px;border-radius:12px;margin:14px 0}
-.pbar{width:100%;height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,#5b5bf0,#12b886);transition:width .3s}
+.step-pill{
+  font:600 13px 'JetBrains Mono',monospace;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--mute);cursor:pointer;
+  transition:all .2s cubic-bezier(.22,1,.36,1);
+}
+.step-pill:hover{border-color:var(--acc);color:var(--ink);transform:translateY(-1px)}
+.step-pill.cur{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(79,70,229,.28)}
+.step-pill.done{border-color:var(--mint);color:var(--mint);background:rgba(16,185,129,.08)}
+
+.obj-box{background:color-mix(in srgb,var(--acc) 8%,transparent);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 14px 14px 0;margin:12px 0 18px}
+.think-box{background:rgba(255,107,74,.1);border-left:4px solid var(--coral);padding:14px 16px;border-radius:0 14px 14px 0;margin:14px 0}
+.point-quiz{background:var(--bg);border:2px solid var(--acc);border-radius:16px;padding:18px;margin-top:18px}
+.opt{
+  display:block;width:100%;text-align:left;font:inherit;
+  background:var(--card-solid);color:var(--ink);border:1px solid var(--line-strong);
+  padding:11px 15px;border-radius:11px;margin:8px 0;cursor:pointer;
+  transition:all .2s cubic-bezier(.22,1,.36,1);
+}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateX(4px);box-shadow:var(--shadow-sm)}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent);font-weight:600}
+.opt.ok{border-color:var(--mint);background:rgba(16,185,129,.18);color:var(--ink);font-weight:600}
+.opt.bad{border-color:#ef4444;background:rgba(239,68,68,.16);color:var(--ink)}
+.fb{font-size:14.5px;margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(16,185,129,.12);border-left:3px solid var(--mint)}
+.fb.err{background:rgba(239,68,68,.12);border-left-color:#ef4444}
+
+.score-banner{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:22px 24px;border-radius:18px;margin:18px 0;box-shadow:var(--shadow-md)}
+.test-hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:13px 16px;border-radius:14px;margin:14px 0}
+.q-dots{display:flex;gap:6px;flex-wrap:wrap}
+.q-dot{
+  width:28px;height:28px;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--bg);color:var(--mute);font:600 12px 'JetBrains Mono',monospace;
+  cursor:pointer;transition:all .18s;
+}
+.q-dot.cur{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+.q-dot.ans{background:var(--acc);color:#fff;border-color:transparent}
+.pbar{width:100%;height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--mint));transition:width .35s cubic-bezier(.22,1,.36,1)}
 .q-block{padding:14px 0;border-bottom:1px solid var(--line)}
 .q-block:last-of-type{border-bottom:0}
+
+/* Floating Scroll-to-Top Ring Button */
+.fab-top{
+  position:fixed;right:22px;bottom:24px;z-index:35;
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);
+  background:var(--card-solid);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--shadow-md);
+  opacity:0;transform:translateY(18px) scale(.86);pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1),border-color .2s;
+}
+.fab-top.show{opacity:1;transform:none;pointer-events:auto}
+.fab-top:hover{border-color:var(--acc);transform:translateY(-3px)}
+.fab-top svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg);pointer-events:none}
+.fab-top circle{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round}
+.fab-top span{font:800 17px 'JetBrains Mono',monospace;line-height:1}
+
+/* Custom Liquid-Diamond Reticle + Comet Trail (Active only when Mouse FX is ON) */
+.cur-dot,.cur-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  opacity:0;will-change:transform;
+}
+.cur-dot{
+  width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:2px;
+  background:#38bdf8;
+  box-shadow:0 0 12px #38bdf8,0 0 24px rgba(124,140,255,.7);
+  transform:rotate(45deg);
+  transition:opacity .2s ease,background-color .2s ease;
+}
+.cur-ring{
+  width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:11px;
+  border:1.6px solid rgba(167,139,250,.75);
+  background:radial-gradient(circle,rgba(56,189,248,.09),transparent 70%);
+  box-shadow:0 0 18px rgba(124,140,255,.22);
+  transition:opacity .25s ease,width .26s cubic-bezier(.22,1,.36,1),height .26s cubic-bezier(.22,1,.36,1),margin .26s cubic-bezier(.22,1,.36,1),border-radius .26s ease,background-color .22s ease,border-color .22s ease;
+}
+.cur-ring.is-hover{
+  width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.16),rgba(167,139,250,.06));
+  border-color:#38bdf8;
+}
+.cur-ring.is-code{
+  width:5px;height:24px;margin:-12px 0 0 -2.5px;border-radius:4px;
+  background:rgba(56,189,248,.38);border-color:#38bdf8;
+}
+.cur-ring.is-input{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:.35 !important}
+.cur-ring.is-down{width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border-color:#fb7185;background:rgba(251,113,133,.2)}
+.spark{
+  position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9998;
+  animation:sparkFly .52s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes sparkFly{
+  0%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  100%{opacity:0;transform:translate3d(var(--tx),var(--ty),0) scale(.2)}
+}
+@media(hover:hover) and (pointer:fine){
+  html.custom-cursor,html.custom-cursor *{cursor:none !important}
+  html.custom-cursor input,html.custom-cursor textarea{cursor:text !important}
+}
+@media(hover:none),(pointer:coarse){
+  .cur-dot,.cur-ring,#fx-canvas{display:none !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-kicker .dot,.panel-in{animation:none !important}
+  .rv,.rv-drop,.step,.step b,header,.cur-dot,.cur-ring{transition:none !important}
+  .rv,.rv-drop{opacity:1 !important;transform:none !important}
+  .cur-dot,.cur-ring,.spark,#fx-canvas{display:none !important}
+}
 </style></head><body>
-<div id="bar"></div><header><span class="logo" onclick="go('home')">My Python Programs</span>
-<nav><button data-v="home">Home</button><button data-v="syllabus">Syllabus questions</button><button data-v="projects">Learn &amp; Test</button></nav></header>
-<main id="app"></main><footer>Built with Python practice and curiosity 🐍</footer>
+<div class="bg-fx" aria-hidden="true"><canvas id="bg-canvas"></canvas></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<div class="cur-ring" id="cur-ring" aria-hidden="true"></div>
+<div class="cur-dot" id="cur-dot" aria-hidden="true"></div>
+
+<header>
+  <span class="logo mag" onclick="go('home')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')go('home')">
+    <span class="logo-mark">Py</span>
+    <span class="logo-text">My Python Programs</span>
+  </span>
+  <nav>
+    <button data-v="home">Home</button>
+    <button data-v="syllabus">Syllabus (44)</button>
+    <button data-v="projects">Learn &amp; Test</button>
+  </nav>
+  <div class="hdr-tools">
+    <button class="fx-pill" id="cursor-toggle" title="Turn on mouse trail animation" aria-label="Toggle custom mouse animation"><span class="fx-dot"></span><span>Mouse FX</span></button>
+    <button class="icon-btn" id="theme-toggle" title="Switch light / dark theme" aria-label="Switch light or dark theme">🌙</button>
+  </div>
+</header>
+<main id="app"></main>
+<button class="fab-top mag" id="fab-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 48 48"><circle id="fab-ring" cx="24" cy="24" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"/></svg>
+  <span>↑</span>
+</button>
+<footer>Built with Python practice and curiosity 🐍 • Q1–Q44 Syllabus &amp; Unit IV Track</footer>
 <script>
 const PROGRAMS=[
 {id:"Q1",title:"Area of circle and triangle",tags:"math area circle triangle radius height pi",
@@ -682,7 +1190,115 @@ print("Sorted unique:", unique2)`,
 ipo:{i:"a list num_list containing duplicate integers",p:"Method 1 builds unique and repeat lists while preserving order; Method 2 converts to a set and sorts it",o:"unique elements (and repeated elements) printed via both methods"},
 algo:["Start","Initialize num_list and empty lists unique and repeat","Method 1: loop through each item i in num_list","If i is not in unique, append it to unique; elif i is not in repeat, append it to repeat","Print unique and repeat","Method 2: convert num_list to a set and sort it into unique2, then print unique2","Stop"],
 dry:{inp:"num_list = [1, 1, 2, 2, 3, 4, 5, ...]",rows:[["i = 1 (first)","unique = [1]"],["i = 1 (second)","already in unique -> repeat = [1]"],["After full loop","unique = [1, 2, 3, 4, 5, 7, 8]"],["repeat","[1, 2, 3, 4, 5]"],["Method 2: sorted(set(num_list))","[1, 2, 3, 4, 5, 7, 8]"]]},
-exp:"Method 1 preserves the exact order in which items first appeared by checking 'if i not in unique:' before appending. Method 2 is a fast one-liner using set()—since sets automatically discard duplicates—wrapped in sorted() to return an ordered list.",tip:""}
+exp:"Method 1 preserves the exact order in which items first appeared by checking 'if i not in unique:' before appending. Method 2 is a fast one-liner using set()—since sets automatically discard duplicates—wrapped in sorted() to return an ordered list.",tip:""},
+{id:"Q39",title:"Shopping cart manager using list methods",tags:"unit4 list append remove extend insert pop sum slicing",
+problem:"Unit IV (Part 1): Simulate an everyday shopping cart using list operations (append, extend, insert, remove, pop, sum, slicing).",
+code:`cart = [199, 349, 99]
+print("Items in cart:", cart)
+
+cart.append(250)          # add one item at end
+cart.extend([120, 80])    # add multiple items individually
+cart.insert(1, 499)       # insert at index 1
+print("Updated cart:", cart)
+
+cart.remove(99)           # remove first matching price
+last_item = cart.pop()    # remove & return last item
+print("Removed last item:", last_item)
+print("First 3 items:", cart[:3])
+print("Total bill: Rs.", sum(cart))`,
+ipo:{i:"initial cart item prices [199, 349, 99]",p:"add items with append/extend/insert, remove items with remove/pop, slice first 3, and compute sum(cart)",o:"updated cart states, popped item, slice, and total bill"},
+algo:["Start","Initialize cart = [199, 349, 99]","Use append(250), extend([120, 80]), and insert(1, 499) to add prices","Remove 99 with remove(99) and pop the last item with pop()","Slice the first 3 items using cart[:3]","Calculate and print the total bill using sum(cart)","Stop"],
+dry:{inp:"cart = [199, 349, 99]",rows:[["append(250) + extend([120, 80])","[199, 349, 99, 250, 120, 80]"],["insert(1, 499)","[199, 499, 349, 99, 250, 120, 80]"],["remove(99) & pop()","last_item = 80; cart = [199, 499, 349, 250, 120]"],["cart[:3]","[199, 499, 349]"],["sum(cart)","Total bill: Rs. 1417"]]},
+exp:"Lists preserve insertion order and allow duplicate prices, making them ideal for a shopping cart. Notice the difference between append() (adds one item—even a list—as a single element) and extend() (flattens multiple items individually into the list).",tip:"pop() returns the removed value, whereas remove() searches by value and returns None."},
+{id:"Q40",title:"Tuple unpacking & fixed GPS coordinate guard",tags:"unit4 tuple immutable unpacking coordinates typeerror",
+problem:"Unit IV (Part 2): Store fixed GPS coordinates in a tuple, unpack latitude and longitude in one line, and demonstrate tuple immutability.",
+code:`vit_campus = (18.4633, 73.8687)  # (lat, lon)
+lat, lon = vit_campus             # tuple unpacking
+print(f"Latitude: {lat}, Longitude: {lon}")
+
+# Single-element tuple needs a trailing comma!
+region = ("Pune",)
+print("Type:", type(region), "Reversed:", vit_campus[::-1])
+
+# Tuples protect fixed records from accidental edits:
+# vit_campus[0] = 0.0  -> TypeError: 'tuple' object does not support item assignment`,
+ipo:{i:"fixed campus GPS coordinates (18.4633, 73.8687)",p:"unpack tuple values into lat and lon, create a 1-element tuple with trailing comma, and reverse via slicing",o:"unpacked latitude & longitude, type confirmation, and reversed tuple"},
+algo:["Start","Store fixed coordinates in tuple vit_campus = (18.4633, 73.8687)","Unpack values in one line: lat, lon = vit_campus","Create a single-element tuple ('Pune',) using a trailing comma","Slice with [::-1] to display reversed coordinates","Stop"],
+dry:{inp:"vit_campus = (18.4633, 73.8687)",rows:[["lat, lon = vit_campus","lat = 18.4633, lon = 73.8687"],["region = ('Pune',)","<class 'tuple'>"],["vit_campus[::-1]","(73.8687, 18.4633)"],["vit_campus[0] = 0.0","Raises TypeError (protected!)"]]},
+exp:"Tuples are ordered and immutable—once created, values cannot be overwritten or deleted individually. Always include a trailing comma for a single-item tuple like ('Pune',), because ('Pune') without a comma is just a plain string.",tip:"The number of variables on the left during unpacking must match the tuple length, or Python raises a ValueError."},
+{id:"Q41",title:"Set operations & visitor log deduplication",tags:"unit4 set union intersection difference symmetric deduplicate",
+problem:"Unit IV (Part 3): Deduplicate a visitor log with set() and perform union, intersection, difference, and symmetric difference on two sets.",
+code:`log = ['R101', 'R102', 'R101', 'R103', 'R102']
+unique_visitors = set(log)
+print("Unique visitors:", unique_visitors)
+print("Total visits:", len(log), "| Unique:", len(unique_visitors))
+
+A = {0, 2, 4, 6, 8}
+B = {1, 2, 3, 4, 5}
+print("Union (A | B):", A | B)
+print("Intersection (A & B):", A & B)
+print("Difference (A - B):", A - B)
+print("Symmetric Diff (A ^ B):", A ^ B)`,
+ipo:{i:"a visitor log list with duplicates and two sets A and B",p:"convert log to a set to remove duplicates, then apply |, &, -, and ^ operators",o:"unique visitor set, counts, and all four set operation results"},
+algo:["Start","Convert list log to unique_visitors = set(log)","Print unique visitors, total count, and unique count","Define sets A and B","Compute Union (A | B), Intersection (A & B), Difference (A - B), and Symmetric Difference (A ^ B)","Print results","Stop"],
+dry:{inp:"log = ['R101','R102','R101','R103','R102']; A={0,2,4,6,8}, B={1,2,3,4,5}",rows:[["set(log)","{'R101', 'R102', 'R103'} (3 unique)"],["A | B","{0, 1, 2, 3, 4, 5, 6, 8}"],["A & B","{2, 4}"],["A - B","{0, 6, 8}"],["A ^ B","{0, 1, 3, 5, 6, 8}"]]},
+exp:"Sets use a hash table under the hood, making membership tests (x in set) roughly O(1) and automatically discarding duplicate entries. Remember: {} creates an empty dictionary, so always call set() for an empty set.",tip:"Use discard(x) instead of remove(x) if the item might not exist—discard() never raises a KeyError."},
+{id:"Q42",title:"Student marks lookup using dictionary methods",tags:"unit4 dictionary dict get setdefault fromkeys keys values items",
+problem:"Unit IV (Part 3): Look up student marks safely with .get(), initialize defaults with .fromkeys() and .setdefault(), and inspect keys, values, and items.",
+code:`marks = {'R101': 82, 'R102': 91, 'R103': 74}
+print("R102 marks:", marks.get('R102', "Not found"))
+print("R999 marks:", marks.get('R999', "Not found"))
+
+# setdefault() returns existing value or inserts default
+grade = marks.setdefault('R104', 85)
+print("After setdefault:", marks)
+
+# fromkeys() builds a dict with shared default value
+cities = ('Paris', 'Athens', 'Madrid')
+atlas = dict.fromkeys(cities, 'Europe')
+print("Fromkeys:", atlas)
+print("Pairs:", list(marks.items()))`,
+ipo:{i:"a student marks dictionary and a tuple of city names",p:"safely query keys with .get(), insert missing entries with .setdefault(), and generate a uniform dictionary with dict.fromkeys()",o:"lookup results, updated dictionary, and key-value pairs"},
+algo:["Start","Create marks dictionary mapping roll numbers to scores","Use marks.get(key, 'Not found') for safe lookups without KeyError","Use marks.setdefault('R104', 85) to insert a default if missing","Create atlas using dict.fromkeys(cities, 'Europe')","Print results and marks.items()","Stop"],
+dry:{inp:"marks = {'R101': 82, 'R102': 91, 'R103': 74}",rows:[["marks.get('R102', 'Not found')","91"],["marks.get('R999', 'Not found')","'Not found' (no crash)"],["marks.setdefault('R104', 85)","inserts 'R104': 85, returns 85"],["dict.fromkeys(cities, 'Europe')","{'Paris': 'Europe', 'Athens': 'Europe', 'Madrid': 'Europe'}"]]},
+exp:"Dictionaries store unique, immutable keys mapped to values with O(1) average lookup speed. Unlike marks['R999'] which crashes with a KeyError, .get() returns None or your custom default safely.",tip:"keys(), values(), and items() return live dictionary views—not static lists."},
+{id:"Q43",title:"Base conversion & character code inspector",tags:"unit4 conversion int binary hex oct ord chr complex dict",
+problem:"Unit IV (Part 4): Perform implicit and explicit data type conversions including binary int(s, 2), hex(), oct(), ord(), chr(), and dict(pairs).",
+code:`s = "101"
+print("Binary to int:", int(s, 2))       # 5
+print("As float:", float(s))             # 101.0
+
+num = 65
+print("chr(65):", chr(num), "| ord('A'):", ord('A'))
+print("hex(56):", hex(56), "| oct(56):", oct(56))
+
+pairs = (('a', 1), ('f', 2), ('g', 3))
+print("dict(pairs):", dict(pairs))
+print("complex(1, 2):", complex(1, 2))`,
+ipo:{i:"binary string '101', integer 65, and tuple of key-value pairs",p:"convert binary strings with int(s, 2), characters/codes with ord()/chr(), bases with hex()/oct(), and pairs with dict()",o:"converted integers, characters, base strings, dictionary, and complex number"},
+algo:["Start","Convert binary string '101' to base-10 int using int(s, 2) and float(s)","Convert ASCII/Unicode 65 to character with chr(65) and back with ord('A')","Convert 56 to hexadecimal and octal strings using hex() and oct()","Build a dictionary from nested pairs via dict(pairs) and create complex(1, 2)","Stop"],
+dry:{inp:"s = '101', num = 65",rows:[["int('101', 2)","5 (1×4 + 0×2 + 1×1)"],["chr(65) / ord('A')","'A' / 65"],["hex(56) / oct(56)","'0x38' / '0o70'"],["dict((('a',1),('f',2),('g',3)))","{'a': 1, 'f': 2, 'g': 3}"]]},
+exp:"Python converts types implicitly when safe (e.g., int + float -> float), and explicitly using int(a, base), float(), ord(), chr(), hex(), oct(), str(), complex(), and dict(). Form and input() data always arrives as text (str), so explicit conversion prevents bugs like '25' + '3' == '253'.",tip:"chr() and ord() are exact inverses for single Unicode characters."},
+{id:"Q44",title:"Clean & classify data with comprehensions",tags:"unit4 comprehension list set dict filter if-else isdigit",
+problem:"Unit IV (Part 4): Filter messy form inputs using a list comprehension and classify values using a dictionary comprehension with an if-else expression.",
+code:`raw_ages = ['21', '19', 'twenty', '22', '18']
+
+# Filter valid numeric strings and convert to int
+clean_ages = [int(a) for a in raw_ages if a.isdigit()]
+print("Valid ages:", clean_ages)
+
+# Classify each age using an if-else expression
+status = {a: ("adult" if a >= 18 else "minor") for a in clean_ages}
+print("Status:", status)
+
+# Set comprehension for unique even squares
+nums = [1, 2, 2, 3, 4, 5, 6]
+even_sq = {n * n for n in nums if n % 2 == 0}
+print("Unique even squares:", even_sq)`,
+ipo:{i:"messy string list raw_ages and integer list nums",p:"filter digits with a.isdigit() in a list comprehension, map adult/minor in a dict comprehension, and square evens in a set comprehension",o:"cleaned integer list, classification dict, and unique even squares set"},
+algo:["Start","Define raw_ages containing valid numbers and invalid text ('twenty')","Use [int(a) for a in raw_ages if a.isdigit()] to safely filter and convert","Use {a: ('adult' if a >= 18 else 'minor') for a in clean_ages} to classify each age","Use {n * n for n in nums if n % 2 == 0} to collect unique even squares","Print all results","Stop"],
+dry:{inp:"raw_ages = ['21', '19', 'twenty', '22', '18']",rows:[["a.isdigit() filter","keeps '21', '19', '22', '18'; drops 'twenty'"],["clean_ages","[21, 19, 22, 18]"],["status dict comp","{21: 'adult', 19: 'adult', 22: 'adult', 18: 'adult'}"],["even_sq set comp","{16, 4, 36} (unique squares of 2, 4, 6)"]]},
+exp:"Comprehensions build new lists, sets, or dictionaries in a single readable, C-optimized line. Put 'if condition' AFTER the for-loop to FILTER items out; put 'A if cond else B' BEFORE the for-loop to choose a value for every item without dropping any.",tip:"If a loop needs multiple statements or side effects like print(), stick to a regular for-loop for clarity."}
 ];
 
 /* ===== STEP-BY-STEP BEGINNER CURRICULUM (ZERO TO FLUENT, UNIVERSAL FOR ALL STUDENTS) ===== */
@@ -1042,132 +1658,83 @@ print(clean.split())                     # ['Python', 'Programming']`,
 {
   id:"M5",
   unit:"Module 5 • Flow Control & Loops",
-  title:"Conditionals, Nested Ifs, Loops & break/continue/pass",
-  objective:"Master program control flow: make multi-branch & nested decisions, automate repetition with for/while/range(), and control execution with break, continue, pass, and loop-else.",
+  title:"Conditionals (if/elif/else) & Loops (for / while)",
+  objective:"Make multi-way decisions and automate repetitive calculations using for loops, range(), while loops, and break.",
   outcomes:[
-    "Construct if, if...else, if...elif...else, shorthand one-liners, and nested decisions",
-    "Use range(start, stop, step), reversed(range(...)), and nested for loops",
-    "Write condition-driven while loops and avoid infinite loops",
-    "Control loop execution with break, continue, pass, and the loop else block"
+    "Write multi-branch conditions using if, elif, and else",
+    "Control loop sequences with range(start, stop, step)",
+    "Build sentinel loops with while True and exit early using break"
   ],
   points:[
     {
-      title:"Decision Making: if, elif, else, Shorthand & Nesting",
-      idea:"Python evaluates conditions top-to-bottom and runs ONLY the first True branch (zero is False, non-zero is True; chained comparisons like `10 < x < 20` work directly). You can also write one-line shorthand `if/else` or place an `if` inside another `if` (nested `if`) when a secondary check depends on the first.",
-      table:[
-        ["Construct","When to Use","Example"],
-        ["if / elif / else","Multiple mutually exclusive branches","Grading (>=75 Distinction, >=60 First...)"],
-        ["Nested if","Check a second condition only after the first passes","`if num >= 0:` then `if num == 0:`"],
-        ["Shorthand if...else","Compact single-line decision","`print('A') if a > b else print('B')`"],
-        ["Chained comparison","Check a value within bounds cleanly","`if 10 < x < 20:`"]
-      ],
-      engTitle:"Finding the Greatest of 3 Numbers Without 'and'/'or'",
-      engDesc:"Nested `if...else` blocks let you compare three numbers step-by-step using indentation to define each decision level.",
-      code:`a, b, c = 15, 25, 20
-if a > b:
-    if a > c:
-        greatest = a
-    else:
-        greatest = c
+      title:"Multi-Branch Decisions (if / elif / else)",
+      idea:"Python checks conditions from top to bottom and runs ONLY the first branch that evaluates to `True`. Once a branch runs, all remaining `elif` and `else` blocks are skipped.",
+      engTitle:"Example: Leap Year & Quadratic Discriminant",
+      engDesc:"Combining comparisons with `and`/`or` inside `if / elif / else` handles real-world calendar and math rules cleanly.",
+      code:`y = 2024
+if (y % 4 == 0 and y % 100 != 0) or (y % 400 == 0):
+    print(f"{y} is a leap year")
 else:
-    if b > c:
-        greatest = b
-    else:
-        greatest = c
-print("Greatest:", greatest)   # 25`,
-      thinkQ:"In `a = 5; b = 10`, what prints in: `if a > 10:\n    if b > 5:\n        print('Option 1')\nelse:\n    print('Option 2')`?",
-      thinkA:"`Option 2` — the `else` is aligned with the outer `if a > 10:` (which is False), so Python jumps straight to `else`.",
+    print(f"{y} is not a leap year")`,
+      thinkQ:"In an `if / elif / else` block, if BOTH the `if` condition and the `elif` condition are True, how many blocks execute?",
+      thinkA:"Only ONE—the first True block (`if`). Python skips the `elif` once a match has already executed.",
       quiz:{
-        q:"In an `if-elif-else` chain, how many branches can execute?",
-        opts:["All branches whose conditions are True","At most one branch (the first one that evaluates to True)","Exactly two branches","Every branch in sequence"],
-        ans:1,
-        why:"Python executes only the first branch whose condition evaluates to True and skips the rest."
-      }
-    },
-    {
-      title:"for Loops, range() & Nested for Loops",
-      idea:"A `for` loop iterates over any sequence (list, tuple, string, dictionary) or a lazy `range(start, stop, step)` object (`stop` is always excluded). Use `reversed(range(...))` or a negative step to count backwards, and nest a `for` loop inside another `for` loop to build patterns or pair combinations.",
-      engTitle:"Pattern Printing & Odd Number Filtering",
-      engDesc:"For every single iteration of the outer loop, the inner loop runs completely from start to finish.",
-      code:`# Triangle star pattern using nested for loops
-for i in range(1, 5):
-    for j in range(i):
-        print("*", end=" ")
-    print()
-
-# Odd numbers from 10 to 20 using step=2
-for num in range(11, 21, 2):
-    print(num, end=" ")    # 11 13 15 17 19`,
-      thinkQ:"What does `range(5, 5)` produce when iterated over in a `for` loop?",
-      thinkA:"An empty sequence (0 iterations) — because `start` equals `stop`, and `stop` is always excluded.",
-      quiz:{
-        q:"What does `range(10, 2, -2)` generate when iterated over?",
-        opts:["10, 8, 6, 4, 2","10, 8, 6, 4","8, 6, 4, 2","10, 8, 6"],
-        ans:1,
-        why:"Starts at 10, steps by -2, and stops before reaching 2 (yielding 10, 8, 6, 4)."
-      }
-    },
-    {
-      title:"while Loops & Avoiding Infinite Loops",
-      idea:"Use a `while` loop when repeating as long as a boolean condition stays `True` (especially when you don't know the exact iteration count in advance). Always include three parts: (1) Initialize counter, (2) Condition check, and (3) Update/increment counter—forgetting the update creates an infinite loop!",
-      engTitle:"Condition-Driven Iteration (Sum of Odd Numbers)",
-      engDesc:"A `while` loop checks its condition before every pass—if the condition is initially `False`, the body runs zero times.",
-      code:`count, total = 1, 0          # 1. Initialize
-while count <= 10:           # 2. Condition
-    total += count
-    count += 2               # 3. Update (prevents infinite loop!)
-print("Odd sum 1..10 =", total)  # 25`,
-      thinkQ:"What is printed by: `x = 5\nwhile x > 0:\n    x -= 2\nprint(x)`?",
-      thinkA:"`-1` — `x` goes from `5 → 3 → 1 → -1`, at which point `x > 0` becomes `False` and the loop exits.",
-      quiz:{
-        q:"What happens if you forget to update the counter variable inside a `while` loop?",
-        opts:["Python automatically increments it by 1","It creates an infinite loop because the condition never becomes False","It raises an IndentationError","The loop runs once and stops"],
-        ans:1,
-        why:"Without updating the variable in the condition, the test stays True forever."
-      }
-    },
-    {
-      title:"Loop Control (break, continue, pass) & Loop else",
-      idea:"`break` exits the loop immediately. `continue` skips the rest of the current iteration and jumps to the next check. `pass` is a null placeholder (no-operation) used to keep empty blocks syntactically valid. Python also lets you attach an `else:` block to `for` or `while`—it runs ONLY if the loop finishes naturally without hitting `break`!",
-      table:[
-        ["Keyword","Effect on Loop","Runs Loop `else:` Afterward?"],
-        ["break","Terminates the innermost loop immediately","❌ No (skipped)"],
-        ["continue","Skips remaining statements in current iteration","✅ Yes (if loop finishes later)"],
-        ["pass","Does nothing (syntactic placeholder / stub)","✅ Yes"]
-      ],
-      engTitle:"Real-World Application: ATM PIN & Transaction Flow",
-      engDesc:"An ATM system combines `while` (retry PIN up to 3 attempts), `if-elif-else` (check PIN & balance category), `break` (stop retrying once PIN succeeds), and `for` (process multiple transactions).",
-      code:`# loop-else: runs only if NO break occurs
-for i in range(1, 5):
-    if i == 3:
-        continue          # skips printing 3
-    print(i, end=" ")
-else:
-    print("Done!")        # Output: 1 2 4 Done!`,
-      thinkQ:"If a `break` statement executes inside a `while` loop that has an `else:` block, does the `else:` block run?",
-      thinkA:"No! The `else:` block on a `for` or `while` loop is completely skipped whenever the loop exits via `break`.",
-      quiz:{
-        q:"What is the primary purpose of the `pass` statement in Python?",
-        opts:["To skip the rest of the current loop iteration","To immediately terminate the entire loop","To act as a null placeholder (no-operation) where syntax requires a block","To restart the loop from 0"],
+        q:"Why was the year 1900 NOT a leap year?",
+        opts:["1900 is odd","1900 % 4 != 0","1900 is divisible by 100 but not by 400","1900 is before 2000"],
         ans:2,
-        why:"`pass` executes as a no-operation placeholder so empty loops, functions, or `if` blocks don't cause syntax errors."
+        why:"Century years divisible by 100 are only leap years if also divisible by 400."
+      }
+    },
+    {
+      title:"for Loops & range(start, stop, step)",
+      idea:"A `for` loop repeats an action for every item in a sequence or `range()`. `range(1, n + 1)` counts from `1` up to `n` (`stop` is excluded). A negative step like `range(5, 0, -1)` counts backwards.",
+      engTitle:"Accumulator Pattern (Sum & Factorial)",
+      engDesc:"Initialize an accumulator before the loop (`total = 0` for addition, `fact = 1` for multiplication) and update it on each step.",
+      code:`# Countdown using negative step
+for i in range(5, 0, -1):
+    print(i, end=" ")       # 5 4 3 2 1`,
+      thinkQ:"Why must `fact` start at `1` instead of `0` when computing factorial (`fact = fact * i`)?",
+      thinkA:"Multiplying by `0` would keep `fact` equal to `0` on every step, whereas `1` preserves products and handles `0! = 1`.",
+      quiz:{
+        q:"Which numbers does `range(2, 6)` generate?",
+        opts:["2, 3, 4, 5, 6","2, 3, 4, 5","3, 4, 5, 6","2, 4, 6"],
+        ans:1,
+        why:"range(start, stop) includes start (2) and stops before stop (6)."
+      }
+    },
+    {
+      title:"while Loops & Early Exit with break",
+      idea:"Use a `while` loop when repeating until a condition changes. When reading unknown numbers of inputs until a stop value (like `0`), use `while True:` and exit immediately with `break`.",
+      engTitle:"Early Exit Optimization in Prime Checks",
+      engDesc:"When checking if `n` is prime, as soon as any divisor divides `n` evenly (`n % i == 0`), `break` stops the loop immediately.",
+      code:`n = 9
+is_prime = True
+for i in range(2, n):
+    if n % i == 0:
+        is_prime = False
+        break
+print("Prime?", is_prime)  # False`,
+      thinkQ:"What does the `break` statement do when executed inside a loop?",
+      thinkA:"It immediately terminates the innermost loop and jumps to the first statement after the loop.",
+      quiz:{
+        q:"What does `range(10, 4, -2)` generate?",
+        opts:["10, 8, 6, 4","10, 8, 6","10, 6, 4","8, 6, 4"],
+        ans:1,
+        why:"Starts at 10, steps by -2, and stops before reaching 4."
       }
     }
   ],
   takeaways:[
-    "At most one branch runs in an if-elif-else chain; indentation defines nested blocks.",
-    "range(start, stop, step) generates numbers lazily and always excludes `stop`.",
-    "`break` exits a loop and skips its `else:` block; `continue` skips the current iteration; `pass` is a null placeholder."
+    "At most one branch runs in an if / elif / else chain.",
+    "range(start, stop, step) never includes the `stop` value.",
+    "Use `break` to exit a loop early as soon as your answer is determined."
   ],
   test:[
-    {q:"When does the `else` block attached to a `for` or `while` loop execute?",opts:["After every single iteration","Only when the loop completes normally without hitting a `break` statement","Only when the loop hits a `break` statement","Only when an error occurs"],ans:1,why:"Loop `else` runs only if the loop finishes naturally without being interrupted by `break`."},
-    {q:"What is the key difference between `break` and `continue`?",opts:["`break` skips one iteration; `continue` ends the loop","`break` terminates the innermost loop; `continue` skips the rest of the current iteration","`break` only works in `for` loops; `continue` only works in `while` loops","Both do the exact same thing"],ans:1,why:"`break` exits the loop completely, whereas `continue` jumps to the next iteration."},
-    {q:"What does the `pass` statement do in Python?",opts:["Skips the current iteration","Exits the loop","Acts as a null no-operation placeholder","Restarts the loop"],ans:2,why:"`pass` is a syntactic placeholder that performs no action."},
-    {q:"What is the output of: `i = 1\nwhile i < 4:\n    if i == 2:\n        pass\n    print(i, end=' ')\n    i += 1\nelse:\n    print('Done')`?",opts:["1 3 Done","1 2 3","1 2 3 Done","1 Done"],ans:2,why:"`pass` does nothing, so 1, 2, and 3 all print, and since there was no `break`, `Done` prints too."},
-    {q:"What does `range(10, 2, -2)` generate?",opts:["10, 8, 6, 4, 2","10, 8, 6, 4","8, 6, 4, 2","10, 8, 6"],ans:1,why:"Starts at 10, decrements by 2, and stops before 2."},
-    {q:"Which statement about `range()` in Python 3 is TRUE?",opts:["It creates a full list in memory immediately","It generates numbers lazily on demand (returns a range object)","It accepts floating-point step values","It only accepts 2 arguments"],ans:1,why:"Python 3's range() returns a memory-efficient lazy range object."},
-    {q:"How many times does the inner loop body execute in: `for x in range(3):\n    for y in range(4):\n        print(x, y)`?",opts:["7 times","12 times","3 times","4 times"],ans:1,why:"For each of the 3 outer iterations, the inner loop runs 4 times (3 × 4 = 12)."},
-    {q:"Which is a valid chained comparison in Python?",opts:["if 10 < x < 20:","if 10 < x and < 20:","if 10 < x && x < 20:","if (10 < x) . (x < 20):"],ans:0,why:"Python natively supports mathematical chained comparisons like `10 < x < 20`."}
+    {q:"How many times does `for _ in range(4):` execute?",opts:["3","4","5","0"],ans:1,why:"range(4) produces 0, 1, 2, 3 (4 iterations)."},
+    {q:"What does `print(1, end=' ')` followed by `print(2)` output?",opts:["1 on line 1, 2 on line 2","1 2","12","1, 2"],ans:1,why:"end=' ' prints a space instead of a newline."},
+    {q:"What does `break` do inside a `while` or `for` loop?",opts:["Skips one iteration","Exits the loop immediately","Restarts from 0","Pauses for 1 second"],ans:1,why:"break exits the loop immediately."},
+    {q:"Which range expression counts from 1 to 10 inclusive?",opts:["range(1, 10)","range(1, 11)","range(0, 10)","range(10)"],ans:1,why:"Stop is exclusive, so range(1, 11) yields 1 through 10."},
+    {q:"If `num = 0`, what prints in: `if num > 0: print('A') elif num < 0: print('B') else: print('C')`?",opts:["A","B","C","Nothing"],ans:2,why:"Both > 0 and < 0 are False, so the fallback `else` block prints C."}
   ]
 },
 {
@@ -1248,6 +1815,407 @@ print("Second largest:", unique_sorted[-2]) # 19`,
     {q:"What does `''.join(['P', 'y', 't', 'h', 'o', 'n'])` return?",opts:["['Python']","'Python'","'P y t h o n'","None"],ans:1,why:"''.join(list) joins strings with an empty separator."},
     {q:"What does `sorted(set([7, 7, 3, 10]))[-2]` return?",opts:["10","7","3","[3, 7]"],ans:1,why:"Unique sorted list is [3, 7, 10], and [-2] is 7."}
   ]
+},
+{
+  id:"M7",
+  unit:"Unit IV • Part 1 (Lists)",
+  title:"Lists Deep Dive: Methods, Slicing & Complexity",
+  objective:"Master Python's ordered, mutable List data structure—nested indexing, append vs extend vs insert, removal methods, slicing, and Big-O cost.",
+  outcomes:[
+    "Create, nest, and index lists using positive, negative, and chained indexing",
+    "Distinguish append() vs extend() vs insert() and sort() vs sorted()",
+    "Extract sub-lists safely with list[start:stop:step] and analyze time complexity"
+  ],
+  points:[
+    {
+      title:"Lists at a Glance, Nesting & Negative Indexing",
+      idea:"A Python list `[ ]` is an ordered, indexed, mutable sequence that can mix types and hold duplicates or even nested lists (`[['VIT', 'is'], ['Best']]`). Positive indices start at `0` from the left; negative indices start at `-1` from the right.",
+      table:[
+        ["Feature","Behavior","Example"],
+        ["Ordered","Preserves insertion position","[10, 20, 14] stays in exact order"],
+        ["Mutable","Can change, grow, or shrink","nums[0] = 99 updates in place"],
+        ["Nested Indexing","Chained [row][col] access","[['VIT','is'],['Best']][0][1] → 'is'"],
+        ["Negative Index","Counts backwards from -1","[1, 2, 'CWP', 'FY'][-1] → 'FY'"]
+      ],
+      engTitle:"Why Lists Are Flexible (and Their Trade-Offs)",
+      engDesc:"Lists grow dynamically without a fixed size and allow duplicates, though searching with `x in list` scans linearly in O(n) time.",
+      code:`items = [1, 2, 'VIT', 4, 'FY', 6, 'Pune']
+print("Length:", len(items), "| Last:", items[-1])
+
+nested = [['VIT', 'is'], ['Best']]
+print(nested[0][1], nested[1][0])   # is Best`,
+      thinkQ:"What does `nested[0][1]` return when `nested = [['VIT', 'is'], ['Best']]`?",
+      thinkA:"`'is'` — `nested[0]` selects the first inner list `['VIT', 'is']`, and `[1]` gets its second element `'is'`.",
+      quiz:{
+        q:"Which index accesses the second-to-last element of any non-empty list?",
+        opts:["[2]","[-2]","[-1]","[len(lst)]"],
+        ans:1,
+        why:"-1 is the last item, so -2 always points to the second-to-last item."
+      }
+    },
+    {
+      title:"Adding & Removing: append, extend, insert, remove, pop",
+      idea:"`append(x)` adds ONE item (even an entire list as a nested item). `extend(seq)` flattens and appends each item individually. `insert(idx, x)` inserts at a position. `remove(val)` deletes the first matching value; `pop(idx)` removes AND returns an item (defaulting to the last).",
+      engTitle:"sort() vs sorted() & Everyday Shopping Cart",
+      engDesc:"`list.sort()` modifies the list in place and returns `None`; `sorted(list)` returns a brand-new sorted list leaving the original untouched.",
+      code:`nums = [1, 2, 3]
+nums.append([555, 12])   # [1, 2, 3, [555, 12]]
+nums.pop()               # removes [555, 12]
+nums.extend([8, 9])      # [1, 2, 3, 8, 9]
+nums.insert(0, 99)       # [99, 1, 2, 3, 8, 9]
+
+prices = [199, 349, 99]
+prices.append(250)
+prices.remove(99)
+print("Total bill: Rs.", sum(prices))  # 798`,
+      thinkQ:"Why does `x = my_list.sort()` store `None` in `x`?",
+      thinkA:"Because `.sort()` sorts `my_list` in place and returns `None`. Use `x = sorted(my_list)` when you want a new sorted list returned.",
+      quiz:{
+        q:"If `List = [1, 2]`, what does `List.append([3, 4])` produce?",
+        opts:["[1, 2, 3, 4]","[1, 2, [3, 4]]","[1, 2, 3, [4]]","TypeError"],
+        ans:1,
+        why:"append() inserts its argument as a single element, creating a nested list."
+      }
+    },
+    {
+      title:"List Slicing & Time Complexity",
+      idea:"`nums[start:stop:step]` extracts sub-lists (`start` included, `stop` excluded) and never raises `IndexError` even if bounds exceed length. Access by index `nums[3]` is `O(1)`, `append()` is amortized `O(1)`, middle `insert(0, x)` and search `x in nums` are `O(n)`, and `sort()` is `O(n log n)` (Timsort).",
+      table:[
+        ["Operation","Example","Time Complexity","Why"],
+        ["Access by index","nums[3]","O(1)","Direct memory address lookup"],
+        ["Append","nums.append(x)","O(1)*","Adds at the end"],
+        ["Insert / Remove (middle)","nums.insert(0, x)","O(n)","Later elements shift"],
+        ["Search / Membership","x in nums","O(n)","Checks elements one by one"],
+        ["Sort","nums.sort()","O(n log n)","Timsort algorithm"]
+      ],
+      engTitle:"Safe Slicing Patterns",
+      engDesc:"Use `nums[:3]` for the first 3 items, `nums[::-1]` to reverse, and `nums[::2]` to sample every second item.",
+      code:`nums = [10, 20, 30, 40, 50, 60]
+print(nums[1:4])    # [20, 30, 40]
+print(nums[1:-1])   # [20, 30, 40, 50]
+print(nums[::-1])   # [60, 50, 40, 30, 20, 10]
+print(nums[::2])    # [10, 30, 50]`,
+      thinkQ:"What happens if you slice `nums[2:100]` on a 6-element list?",
+      thinkA:"Python safely returns elements from index 2 up to the end without raising an IndexError.",
+      quiz:{
+        q:"What does `List.index(2, 2)` return for `List = [1, 2, 3, 1, 2, 1, 2]`?",
+        opts:["1","2","4","6"],
+        ans:2,
+        why:"The second argument (2) tells index() to start searching from index 2, finding 2 at index 4."
+      }
+    }
+  ],
+  takeaways:[
+    "append() adds one item (even a nested list); extend() flattens items individually.",
+    "remove(val) deletes first match; pop(i) removes AND returns; sort() is in-place (returns None).",
+    "Slicing list[start:stop:step] never raises IndexError; indexing is O(1) while search/insert at 0 is O(n)."
+  ],
+  test:[
+    {q:"`List = [1, 2]`. What does `List.append([3, 4])` produce?",opts:["[1, 2, 3, 4]","[1, 2, [3, 4]]","[1, 2, 3, [4]]","TypeError"],ans:1,why:"append() adds [3, 4] as a single nested element."},
+    {q:"`List = [10, 20, 30, 40]`. What does `List.pop(1)` return, and what is List afterwards?",opts:["Returns 20; List becomes [10, 30, 40]","Returns 10; List becomes [20, 30, 40]","Returns 20; List stays [10, 20, 30, 40]","Raises an IndexError"],ans:0,why:"pop(1) removes and returns the element at index 1 (20), leaving [10, 30, 40]."},
+    {q:"`List = [1, 2, 3, 1, 2, 1, 2, 3, 2, 1]`. What does `List.index(2, 2)` return?",opts:["1","2","4","6"],ans:2,why:"Starting the search at index 2 finds the next 2 at index 4."},
+    {q:"`nums = [10, 20, 30, 40, 50]`. What does `nums[1:-1]` evaluate to?",opts:["[10, 20, 30, 40, 50]","[20, 30, 40]","[10, 20, 30, 40]","[40]"],ans:1,why:"Starts at index 1 (20) and stops before index -1 (50), giving [20, 30, 40]."},
+    {q:"What is the time complexity of `x in nums` on a Python list of size n?",opts:["O(1)","O(log n)","O(n)","O(n log n)"],ans:2,why:"Membership testing on a list checks elements sequentially in O(n) time."}
+  ]
+},
+{
+  id:"M8",
+  unit:"Unit IV • Part 2 (Tuples)",
+  title:"Tuples, Immutability & Unpacking",
+  objective:"Understand why tuple immutability protects fixed data, master single-element tuples, operations, membership testing, and one-line unpacking.",
+  outcomes:[
+    "Create empty, multi-item, nested, and single-element tuples (with trailing comma)",
+    "Apply tuple concatenation (+), nesting, repetition (*), slicing, and max() on strings",
+    "Unpack tuple values into variables and decide when to use a Tuple over a List"
+  ],
+  points:[
+    {
+      title:"Immutability & The Single-Element Comma Trap",
+      idea:"A tuple `( )` is an ordered, unchangeable (immutable) sequence. Immutability protects fixed records (GPS coordinates, RGB colors, dates), makes tuples slightly faster than lists, and lets tuples of immutables act as dictionary keys. Crucial rule: `(5)` is just `int` `5`—a 1-item tuple MUST have a trailing comma: `(5,)`.",
+      engTitle:"Parentheses Are Optional, Commas Make the Tuple",
+      engDesc:"Writing `tup = 'python', 'programs'` creates a tuple, though parentheses `( )` are clearer style. Trying `tuple1[0] = 4` or `del tuple1[0]` raises a `TypeError`.",
+      code:`empty_tup = ()
+single_tup = ('python',)        # trailing comma makes it a tuple!
+not_a_tup = ('python')          # just a str!
+print(type(single_tup), type(not_a_tup))
+
+# A tuple can even hold a mutable list inside it:
+mixed = ("mouse", [8, 4, 6], (1, 2, 3))
+print(mixed)`,
+      thinkQ:"What does `('python') * 3` evaluate to compared to `('python',) * 3`?",
+      thinkA:"`('python') * 3` has no trailing comma, so `'python'` is a string and evaluates to `'pythonpythonpython'`. With the comma, `('python',) * 3` produces the tuple `('python', 'python', 'python')`.",
+      quiz:{
+        q:"What does `('python') * 3` evaluate to?",
+        opts:["('python', 'python', 'python')","'pythonpythonpython'","TypeError","('python',) * 3"],
+        ans:1,
+        why:"Without a trailing comma, ('python') is just a string, so * 3 repeats the string text."
+      }
+    },
+    {
+      title:"Concatenation, Nesting, Slicing & Alphabetical max()",
+      idea:"`+` concatenates two tuples; `(t1, t2)` nests them; `*` repeats elements. Slicing (`t[1:]`, `t[::-1]`) works just like lists. `del tuple_var` deletes the entire variable (not individual items). On strings, `max(tuple1)` compares ALPHABETICALLY, not by length!",
+      engTitle:"Only Non-Mutating Methods Exist on Tuples",
+      engDesc:"Tuples support `len()`, `max()`, `min()`, `count()`, `index()`, and membership tests (`in` / `not in`).",
+      code:`t1 = (0, 1, 2, 3)
+t2 = ('python', 'lab')
+print(t1 + t2)                 # concatenation
+print((t1, t2))                # nesting -> ((0,1,2,3), ('python','lab'))
+print(t1[::-1])                # (3, 2, 1, 0)
+
+words = ('ac', 'xyz', 'zara', 'abc')
+print("Max alphabetical:", max(words))  # zara`,
+      thinkQ:"Why does `max(('ac', 'xyz', 'zara', 'abc'))` return `'zara'` instead of `'abc'`?",
+      thinkA:"Python compares strings lexicographically (alphabetically) from the first character: `'z'` comes after `'x'` and `'a'`.",
+      quiz:{
+        q:"After `tuple1 = (0, 1, 2, 3)`, what happens when you run `del tuple1[0]`?",
+        opts:["tuple1 becomes (1, 2, 3)","tuple1 becomes ()","TypeError: 'tuple' object doesn't support item deletion","Nothing happens"],
+        ans:2,
+        why:"Tuples are immutable, so individual elements cannot be deleted (only the whole variable via `del tuple1`)."
+      }
+    },
+    {
+      title:"Tuple Unpacking & Fixed GPS Coordinates",
+      idea:"Tuple unpacking assigns every item in a tuple to separate variables in one line: `name, age, branch = ('Asha', 21, 'CS')`. The variable count on the left MUST match the tuple length, or Python raises a `ValueError`.",
+      table:[
+        ["Aspect","List [ ]","Tuple ( )"],
+        ["Mutable?","Yes — grows/changes","No — fixed once created"],
+        ["Dict Key / Set Item?","No","Yes (if items are immutable)"],
+        ["Best For","Shopping carts, dynamic lists","GPS coords, RGB, fixed records"]
+      ],
+      engTitle:"Application: Guarding Campus Coordinates",
+      engDesc:"Storing `vit_campus = (18.4633, 73.8687)` guarantees no accidental edit silently corrupts location data.",
+      code:`vit_campus = (18.4633, 73.8687)
+lat, lon = vit_campus
+print(f"Lat: {lat}, Lon: {lon}")
+
+# Returning multiple values from a function uses a tuple:
+student = ('Asha', 21, 'CS')
+name, age, branch = student
+print(name, age, branch)`,
+      thinkQ:"When `point = (4, 5)`, what happens if you run `x, y, z = point`?",
+      thinkA:"Python raises `ValueError: not enough values to unpack (expected 3, got 2)` because 3 variables cannot match 2 items.",
+      quiz:{
+        q:"`point = (4, 5)`. What happens when you run `x, y, z = point`?",
+        opts:["x=4, y=5, z=None","ValueError: not enough values to unpack","x=4, y=5, z=4","TypeError"],
+        ans:1,
+        why:"Unpacking requires exact count parity between variables on the left and elements in the tuple."
+      }
+    }
+  ],
+  takeaways:[
+    "Tuples ( ) are ordered and immutable; single-item tuples require a trailing comma like (5,).",
+    "del removes a whole tuple variable, never a single item; max() on strings compares alphabetically.",
+    "Tuple unpacking (a, b = pair) assigns items in one line and raises ValueError on count mismatch."
+  ],
+  test:[
+    {q:"What does `('python') * 3` evaluate to?",opts:["('python', 'python', 'python')","'pythonpythonpython'","A TypeError","('python',) * 3"],ans:1,why:"No trailing comma means ('python') is a string, not a tuple."},
+    {q:"After `tuple1 = (0, 1, 2, 3)`, what happens if we run `del tuple1[0]`?",opts:["tuple1 becomes (1, 2, 3)","tuple1 becomes ()","TypeError: 'tuple' object doesn't support item deletion","Nothing — del only works on lists"],ans:2,why:"Tuples do not support item deletion."},
+    {q:"`tuple1 = ('a', 'e', 'i', 'o', 'u')`. What does `'i' in tuple1` evaluate to?",opts:["True","False","IndexError","'i'"],ans:0,why:"'i' is present in tuple1, so the membership test returns True."},
+    {q:"`point = (4, 5)`. What happens when you run `x, y, z = point`?",opts:["x=4, y=5, z=None","ValueError: not enough values to unpack","x=4, y=5, z=4","TypeError"],ans:1,why:"There are 3 target variables for only 2 tuple elements."},
+    {q:"Which data structure can be used as a dictionary key (assuming its elements are immutable)?",opts:["List [1, 2]","Set {1, 2}","Tuple (1, 2)","Dictionary {'a': 1}"],ans:2,why:"Only hashable (immutable) objects like tuples can be dictionary keys."}
+  ]
+},
+{
+  id:"M9",
+  unit:"Unit IV • Part 3 (Sets & Dicts)",
+  title:"Sets, Dictionaries & Mutable vs Immutable",
+  objective:"Master hash-backed Sets and Dictionaries, mathematical set operators, safe dictionary lookups, and mutable vs immutable object behavior.",
+  outcomes:[
+    "Create sets with set() (not {}), apply frozenset, add/update, discard vs remove, and | & - ^ operators",
+    "Create and query dictionaries safely using get(), pop(), fromkeys(), setdefault(), and items()",
+    "Classify mutable (list, set, dict) vs immutable (int, float, str, tuple, frozenset) types"
+  ],
+  points:[
+    {
+      title:"Sets, The {} Trap, frozenset & Hash Tables",
+      idea:"A `set` is an unordered, mutable collection with NO duplicate values, backed by a hash table for near-instant `O(1)` membership tests (`x in s`). Because elements are hashed, a set CANNOT contain mutable items like lists (`TypeError: unhashable type`). Watch out: `{}` creates an empty `dict`—use `set()` for an empty set! `frozenset()` is the immutable version of a set.",
+      engTitle:"add() vs update() & discard() vs remove()",
+      engDesc:"`add(x)` adds 1 item; `update(seq)` merges multiple items. `discard(x)` safely does nothing if `x` is missing, while `remove(x)` raises a `KeyError`. `pop()` removes an arbitrary element.",
+      code:`empty_dict = {}
+empty_set = set()
+print(type(empty_dict), type(empty_set))  # <class 'dict'> <class 'set'>
+
+months = {"Jan", "Feb", "Mar"}
+months.add("Apr")
+months.update(["May", "Jun"])
+months.discard("Dec")      # safe even though 'Dec' is missing!
+fz = frozenset({"a", "b"})
+print(months, fz)`,
+      thinkQ:"What happens if you run `s = {1, 2, [3, 4]}`?",
+      thinkA:"Python raises `TypeError: unhashable type: 'list'` because lists are mutable and cannot be hashed into a set.",
+      quiz:{
+        q:"What does `s = {1, 2, 2, 3}; print(len(s))` output?",
+        opts:["4","3","2","TypeError"],
+        ans:1,
+        why:"Sets automatically discard duplicates, leaving {1, 2, 3} with length 3."
+      }
+    },
+    {
+      title:"Set Operators & _update() In-Place Methods",
+      idea:"Python sets mirror math: Union `A | B` (`union`), Intersection `A & B` (`intersection`), Difference `A - B` (`difference`), and Symmetric Difference `A ^ B` (`symmetric_difference`). `isdisjoint()` checks if two sets share nothing; `issubset()` / `issuperset()` check containment. Calling `*_update()` (like `x.intersection_update(y)`) modifies `x` in place and returns `None`.",
+      code:`A = {0, 2, 4, 6, 8}
+B = {1, 2, 3, 4, 5}
+print("Union:", A | B)             # {0, 1, 2, 3, 4, 5, 6, 8}
+print("Intersection:", A & B)      # {2, 4}
+print("Difference A-B:", A - B)    # {0, 6, 8}
+print("Symmetric Diff:", A ^ B)    # {0, 1, 3, 5, 6, 8}
+
+x = {1, 2, 3}; y = {2, 3, 4}
+x.intersection_update(y)
+print("Updated x:", x)             # {2, 3}`,
+      engTitle:"Application: Instant Visitor Log Deduplication",
+      engDesc:"Passing a list of repeated roll numbers to `set(log)` deduplicates it in one step.",
+      thinkQ:"What is the difference between `x.difference(y)` and `x.difference_update(y)`?",
+      thinkA:"`difference()` returns a NEW set and leaves `x` unchanged; `difference_update()` modifies `x` in place and returns `None`.",
+      quiz:{
+        q:"`x = {1, 2, 3}; y = {2, 3, 4}`. What does `x` hold after `x.intersection_update(y)`?",
+        opts:["{1, 2, 3, 4}","{2, 3}","{1}","set()"],
+        ans:1,
+        why:"intersection_update() keeps only common elements (2 and 3) inside x in place."
+      }
+    },
+    {
+      title:"Dictionaries & Choosing the Right Data Structure",
+      idea:"A dictionary `{k: v}` maps unique, immutable keys to any values in `O(1)` hash-table time. Use `d.get(k, default)` to avoid `KeyError`, `d.pop(k)` to remove and return a value, `dict.fromkeys(seq, val)` to initialize keys, and `d.setdefault(k, default)` to fetch or insert in one step. `keys()`, `values()`, and `items()` return live views.",
+      table:[
+        ["Structure","Ordered?","Duplicates?","Mutable?","Use it when..."],
+        ["List [ ]","Yes","Allowed","Yes","Ordered, changeable sequence"],
+        ["Tuple ( )","Yes","Allowed","No","Fixed, protected record"],
+        ["Set { }","No","Not allowed","Yes","Uniqueness & fast membership"],
+        ["Dict {k:v}","Yes (3.7+)","Keys unique","Yes","Look up values by key"]
+      ],
+      engTitle:"Mutable vs Immutable Summary",
+      engDesc:"Mutable (can change in place): List, Set, Dictionary. Immutable (cannot change): int, float, str, Tuple, frozenset.",
+      code:`marks = {'R101': 82, 'R102': 91}
+print(marks.get('R999', 0))              # 0 (safe!)
+print(marks.setdefault('R103', 75))      # inserts & returns 75
+print(dict.fromkeys(('A', 'B'), 100))    # {'A': 100, 'B': 100}`,
+      thinkQ:"Why must dictionary keys be immutable (hashable)?",
+      thinkA:"Python computes a hash from each key to locate its value in O(1) time; if a key could mutate, its hash location would go stale and lookups would break.",
+      quiz:{
+        q:"What does `d = {'a': 1, 'b': 2}; print(d.get('c', 0))` output?",
+        opts:["KeyError","None","0","'c'"],
+        ans:2,
+        why:"d.get(key, default) never raises KeyError; since 'c' is missing, it returns 0."
+      }
+    }
+  ],
+  takeaways:[
+    "Use set()—not {}—for an empty set; frozenset is an immutable set.",
+    "Set operators |, &, -, ^ match union, intersection, difference, and symmetric difference.",
+    "Use dict.get(), pop(), and setdefault() for crash-free lookups; Mutable = list, set, dict."
+  ],
+  test:[
+    {q:"What does `s = {1, 2, 2, 3}; print(len(s))` output?",opts:["4","3","2","TypeError"],ans:1,why:"Duplicates are auto-removed, leaving {1, 2, 3}."},
+    {q:"`x = {1, 2, 3}; y = {2, 3, 4}`. What does `x` hold after `x.intersection_update(y)`?",opts:["{1, 2, 3, 4}","{2, 3}","{1}","{}"],ans:1,why:"intersection_update modifies x in place to keep only {2, 3}."},
+    {q:"What does `d = {'a': 1, 'b': 2}; print(d.get('c', 0))` print?",opts:["KeyError","None","0","'c'"],ans:2,why:"get() returns the supplied default 0 when key 'c' is absent."},
+    {q:"Which of these Python types is IMMUTABLE?",opts:["list","dict","tuple","set"],ans:2,why:"Tuples (like numbers, strings, and frozensets) cannot be modified after creation."},
+    {q:"What is `type({})` in Python?",opts:["<class 'set'>","<class 'dict'>","<class 'tuple'>","<class 'list'>"],ans:1,why:"Empty curly braces {} always create an empty dictionary; use set() for an empty set."}
+  ]
+},
+{
+  id:"M10",
+  unit:"Unit IV • Part 4 (Conversion & Comprehensions)",
+  title:"Type Conversion & List/Set/Dict Comprehensions",
+  objective:"Master implicit vs explicit type conversions and write concise, Pythonic list, set, and dictionary comprehensions including conditional expressions.",
+  outcomes:[
+    "Distinguish implicit widening (int + float -> float) from explicit conversion functions",
+    "Use int(s, base), float(), ord(), chr(), hex(), oct(), complex(), and dict(pairs)",
+    "Write list, set, and dict comprehensions with filtering if vs if-else value expressions"
+  ],
+  points:[
+    {
+      title:"Implicit vs Explicit Type Conversion",
+      idea:"In implicit conversion, Python safely promotes types automatically (`10 + 10.6 -> 20.6` float). In explicit conversion, you convert manually using functions—vital because user `input()`, forms, and JSON often deliver numbers as strings (`'25' + '3'` would give `'253'` instead of `28`).",
+      table:[
+        ["Function","What It Converts"],
+        ["int(a, base)","String/number to int; base (e.g. 2) parses binary/hex strings"],
+        ["float() / str()","Converts to floating-point number or text string"],
+        ["ord(ch) / chr(n)","Single char ↔ Unicode/ASCII integer code point"],
+        ["hex(n) / oct(n)","Integer to hexadecimal ('0x...') or octal ('0o...') string"],
+        ["tuple() / list() / set() / dict()","Sequence to collection, or (key, val) pairs to dict"],
+        ["complex(real, imag)","Creates a complex number like (1+2j)"]
+      ],
+      engTitle:"Binary Strings, Unicode Codes & Pairs",
+      engDesc:"`int('10010', 2)` parses base-2 binary into `18`, while `ord('A')` gives `65` and `chr(76)` gives `'L'`.",
+      code:`print(int("10010", 2))       # 18 (base 2 -> int)
+print(ord('A'), chr(76))     # 65 L
+print(hex(56), oct(56))      # 0x38 0o70
+print(complex(1, 2))         # (1+2j)
+print(dict((('a', 1), ('f', 2))))  # {'a': 1, 'f': 2}`,
+      thinkQ:"What does `int('101', 2)` print?",
+      thinkA:"`5` — base `2` reads `'101'` as binary: `1×4 + 0×2 + 1×1 = 5`.",
+      quiz:{
+        q:"What does `s = '101'; print(int(s, 2))` print?",
+        opts:["101","5","3","TypeError"],
+        ans:1,
+        why:"int(s, 2) parses '101' in base-2 (binary), which equals 5 in decimal."
+      }
+    },
+    {
+      title:"List, Set & Dictionary Comprehensions",
+      idea:"Comprehensions build a brand-new list `[...]`, set `{...}`, or dictionary `{k: v ...}` in one readable, C-optimized line without mutating the original iterable. Syntax: `[expr for item in iterable if condition]`. Stick to regular `for` loops only if you need multiple statements or side effects like `print()`.",
+      code:`nums = [1, 2, 3, 4, 5, 6, 7]
+
+# List comprehension: squares of even numbers
+even_sq = [n * n for n in nums if n % 2 == 0]
+print("List comp:", even_sq)       # [4, 16, 36]
+
+# Set comprehension: unique evens
+even_set = {n for n in [1, 2, 2, 4, 4] if n % 2 == 0}
+print("Set comp:", even_set)       # {2, 4}
+
+# Dict comprehension: odd numbers mapped to cubes
+odd_cubes = {v: v ** 3 for v in nums if v % 2 != 0}
+print("Dict comp:", odd_cubes)     # {1: 1, 3: 27, 5: 125, 7: 343}`,
+      engTitle:"Readability + Speed",
+      engDesc:"Comprehensions run faster than explicit `.append()` loops because looping happens in optimized C internals.",
+      thinkQ:"What does `[n * n for n in [1, 2, 3, 4, 5, 6] if n % 2 == 0]` produce?",
+      thinkA:"`[4, 16, 36]` — only even numbers (`2, 4, 6`) pass the `if` filter, and each is squared.",
+      quiz:{
+        q:"What does `nums = [1,2,3,4,5,6]; print([n*n for n in nums if n % 2 == 0])` output?",
+        opts:["[1, 4, 9, 16, 25, 36]","[4, 16, 36]","[2, 4, 6]","[1, 9, 25]"],
+        ans:1,
+        why:"The if filter keeps 2, 4, 6 and n*n squares each to produce [4, 16, 36]."
+      }
+    },
+    {
+      title:"Filter if vs if-else Expression & Data Cleaning",
+      idea:"An `if` AFTER `for` FILTERS items out. An `if-else` INSIDE the expression BEFORE `for` keeps EVERY item and chooses its value conditionally! Real data-cleaning chains both: filter valid digits with `a.isdigit()`, convert with `int(a)`, then classify with an `if-else` comprehension.",
+      code:`raw_ages = ['21', '19', 'twenty', '22', '18']
+clean_ages = [int(a) for a in raw_ages if a.isdigit()]
+status = {a: ("adult" if a >= 18 else "minor") for a in clean_ages}
+print(clean_ages)   # [21, 19, 22, 18]
+print(status)       # {21: 'adult', 19: 'adult', 22: 'adult', 18: 'adult'}
+
+# Conditional expression keeps all items:
+nums = [3, 7, -2, 0]
+tags = ["pos" if n > 0 else ("zero" if n == 0 else "neg") for n in nums]
+print(tags)         # ['pos', 'pos', 'neg', 'zero']`,
+      engTitle:"Why .isdigit() Guards int()",
+      engDesc:"Checking `a.isdigit()` in the filter prevents `'twenty'` from crashing `int(a)` with a `ValueError`.",
+      thinkQ:"In `['pos' if n > 0 else ('zero' if n == 0 else 'neg') for n in [3, 7, -2, 0]]`, are any items dropped?",
+      thinkA:"No! Because `if-else` is in the expression before `for`, all 4 items are kept and tagged in order: `['pos', 'pos', 'neg', 'zero']`.",
+      quiz:{
+        q:"What does `['pos' if n > 0 else ('zero' if n == 0 else 'neg') for n in [3, 7, -2, 0]]` print?",
+        opts:["['pos', 'pos', 'neg', 'zero']","['pos', 'pos', 'neg']","['neg', 'neg', 'pos', 'zero']","TypeError"],
+        ans:0,
+        why:"Every element is classified in order by the conditional expression, producing ['pos', 'pos', 'neg', 'zero']."
+      }
+    }
+  ],
+  takeaways:[
+    "Implicit conversion widens int + float -> float; explicit functions include int(s, base), ord(), chr(), hex(), oct(), dict().",
+    "List [...], Set {...}, and Dict {k:v ...} comprehensions build new collections cleanly in one line.",
+    "if AFTER for filters items out; if-else BEFORE for selects a value for every item."
+  ],
+  test:[
+    {q:"What does `s = '101'; print(int(s, 2))` print?",opts:["101","5","3","TypeError"],ans:1,why:"Base 2 parses '101' as binary 5."},
+    {q:"What does `[n*n for n in [1, 2, 3, 4, 5, 6] if n % 2 == 0]` output?",opts:["[1, 4, 9, 16, 25, 36]","[4, 16, 36]","[2, 4, 6]","[1, 9, 25]"],ans:1,why:"Only even numbers (2, 4, 6) are kept and squared."},
+    {q:"What does `['pos' if n > 0 else ('zero' if n == 0 else 'neg') for n in [3, 7, -2, 0]]` output?",opts:["['pos', 'pos', 'neg', 'zero']","['pos', 'pos', 'neg']","['neg', 'neg', 'pos', 'zero']","TypeError"],ans:0,why:"All 4 items are kept and labeled in order."},
+    {q:"Which function converts an integer Unicode code point like 65 back into `'A'`?",opts:["ord(65)","chr(65)","hex(65)","str(65)"],ans:1,why:"chr(65) returns 'A', while ord('A') returns 65."},
+    {q:"What does `dict((('a', 1), ('b', 2)))` return?",opts:["[('a', 1), ('b', 2)]","{'a': 1, 'b': 2}","{'a', 'b'}","TypeError"],ans:1,why:"dict() converts a sequence of (key, value) pairs into a dictionary."}
+  ]
 }
 ];
 
@@ -1312,7 +2280,16 @@ function resetProgress(){
 }
 
 const $=s=>document.querySelector(s),app=$("#app");
-const COL=["#5b5bf0","#ff7a59","#12b886","#e64980","#f59f00","#15aabf","#9b5cff","#40c057","#fa5252","#4c6ef5"];
+const COL=["#5b5bf0","#ff6b4a","#10b981","#e64980","#f59f00","#0ea5e9","#8b5cf6","#22c55e","#ef4444","#4f46e5"];
+const CATS=[
+  {id:"all",label:"All (44)",ids:null},
+  {id:"basics",label:"Basics & Math",ids:new Set(["Q1","Q2","Q3","Q4","Q8","Q9","Q10","Q11","Q19"])},
+  {id:"cond",label:"Conditionals",ids:new Set(["Q5","Q6","Q7","Q12","Q13","Q14","Q15"])},
+  {id:"loops",label:"Loops & Sequences",ids:new Set(["Q16","Q17","Q18","Q20","Q21","Q22","Q23","Q24","Q25","Q26","Q27"])},
+  {id:"lists",label:"Lists & Tuples",ids:new Set(["Q28","Q29","Q30","Q31","Q32","Q33","Q34","Q35","Q36","Q37","Q38"])},
+  {id:"unit4",label:"Unit IV • DS & Comp",ids:new Set(["Q39","Q40","Q41","Q42","Q43","Q44"])}
+];
+
 function cleanCode(c){
  const lines=c.replace(/^\s*#Q\d+\).*$/gm,"").split("\n").map(l=>l.replace(/\s+$/,"")).filter(l=>l.trim()!=="");
  const indents=lines.map(l=>l.match(/^ */)[0].length);
@@ -1321,11 +2298,15 @@ function cleanCode(c){
 }
 function copyCode(btn,raw){
  const text=raw!==undefined?raw:cleanCode((PROGRAMS.find(x=>x.id===cur)||{}).code||"");
- navigator.clipboard.writeText(text).then(()=>{btn.textContent="Copied!";setTimeout(()=>btn.textContent="Copy",1500)});
+ navigator.clipboard.writeText(text).then(()=>{
+   btn.textContent="✓ Copied!";
+   btn.classList.add("ok");
+   setTimeout(()=>{btn.textContent="Copy";btn.classList.remove("ok");},1500);
+ });
 }
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const KW=new Set(["import","from","if","elif","else","for","in","and","or","not","def","return","while","break","continue","pass","True","False"]);
-const FN=new Set(["print","input","int","float","map","round","range","reversed","split","ceil","randint","sqrt","len","join","tuple","append","enumerate","sorted","set","list","str","sum","bool","max","min"]);
+const KW=new Set(["import","from","if","elif","else","for","in","and","or","not","def","return","while","break","True","False"]);
+const FN=new Set(["print","input","int","float","map","round","range","split","ceil","randint","sqrt","len","join","tuple","append","extend","insert","remove","pop","index","count","sort","reverse","min","max","enumerate","sorted","set","list","str","sum","bool","type","add","update","discard","union","intersection","difference","symmetric_difference","isdisjoint","issubset","issuperset","intersection_update","difference_update","symmetric_difference_update","copy","get","keys","values","items","fromkeys","setdefault","dict","frozenset","ord","chr","hex","oct","complex","isdigit"]);
 function hl(src){
  return src.replace(/#.*$|"""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|\b[A-Za-z_]\w*\b|\b\d+(?:\.\d+)?\b/gm,tok=>{
   const e=esc(tok);
@@ -1338,18 +2319,19 @@ function hl(src){
  });
 }
 
-let view="home",q="",cur=null,tab="code";
+let view="home",q="",cat="all",cur=null,tab="code",shouldReveal=true;
 let modId=null,ptIdx=0,thinkOpen={},ptAns={},ptChecked={};
 let testState=null,timerInt=null;
 
 function go(v,id){
  clearInterval(timerInt);
- view=v;cur=id||null;tab="code";
+ view=v;cur=id||null;tab="code";shouldReveal=true;
  if(v==="learn"){modId=id;ptIdx=0;thinkOpen={};ptAns={};ptChecked={};}
  if(v==="test"){startTest(id);}
- render();scrollTo(0,0);
+ render();scrollTo({top:0,behavior:"auto"});
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+
 function render(){
  const navKey=(view==="detail")?"syllabus":(view==="learn"||view==="test")?"projects":view;
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===navKey));
@@ -1360,21 +2342,49 @@ function render(){
  else if(view==="test")testView();
  else detail();
 }
-function home(){app.innerHTML=`<div class="flip" id="flip" role="img" aria-label="A board that flips between welcome messages"></div><section class="hero"><div><h1>Learn Python <span class="mark">one program at a time</span></h1>
-<p>Welcome! An open, beginner-friendly Python learning hub for students everywhere. Start from absolute zero—what a program is—all the way to 38 solved programs with IPO flows, dry runs, point quizzes, and saved progress.</p>
-<div class="cta"><button class="big p" onclick="go('projects')">Start Learning from Zero</button><button class="big" onclick="go('syllabus')">Syllabus Programs (Q1–Q38)</button></div><div class="stats"><span>${PROGRAMS.length} solved programs</span><span>${MODULES.length} beginner modules</span><span>Auto-saved scores</span></div></div><div class="win"><div class="bar"><i></i><i></i><i></i><b>hello.py</b></div><pre><code><span class="k">for</span> i <span class="k">in</span> <span class="fn">range</span>(<span class="n">3</span>):
+
+function home(){
+ const prog=loadProg();
+ const donePts=Object.keys(prog.points).length;
+ const totalPts=MODULES.reduce((s,m)=>s+m.points.length,0);
+ app.innerHTML=`
+<div class="flip-wrap">
+  <div class="flip" id="flip" role="img" aria-label="Split-flap board displaying welcome messages. Click to cycle." title="Click to flip next message"></div>
+</div>
+<section class="hero">
+  <div>
+    <span class="hero-kicker"><span class="dot"></span> Beginner-Friendly Python Lab</span>
+    <h1>Learn Python <span class="mark">one program at a time</span></h1>
+    <p>Welcome! An interactive Python learning hub built for students starting from scratch—explore core fundamentals, solve <strong>${PROGRAMS.length} syllabus programs</strong> with IPO flows &amp; dry runs, and test your skills with auto-saved scores.</p>
+    <div class="cta">
+      <button class="big p mag" onclick="go('projects')">${donePts>0?`Continue Learning (${donePts}/${totalPts})`:`Start Learning from Zero`} <span class="arr">➔</span></button>
+      <button class="big mag" onclick="go('syllabus')">Syllabus Programs (Q1–Q${PROGRAMS.length}) <span class="arr">→</span></button>
+    </div>
+    <div class="stats">
+      <span><strong data-count="${PROGRAMS.length}">${PROGRAMS.length}</strong> solved programs</span>
+      <span><strong data-count="${MODULES.length}">${MODULES.length}</strong> beginner modules</span>
+      <span>Auto-saved scores</span>
+    </div>
+  </div>
+  <div class="win" id="hero-win">
+    <div class="bar"><i></i><i></i><i></i><b>hello.py</b><button class="copy-btn" onclick="copyCode(this, 'for i in range(3):\\n    print(f&quot;Hello, Python {i}&quot;)')">Copy</button></div>
+    <pre><code><span class="k">for</span> i <span class="k">in</span> <span class="fn">range</span>(<span class="n">3</span>):
     <span class="fn">print</span>(<span class="s">f"Hello, Python {i}"</span>)
 
 <span class="c"># output</span>
 Hello, Python 0
 Hello, Python 1
-Hello, Python 2</code></pre></div></section>
-<h2>About Python</h2><div class="facts">
-<div class="box"><h3>🐍 What is Python?</h3><p>A free, beginner-friendly programming language. Its code reads almost like English, so you can focus on solving problems.</p></div>
-<div class="box"><h3>🚀 What can you build?</h3><p>Websites, games, data analysis, automation scripts, apps with AI, and much more.</p></div>
-<div class="box"><h3>✨ Why start here?</h3><p>Short syntax, no semicolons, and indentation shows structure. You can run a program with a few lines.</p></div>
-<div class="box"><h3>📊 Track Your Learning</h3><p>Every point quiz and module test automatically saves your score in your browser so you can see what you've mastered.</p></div></div>
-<h2 style="margin-top:30px">What is IPO?</h2>
+Hello, Python 2</code></pre>
+  </div>
+</section>
+<h2 style="margin-top:30px">About Python</h2>
+<div class="facts">
+  <div class="box hoverable"><h3>🐍 What is Python?</h3><p>A free, beginner-friendly programming language. Its code reads almost like English, so you can focus on solving problems.</p></div>
+  <div class="box hoverable"><h3>🚀 What can you build?</h3><p>Websites, games, data analysis, automation scripts, apps with AI, and much more.</p></div>
+  <div class="box hoverable"><h3>✨ Why start here?</h3><p>Short syntax, no semicolons, and indentation shows structure. You can run a program with just a few lines.</p></div>
+  <div class="box hoverable"><h3>📊 Track Your Learning</h3><p>Every point quiz and module test automatically saves your score in your browser so you can see what you've mastered.</p></div>
+</div>
+<h2 style="margin-top:34px">What is IPO?</h2>
 <div class="ipo-flow">
   <div class="ipo-step"><span class="lbl">📥 Input</span><p>The data the program asks for.</p></div>
   <div class="ipo-arrow">➔</div>
@@ -1382,18 +2392,78 @@ Hello, Python 2</code></pre></div></section>
   <div class="ipo-arrow">➔</div>
   <div class="ipo-step"><span class="lbl">📤 Output</span><p>The result shown to the user.</p></div>
 </div>
-<h2 style="margin-top:44px">How every topic &amp; program is structured</h2><div class="path" id="path"><div class="fill" id="fill"></div><div class="step"><b>1</b><h3>Code</h3><p>Read clean, syntax-highlighted Python code.</p></div><div class="step"><b>2</b><h3>IPO</h3><p>Spot the input, the process and the output.</p></div><div class="step"><b>3</b><h3>Algorithm</h3><p>Follow the steps in plain English.</p></div><div class="step"><b>4</b><h3>Dry run</h3><p>Trace sample values line by line.</p></div><div class="step"><b>5</b><h3>Learn, Quiz &amp; Save Progress</h3><p>Learn point-by-point from scratch, take tests, and track your scores.</p></div></div>`}
-function syllabus(){app.innerHTML=`<h1>Syllabus questions</h1><p class="muted">Search by name, topic or question number, like “list”, “duplicate” or “Q38”.</p>
-<input class="search" id="s" type="search" placeholder="Search programs" value="${esc(q)}" aria-label="Search programs"><div class="list" id="l"></div>`;
- const s=$("#s");s.oninput=()=>{q=s.value;list()};list();}
-function list(){const t=q.trim().toLowerCase();
- const r=PROGRAMS.filter(p=>(p.id+" "+p.title+" "+p.tags).toLowerCase().includes(t));
- $("#l").innerHTML=r.length?r.map(p=>`<button class="item" style="--c:${COL[PROGRAMS.indexOf(p)%COL.length]}" onclick="go('detail','${p.id}')"><span class="q">${p.id}</span><span>${esc(p.title)}</span><span class="tag">${esc(p.tags.split(" ").slice(0,3).join(", "))}</span></button>`).join(""):`<p class="muted">No program matches “${esc(q)}”. Try a shorter word like “area” or “list”.</p>`}
+<h2 style="margin-top:46px">How every topic &amp; program is structured</h2>
+<div class="path" id="path">
+  <div class="fill" id="fill"></div>
+  <div class="step"><b>1</b><h3>Code</h3><p>Read clean, syntax-highlighted Python code with one-click copy.</p></div>
+  <div class="step"><b>2</b><h3>IPO</h3><p>Spot the input, the process and the output before coding.</p></div>
+  <div class="step"><b>3</b><h3>Algorithm</h3><p>Follow the logic step by step in plain English.</p></div>
+  <div class="step"><b>4</b><h3>Dry run</h3><p>Trace sample values line by line like a compiler.</p></div>
+  <div class="step"><b>5</b><h3>Learn, Quiz &amp; Save Progress</h3><p>Master concepts point-by-point from scratch, take timed tests, and track scores.</p></div>
+</div>`;
+}
+
+function syllabus(){
+ const chips=CATS.map(c=>`<button class="chip ${cat===c.id?"on":""}" onclick="cat='${c.id}';syllabusChips();list(true)">${c.label}</button>`).join("");
+ app.innerHTML=`
+<h1>Syllabus questions</h1>
+<p class="muted">Search by name, topic or question number—like “list”, “tuple”, “comprehension” or “Q44”—or filter by category.</p>
+<div class="search-wrap">
+  <span class="search-ico" aria-hidden="true">🔍</span>
+  <input class="search" id="s" type="search" placeholder="Search ${PROGRAMS.length} Python programs..." value="${esc(q)}" aria-label="Search programs">
+  ${q?`<button class="search-clear" id="clr" title="Clear search" aria-label="Clear search">✕</button>`:""}
+</div>
+<div class="chips" id="chips">${chips}<span class="count-pill" id="cnt"></span></div>
+<div class="list" id="l"></div>`;
+ const s=$("#s");
+ s.oninput=()=>{q=s.value;toggleClearBtn();list(false);};
+ const clr=$("#clr");
+ if(clr)clr.onclick=()=>{q="";s.value="";toggleClearBtn();list(false);s.focus();};
+ list(shouldReveal);
+}
+function toggleClearBtn(){
+ const wrap=document.querySelector(".search-wrap");if(!wrap)return;
+ let clr=$("#clr");
+ if(q&&!clr){
+   clr=document.createElement("button");
+   clr.className="search-clear";clr.id="clr";clr.title="Clear search";clr.setAttribute("aria-label","Clear search");clr.textContent="✕";
+   clr.onclick=()=>{q="";$("#s").value="";toggleClearBtn();list(false);$("#s").focus();};
+   wrap.appendChild(clr);
+ }else if(!q&&clr){clr.remove();}
+}
+function syllabusChips(){
+ document.querySelectorAll("#chips .chip").forEach((el,idx)=>el.classList.toggle("on",CATS[idx].id===cat));
+}
+function list(animateItems){
+ const t=q.trim().toLowerCase();
+ const activeCat=CATS.find(c=>c.id===cat)||CATS[0];
+ const r=PROGRAMS.filter(p=>{
+   const catOk=!activeCat.ids||activeCat.ids.has(p.id);
+   const textOk=!t||(p.id+" "+p.title+" "+p.tags).toLowerCase().includes(t);
+   return catOk&&textOk;
+ });
+ const cnt=$("#cnt");
+ if(cnt)cnt.textContent=`Showing ${r.length} of ${PROGRAMS.length}`;
+ $("#l").innerHTML=r.length?r.map(p=>`
+   <button class="item" style="--c:${COL[PROGRAMS.indexOf(p)%COL.length]}" onclick="go('detail','${p.id}')">
+     <span class="q">${p.id}</span>
+     <span class="item-mid">
+       <span class="item-title">${esc(p.title)}</span>
+       <span class="item-sub">${esc(p.tags.split(" ").slice(0,4).join(" • "))}</span>
+     </span>
+     <span class="item-go" aria-hidden="true">→</span>
+   </button>`).join("")
+ :`<div class="box" style="grid-column:1/-1"><p class="muted">No program matches “${esc(q)}” in this category. Try clearing your filter or searching a shorter keyword like “area” or “list”.</p></div>`;
+ if(animateItems)revealItems("#l .item");
+}
 
 function projects(){
  const prog=loadProg();
  const totalPts=MODULES.reduce((s,m)=>s+m.points.length,0);
  const donePts=Object.keys(prog.points).length;
+ const pctAll=Math.round((donePts/totalPts)*100);
+ const circ=2*Math.PI*38;
+ const offset=circ*(1-pctAll/100);
  const testEntries=Object.values(prog.tests);
  const avgPct=testEntries.length?Math.round(testEntries.reduce((s,t)=>s+t.bestPct,0)/testEntries.length):0;
 
@@ -1401,9 +2471,9 @@ function projects(){
    const doneItems=m.points.filter((_,pi)=>prog.points[`${m.id}_${pi}`]).map(pt=>pt.title);
    const tRes=prog.tests[m.id];
    if(!doneItems.length&&!tRes)return "";
-   return `<div style="padding:8px 0;border-top:1px solid var(--line);font-size:14.5px">
+   return `<div style="padding:9px 0;border-top:1px solid var(--line);font-size:14.5px">
      <strong>${esc(m.title)}:</strong>
-     ${doneItems.length?`<span style="color:#12b886">✓ Learned (${doneItems.join(", ")})</span>`:`<span class="muted">0/${m.points.length} points completed</span>`}
+     ${doneItems.length?`<span style="color:var(--mint)">✓ Learned (${doneItems.join(", ")})</span>`:`<span class="muted">0/${m.points.length} points completed</span>`}
      ${tRes?` • <strong>Best Test Score: ${tRes.got}/${tRes.total} (${tRes.bestPct}%)</strong>`:""}
    </div>`;
  }).join("");
@@ -1420,19 +2490,31 @@ function projects(){
        <button class="sm-btn" onclick="resetProgress()">↺ Reset</button>
      </div>
    </div>
-   <div class="dash-grid">
-     <div class="dash-stat"><b>${donePts} / ${totalPts}</b><span>Points Learned (${Math.round(donePts/totalPts*100)}%)</span></div>
-     <div class="dash-stat"><b>${testEntries.length} / ${MODULES.length}</b><span>Topic Tests Completed</span></div>
-     <div class="dash-stat"><b>${testEntries.length?avgPct+"%":"—"}</b><span>Average Best Test Score</span></div>
+   <div class="dash-top">
+     <div class="ring-wrap" aria-label="Overall learning progress ${pctAll}%">
+       <svg width="96" height="96" viewBox="0 0 96 96">
+         <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+         <circle class="ring-bg" cx="48" cy="48" r="38"/>
+         <circle class="ring-fg" cx="48" cy="48" r="38" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
+       </svg>
+       <div class="ring-lbl">${pctAll}%<small>DONE</small></div>
+     </div>
+     <div class="dash-grid">
+       <div class="dash-stat"><b>${donePts} / ${totalPts}</b><span>Points Learned</span></div>
+       <div class="dash-stat"><b>${testEntries.length} / ${MODULES.length}</b><span>Topic Tests Completed</span></div>
+       <div class="dash-stat"><b>${testEntries.length?avgPct+"%":"—"}</b><span>Average Best Score</span></div>
+     </div>
    </div>
    ${learnedList||`<p class="muted" style="margin:6px 0 0;font-size:14px">No points completed yet—open Module 1 below to start learning and recording your progress!</p>`}
  </div>
 
  <div class="facts">`+MODULES.map((m,idx)=>{
    const mDone=m.points.filter((_,pi)=>prog.points[`${m.id}_${pi}`]).length;
+   const mPct=Math.round((mDone/m.points.length)*100);
    const tRes=prog.tests[m.id];
+   const accent=COL[idx%COL.length];
    return `
-   <div class="box mod-card" style="--c:${COL[idx%COL.length]}">
+   <div class="box mod-card" style="--c:${accent}">
      <div>
        <div style="display:flex;gap:6px;flex-wrap:wrap">
          <span class="badge">${esc(m.unit)} • ${mDone}/${m.points.length} pts</span>
@@ -1440,16 +2522,17 @@ function projects(){
        </div>
        <h3>${esc(m.title)}</h3>
        <p>${esc(m.objective)}</p>
+       <div class="mod-pbar" aria-hidden="true"><i style="width:${mPct}%"></i></div>
      </div>
      <div class="mod-actions">
-       <button class="sm-btn p" onclick="go('learn','${m.id}')">${mDone>0?"📖 Continue Learning":"📖 Start Learning"}</button>
+       <button class="sm-btn p mag" onclick="go('learn','${m.id}')">${mDone>0?"📖 Continue Learning":"📖 Start Learning"}</button>
        <button class="sm-btn t" onclick="go('test','${m.id}')">⏱️ ${tRes?"Retake Test":"Take Test"} (${m.test.length} Qs)</button>
      </div>
    </div>`;
  }).join("")+`</div>`;
 }
 
-function learnView(){
+function learnView(animateCard){
  const m=MODULES.find(x=>x.id===modId);if(!m)return go('projects');
  const prog=loadProg();
  const pt=m.points[ptIdx];
@@ -1459,15 +2542,15 @@ function learnView(){
  const pills=m.points.map((p,i)=>{
    const done=!!prog.points[`${m.id}_${i}`]||!!ptChecked[i];
    const cls="step-pill"+(i===ptIdx?" cur":done?" done":"");
-   return `<button class="${cls}" onclick="ptIdx=${i};learnView();scrollTo(0,0)">${done?"✓ ":""}Point ${i+1}: ${esc(p.title.split(":")[0])}</button>`;
+   return `<button class="${cls}" onclick="ptIdx=${i};learnView(true);scrollTo({top:0,behavior:'smooth'})">${done?"✓ ":""}Point ${i+1}: ${esc(p.title.split(":")[0])}</button>`;
  }).join("");
 
  let tableHtml="";
  if(pt.table){
-   tableHtml=`<div class="scroll"><table><tr>${pt.table[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${pt.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+   tableHtml=`<div class="scroll" style="margin:12px 0"><table><tr>${pt.table[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${pt.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
  }
 
- const flowHtml=pt.flow?`<div class="obj-box" style="border-left-color:#12b886;background:rgba(18,184,148,.08)"><strong class="mono" style="font-size:14px">${esc(pt.flow)}</strong></div>`:"";
+ const flowHtml=pt.flow?`<div class="obj-box" style="border-left-color:var(--mint);background:rgba(16,185,129,.08)"><strong class="mono" style="font-size:14px">${esc(pt.flow)}</strong></div>`:"";
 
  const chosen=ptAns[ptIdx];
  const checked=!!ptChecked[ptIdx];
@@ -1477,7 +2560,7 @@ function learnView(){
      if(oi===pt.quiz.ans)cls+=" ok";
      else if(chosen===oi)cls+=" bad";
    }else if(chosen===oi)cls+=" sel";
-   return `<button class="${cls}" ${checked?"disabled":""} onclick="ptAns[${ptIdx}]=${oi};learnView()">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
+   return `<button class="${cls}" ${checked?"disabled":""} onclick="ptAns[${ptIdx}]=${oi};learnView(false)">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
  }).join("");
 
  const qFeedback=checked
@@ -1490,7 +2573,7 @@ function learnView(){
      <h3 style="margin:0 0 6px">🎉 You completed all ${m.points.length} points in ${esc(m.title)}!</h3>
      <p style="margin:0 0 10px;opacity:.95"><strong>Key Takeaways:</strong></p>
      <ul style="margin:0 0 14px;padding-left:20px">${m.takeaways.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
-     <button class="sm-btn" style="background:#101828;color:#fff;border:0" onclick="go('test','${m.id}')">⏱️ Take Full Module Test (${m.test.length} Questions) ➔</button>
+     <button class="sm-btn mag" style="background:#0b1020;color:#fff;border:0" onclick="go('test','${m.id}')">⏱️ Take Full Module Test (${m.test.length} Questions) ➔</button>
    </div>`:"";
 
  app.innerHTML=`<button class="tbtn back" onclick="go('projects')">← All learning modules &amp; progress</button>
@@ -1506,7 +2589,7 @@ function learnView(){
 
  <div class="stepper-nav">${pills}</div>
 
- <div class="box">
+ <div class="box ${animateCard?"panel-in":""}">
    <span class="mono muted" style="font-size:13px">POINT ${ptIdx+1} OF ${m.points.length}</span>
    <h2 style="margin-top:4px">${esc(pt.title)}</h2>
    <p style="font-size:16.5px;color:var(--ink)">${esc(pt.idea)}</p>
@@ -1520,8 +2603,8 @@ function learnView(){
      <strong>🤔 Think &amp; Apply:</strong> ${esc(pt.thinkQ)}
      <div style="margin-top:8px">
        ${thinkOpen[ptIdx]
-         ?`<p style="margin:0;color:var(--ink)"><strong>Answer:</strong> ${esc(pt.thinkA)}</p>`
-         :`<button class="sm-btn" onclick="thinkOpen[${ptIdx}]=true;learnView()">Reveal Answer</button>`}
+         ?`<p class="panel-in" style="margin:0;color:var(--ink)"><strong>Answer:</strong> ${esc(pt.thinkA)}</p>`
+         :`<button class="sm-btn" onclick="thinkOpen[${ptIdx}]=true;learnView(false)">Reveal Answer</button>`}
      </div>
    </div>
 
@@ -1536,10 +2619,10 @@ function learnView(){
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap">
      <div style="display:flex;gap:8px;flex-wrap:wrap">
        <button class="sm-btn" onclick="go('projects')">← Modules</button>
-       <button class="sm-btn" ${ptIdx===0?"disabled":""} onclick="ptIdx--;learnView();scrollTo(0,0)">← Previous Point</button>
+       <button class="sm-btn" ${ptIdx===0?"disabled":""} onclick="ptIdx--;learnView(true);scrollTo({top:0,behavior:'smooth'})">← Previous Point</button>
      </div>
      ${ptIdx<m.points.length-1
-       ?`<button class="sm-btn p" onclick="ptIdx++;learnView();scrollTo(0,0)">Next Point ➔</button>`
+       ?`<button class="sm-btn p" onclick="ptIdx++;learnView(true);scrollTo({top:0,behavior:'smooth'})">Next Point ➔</button>`
        :`<button class="sm-btn t" onclick="go('test','${m.id}')">Finish &amp; Take Full Test ➔</button>`}
    </div>
  </div>
@@ -1552,8 +2635,9 @@ function checkPointQuiz(){
  const m=MODULES.find(x=>x.id===modId);
  if(m&&ptAns[ptIdx]===m.points[ptIdx].quiz.ans){
    markPointDone(modId,ptIdx);
+   burstSparks(innerWidth*0.5,innerHeight*0.65,12);
  }
- learnView();
+ learnView(false);
 }
 
 function startTest(id){
@@ -1564,7 +2648,7 @@ function startTest(id){
 }
 const fmtTime=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
 
-function testView(){
+function testView(animateQ){
  const m=MODULES.find(x=>x.id===testState?.id);if(!m)return go('projects');
  const {pool,idx,ans,done,sec}=testState;
  if(done){
@@ -1572,22 +2656,23 @@ function testView(){
    const got=pool.filter((item,i)=>ans[i]===item.ans).length;
    const pct=Math.round(got/pool.length*100);
    saveTestScore(m.id,got,pool.length,sec);
+   if(pct>=80)setTimeout(()=>burstSparks(innerWidth*0.5,innerHeight*0.32,18),120);
    const rev=pool.map((item,i)=>{
      const ok=ans[i]===item.ans;
      return `<div class="q-block">
        <strong>${ok?"✅":"❌"} Q${i+1}. ${esc(item.q)}</strong>
-       <p style="margin:4px 0;font-size:14px">Your answer: <strong>${ans[i]!==undefined?esc(item.opts[ans[i]]):"Skipped"}</strong>${!ok?` • Correct: <strong style="color:#12b886">${esc(item.opts[item.ans])}</strong>`:""}</p>
+       <p style="margin:4px 0;font-size:14px">Your answer: <strong>${ans[i]!==undefined?esc(item.opts[ans[i]]):"Skipped"}</strong>${!ok?` • Correct: <strong style="color:var(--mint)">${esc(item.opts[item.ans])}</strong>`:""}</p>
        <div class="fb ${ok?"":"err"}">${esc(item.why)}</div>
      </div>`;
    }).join("");
    app.innerHTML=`<button class="tbtn back" onclick="go('projects')">← All learning modules &amp; progress</button>
    <h1>Topic Test Results: ${esc(m.title)}</h1>
-   <div class="score-banner">
+   <div class="score-banner panel-in">
      <h2 style="margin:0 0 6px">Final Score: ${got} / ${pool.length} (${pct}%) — Saved!</h2>
      <p style="margin:0 0 14px">Time taken: <strong class="mono">${fmtTime(sec)}</strong> • ${pct>=80?"Excellent mastery of this topic!":pct>=60?"Good effort! Review the explanations below.":"Recommended: Revisit the step-by-step points and try again."}</p>
      <div style="display:flex;gap:10px;flex-wrap:wrap">
-       <button class="sm-btn" style="background:#fff;color:#14213d;border:0" onclick="go('test','${m.id}')">↻ Retake Test</button>
-       <button class="sm-btn" style="background:#101828;color:#fff;border:0" onclick="go('learn','${m.id}')">📖 Review Lesson Points</button>
+       <button class="sm-btn" style="background:#fff;color:#11182c;border:0" onclick="go('test','${m.id}')">↻ Retake Test</button>
+       <button class="sm-btn" style="background:#0b1020;color:#fff;border:0" onclick="go('learn','${m.id}')">📖 Review Lesson Points</button>
        <button class="sm-btn" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="go('projects')">📊 View Full Progress Report</button>
      </div>
    </div>
@@ -1596,51 +2681,442 @@ function testView(){
  }
  const curQ=pool[idx];
  const pct=((idx+1)/pool.length)*100;
- const opts=curQ.opts.map((o,oi)=>`<button class="opt ${ans[idx]===oi?"sel":""}" onclick="testState.ans[${idx}]=${oi};testView()">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`).join("");
+ const dots=pool.map((_,i)=>`<button class="q-dot ${i===idx?"cur":""} ${ans[i]!==undefined?"ans":""}" onclick="testState.idx=${i};testView(true)" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+ const opts=curQ.opts.map((o,oi)=>`<button class="opt ${ans[idx]===oi?"sel":""}" onclick="testState.ans[${idx}]=${oi};testView(false)">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`).join("");
  app.innerHTML=`<button class="tbtn back" onclick="go('projects')">← Exit Test</button>
  <h1>Topic Test: ${esc(m.title)}</h1>
  <div class="test-hud">
    <span>Question <strong>${idx+1}</strong> of <strong>${pool.length}</strong></span>
+   <div class="q-dots">${dots}</div>
    <span class="mono">⏱️ <strong id="t-clock">${fmtTime(sec)}</strong></span>
    <div class="pbar"><i style="width:${pct}%"></i></div>
  </div>
- <div class="box">
+ <div class="box ${animateQ?"panel-in":""}">
    <h3 style="margin-bottom:12px">${esc(curQ.q)}</h3>
    ${opts}
    <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px">
-     <button class="sm-btn" ${idx===0?"disabled":""} onclick="testState.idx--;testView()">← Previous</button>
+     <button class="sm-btn" ${idx===0?"disabled":""} onclick="testState.idx--;testView(true)">← Previous</button>
      ${idx<pool.length-1
-       ?`<button class="sm-btn p" onclick="testState.idx++;testView()">Next Question ➔</button>`
-       :`<button class="sm-btn p" onclick="testState.done=true;testView()">Finish &amp; Grade Test ✓</button>`}
+       ?`<button class="sm-btn p" onclick="testState.idx++;testView(true)">Next Question ➔</button>`
+       :`<button class="sm-btn p" onclick="testState.done=true;testView(true)">Finish &amp; Grade Test ✓</button>`}
    </div>
  </div>`;
 }
 
-function detail(){const p=PROGRAMS.find(x=>x.id===cur);
- const T=[["code","Code"],["ipo","IPO"],["algo","Algorithm"],["dry","Dry run"],["exp","Explanation"]];
+function detail(animateTab){
+ const pIdx=PROGRAMS.findIndex(x=>x.id===cur);
+ const p=PROGRAMS[pIdx];
+ if(!p)return go('syllabus');
+ const prevP=pIdx>0?PROGRAMS[pIdx-1]:null;
+ const nextP=pIdx<PROGRAMS.length-1?PROGRAMS[pIdx+1]:null;
+ const T=[["code","💻 Code"],["ipo","🔄 IPO"],["algo","📝 Algorithm"],["dry","🔍 Dry run"],["exp","💡 Explanation"]];
  let b="";
- if(tab==="code")b=(p.problem?`<p class="muted">${esc(p.problem)}</p>`:"")+`<div class="win"><div class="bar"><i></i><i></i><i></i><b>${p.id}.py</b><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code>${hl(cleanCode(p.code))}</code></pre></div>`;
+ if(tab==="code")b=`<div class="win"><div class="bar"><i></i><i></i><i></i><b>${p.id}.py</b><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code>${hl(cleanCode(p.code))}</code></pre></div>`;
  if(tab==="ipo")b=`<div class="ipo-flow"><div class="ipo-step"><span class="lbl">📥 Input</span><p>${esc(p.ipo.i)}</p></div><div class="ipo-arrow">➔</div><div class="ipo-step"><span class="lbl">⚙️ Process</span><p>${esc(p.ipo.p)}</p></div><div class="ipo-arrow">➔</div><div class="ipo-step"><span class="lbl">📤 Output</span><p>${esc(p.ipo.o)}</p></div></div>`;
- if(tab==="algo")b=`<ol>${p.algo.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`;
- if(tab==="dry")b=`<p>Sample input: <strong>${esc(p.dry.inp)}</strong></p><div class="scroll"><table><tr><th>Step</th><th>What happens</th></tr>${p.dry.rows.map(r=>`<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;
- if(tab==="exp")b=`<p style="max-width:68ch">${esc(p.exp)}</p>`+(p.tip?`<div class="tip">${esc(p.tip)}</div>`:"");
- app.innerHTML=`<button class="tbtn back" onclick="go('syllabus')">← All questions</button><h1><span class="qq" style="--c:${COL[PROGRAMS.indexOf(p)%COL.length]}">${p.id}</span> ${esc(p.title)}</h1>
-<div class="tabs" role="tablist">${T.map(t=>`<button role="tab" class="${tab===t[0]?"on":""}" onclick="tab='${t[0]}';detail()">${t[1]}</button>`).join("")}</div>${b}`;}
+ if(tab==="algo")b=`<div class="box"><ol style="margin:0">${p.algo.map(a=>`<li>${esc(a)}</li>`).join("")}</ol></div>`;
+ if(tab==="dry")b=`<div class="box"><p style="margin-bottom:12px">Sample input: <strong class="mono">${esc(p.dry.inp)}</strong></p><div class="scroll"><table><tr><th>Step</th><th>What happens</th></tr>${p.dry.rows.map(r=>`<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div></div>`;
+ if(tab==="exp")b=`<div class="box"><p style="max-width:68ch;color:var(--ink)">${esc(p.exp)}</p>${p.tip?`<div class="tip">💡 ${esc(p.tip)}</div>`:""}</div>`;
+
+ app.innerHTML=`
+ <button class="tbtn back" onclick="go('syllabus')">← All syllabus questions</button>
+ <h1><span class="qq" style="--c:${COL[pIdx%COL.length]}">${p.id}</span> ${esc(p.title)}</h1>
+ ${p.problem?`<div class="obj-box" style="margin-top:8px"><strong>Problem Statement:</strong> ${esc(p.problem)}</div>`:""}
+ <div class="tabs" role="tablist">${T.map(t=>`<button role="tab" aria-selected="${tab===t[0]}" class="${tab===t[0]?"on":""}" onclick="tab='${t[0]}';detail(true)">${t[1]}</button>`).join("")}</div>
+ <div class="${animateTab?"panel-in":""}">${b}</div>
+ <div class="detail-nav">
+   ${prevP?`<button class="sm-btn" onclick="go('detail','${prevP.id}')">← ${prevP.id}: ${esc(prevP.title)}</button>`:`<span></span>`}
+   ${nextP?`<button class="sm-btn p" onclick="go('detail','${nextP.id}')">${nextP.id}: ${esc(nextP.title)} ➔</button>`:`<span></span>`}
+ </div>`;
+}
+
+/* ===== SCROLL REVEAL, DROPIC CASCADE & TIMELINE ENGINE ===== */
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.classList.remove("rv","in");t.style.transitionDelay=""},1500)}),{threshold:.12});
-function reveal(){if(rm)return;app.querySelectorAll(".box,.item,.hero>div,.win,h2,table,li,.search,.ipo-flow").forEach(e=>{if(e.classList.contains("rv")||e.parentElement.closest(".rv"))return;const i=[...e.parentElement.children].indexOf(e);e.style.transitionDelay=Math.min(i,8)*70+"ms";e.classList.add("rv");io.observe(e)})}
-const bar=$("#bar"),hd=document.querySelector("header");
-function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty("--p",h>0?y/h:0);hd.classList.toggle("sm",y>40);
- if(!rm){const w=app.querySelector(".hero .win");if(w){w.style.setProperty("--py",y*-.12);w.style.setProperty("--rot",-Math.min(y/60,6))}}
- const pa=$("#path");if(pa){const r=pa.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height));$("#fill").style.height=p*100+"%";pa.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",s.getBoundingClientRect().top<innerHeight*.65))}}
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const t=e.target;
+  t.classList.add("in");
+  io.unobserve(t);
+  setTimeout(()=>{t.classList.remove("rv","rv-drop","rv-left","rv-right","rv-scale","in");t.style.transitionDelay=""},1050);
+}),{threshold:.08,rootMargin:"0px 0px -28px 0px"});
+
+function revealItems(selector){
+ if(rm)return;
+ app.querySelectorAll(selector).forEach((e,i)=>{
+   e.style.transitionDelay=Math.min(i,7)*55+"ms";
+   e.classList.add("rv-drop");
+   io.observe(e);
+ });
+}
+function reveal(){
+ if(rm||!shouldReveal)return;
+ shouldReveal=false;
+ app.querySelectorAll(".box,.ipo-step,.dash-card,.score-banner,.win,.hero>div,h2,table,.search-wrap").forEach(e=>{
+   if(e.classList.contains("rv")||e.classList.contains("rv-drop")||e.parentElement.closest(".rv,.rv-drop"))return;
+   const i=[...e.parentElement.children].indexOf(e);
+   e.style.transitionDelay=Math.min(i,7)*65+"ms";
+   if(e.matches(".box,.ipo-step,.dash-card,.score-banner,.win"))e.classList.add("rv-drop");
+   else e.classList.add("rv");
+   io.observe(e);
+ });
+ animateCounters();
+}
+function animateCounters(){
+ if(rm)return;
+ app.querySelectorAll("[data-count]").forEach(el=>{
+   const target=+el.dataset.count,dur=650,start=performance.now();
+   const tick=now=>{
+     const p=Math.min(1,(now-start)/dur);
+     const eased=1-Math.pow(1-p,3);
+     el.textContent=Math.round(target*eased);
+     if(p<1)requestAnimationFrame(tick);
+   };
+   requestAnimationFrame(tick);
+ });
+}
+
+const bar=$("#bar"),hd=document.querySelector("header"),fab=$("#fab-top"),fabRing=$("#fab-ring");
+function onScroll(){
+ const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ const pct=h>0?Math.min(1,Math.max(0,y/h)):0;
+ bar.style.setProperty("--p",pct);
+ document.documentElement.style.setProperty("--sy",y.toFixed(1));
+ hd.classList.toggle("sm",y>40);
+ if(fab&&fabRing){
+   fab.classList.toggle("show",y>260);
+   fabRing.style.strokeDashoffset=(131.95*(1-pct)).toFixed(2);
+ }
+ if(!rm){
+   const w=app.querySelector(".hero .win");
+   if(w){w.style.setProperty("--py",Math.max(-55,y*-.11));w.style.setProperty("--rot",-Math.min(y/70,5));}
+ }
+ const pa=$("#path");
+ if(pa){
+   const r=pa.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.68-r.top)/r.height));
+   $("#fill").style.height=p*100+"%";
+   pa.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",s.getBoundingClientRect().top<innerHeight*.68));
+ }
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",onScroll);
+if(fab)fab.onclick=()=>scrollTo({top:0,behavior:rm?"auto":"smooth"});
+
+/* ===== THEME TOGGLE (Defaults to Deep Midnight Neon Aurora) ===== */
+const themeBtn=$("#theme-toggle");
+function applyTheme(t){
+ const next=(t==="light")?"light":"dark";
+ document.documentElement.setAttribute("data-theme",next);
+ localStorage.setItem("py_hub_theme",next);
+ if(themeBtn)themeBtn.textContent=next==="dark"?"☀️":"🌙";
+}
+applyTheme(localStorage.getItem("py_hub_theme")||"dark");
+if(themeBtn)themeBtn.onclick=()=>{
+ const curTheme=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";
+ applyTheme(curTheme==="dark"?"light":"dark");
+};
+
+/* ===== BUTTON RIPPLE, MAGNETIC PULL & SURFACE SPOTLIGHT ===== */
+const BTN_SEL=".big,.sm-btn,.tabs button,.chip,nav button,.item,.opt,.copy-btn,.step-pill,.fab-top,.icon-btn";
+document.addEventListener("pointerdown",e=>{
+ if(rm)return;
+ const btn=e.target.closest(BTN_SEL);
+ if(btn&&!btn.disabled){
+   const r=btn.getBoundingClientRect();
+   const d=Math.max(r.width,r.height);
+   const rip=document.createElement("span");
+   rip.className="ripple";
+   rip.style.width=rip.style.height=d+"px";
+   rip.style.left=(e.clientX-r.left-d/2)+"px";
+   rip.style.top=(e.clientY-r.top-d/2)+"px";
+   btn.appendChild(rip);
+   rip.addEventListener("animationend",()=>rip.remove(),{once:true});
+ }
+});
+
+/* ===== AESTHETIC FLOWING SILK RIBBONS & BOKEH BACKGROUND ENGINE ===== */
+(function initAestheticBg(){
+ const cv=$("#bg-canvas");if(!cv)return;
+ const ctx=cv.getContext("2d");
+ let w=0,h=0,dpr=1;
+ const motes=Array.from({length:34},(_,i)=>({
+   x:Math.random(),y:Math.random(),
+   r:1.2+Math.random()*3.2,
+   vx:(Math.random()-.5)*0.00018,
+   vy:-0.00012-Math.random()*0.00025,
+   phase:Math.random()*Math.PI*2,
+   col:i%4
+ }));
+ function resizeBg(){
+   dpr=Math.min(window.devicePixelRatio||1,2);
+   w=window.innerWidth;h=window.innerHeight;
+   cv.width=Math.floor(w*dpr);cv.height=Math.floor(h*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ resizeBg();
+ addEventListener("resize",resizeBg);
+
+ const ribbonsDark=[
+   {y:.26,amp:54,freq:1.6,spd:.00055,col:"rgba(167,139,250,",alpha:.26,strands:5},
+   {y:.44,amp:68,freq:1.2,spd:-.00042,col:"rgba(56,189,248,",alpha:.22,strands:5},
+   {y:.62,amp:48,freq:1.9,spd:.00048,col:"rgba(251,113,133,",alpha:.18,strands:4},
+   {y:.78,amp:58,freq:1.4,spd:-.00038,col:"rgba(252,211,77,",alpha:.14,strands:4}
+ ];
+ const ribbonsLight=[
+   {y:.26,amp:54,freq:1.6,spd:.00055,col:"rgba(99,102,241,",alpha:.16,strands:5},
+   {y:.44,amp:68,freq:1.2,spd:-.00042,col:"rgba(14,165,233,",alpha:.14,strands:5},
+   {y:.62,amp:48,freq:1.9,spd:.00048,col:"rgba(244,63,94,",alpha:.12,strands:4},
+   {y:.78,amp:58,freq:1.4,spd:-.00038,col:"rgba(245,158,11,",alpha:.11,strands:4}
+ ];
+ const moteColsDark=["167,139,250","56,189,248","251,113,133","252,211,77"];
+ const moteColsLight=["99,102,241","14,165,233","244,63,94","245,158,11"];
+
+ let pmx=.5,pmy=.5;
+ addEventListener("pointermove",e=>{pmx=e.clientX/Math.max(1,w);pmy=e.clientY/Math.max(1,h);},{passive:true});
+
+ function drawBg(t){
+   const isLight=document.documentElement.getAttribute("data-theme")==="light";
+   ctx.clearRect(0,0,w,h);
+   ctx.globalCompositeOperation=isLight?"source-over":"lighter";
+
+   const scrollShift=(window.scrollY||0)*0.0004;
+   const ribbons=isLight?ribbonsLight:ribbonsDark;
+   const step=Math.max(24,Math.floor(w/36));
+
+   for(let r=0;r<ribbons.length;r++){
+     const rb=ribbons[r];
+     const baseY=h*rb.y+(pmy-.5)*28;
+     for(let s=0;s<rb.strands;s++){
+       const offset=(s-(rb.strands-1)/2)*11;
+       const phase=t*rb.spd+s*0.42+r*1.3+scrollShift*(r%2?1.2:-1.2);
+       ctx.beginPath();
+       for(let x=0;x<=w+step;x+=step){
+         const nx=x/w;
+         const wave=Math.sin(nx*Math.PI*rb.freq+phase)*rb.amp
+                   +Math.cos(nx*Math.PI*2.7-phase*0.8)*(rb.amp*0.38)
+                   +Math.sin((nx-pmx)*4)*12;
+         const y=baseY+offset+wave;
+         if(x===0)ctx.moveTo(x,y);
+         else ctx.lineTo(x,y);
+       }
+       const fade=1-Math.abs(s-(rb.strands-1)/2)/(rb.strands*0.7);
+       ctx.strokeStyle=rb.col+(rb.alpha*fade).toFixed(3)+")";
+       ctx.lineWidth=s===Math.floor(rb.strands/2)?1.8:1.1;
+       ctx.stroke();
+     }
+   }
+
+   const mCols=isLight?moteColsLight:moteColsDark;
+   for(const m of motes){
+     if(!rm){
+       m.x=(m.x+m.vx+1)%1;
+       m.y=(m.y+m.vy+1)%1;
+     }
+     const pulse=0.35+0.65*(0.5+0.5*Math.sin(t*0.0018+m.phase));
+     const px=m.x*w+(pmx-.5)*18;
+     const py=((m.y*h-(window.scrollY||0)*0.12)%h+h)%h;
+     const grad=ctx.createRadialGradient(px,py,0,px,py,m.r*4.5);
+     const c=mCols[m.col];
+     grad.addColorStop(0,`rgba(${c},${(0.45*pulse).toFixed(3)})`);
+     grad.addColorStop(1,`rgba(${c},0)`);
+     ctx.fillStyle=grad;
+     ctx.beginPath();
+     ctx.arc(px,py,m.r*4.5,0,Math.PI*2);
+     ctx.fill();
+   }
+   ctx.globalCompositeOperation="source-over";
+   if(!rm)requestAnimationFrame(drawBg);
+ }
+ if(rm)drawBg(1200);
+ else requestAnimationFrame(drawBg);
+})();
+
+/* ===== DEFAULT NORMAL POINTER + TOGGLEABLE COMET TRAIL MOUSE FX ===== */
+const curDot=$("#cur-dot"),curRing=$("#cur-ring"),curToggle=$("#cursor-toggle"),fxCv=$("#fx-canvas");
+const finePointer=matchMedia("(hover: hover) and (pointer: fine)").matches;
+let cursorOn=finePointer&&!rm&&localStorage.getItem("py_hub_cursor")==="on";
+let mx=-100,my=-100,rx=-100,ry=-100,curVisible=false,rafId=null,activeMag=null,activeWin=null;
+const trail=[];
+let fxCtx=fxCv?fxCv.getContext("2d"):null,fxW=0,fxH=0,fxAngle=0;
+
+function resizeFx(){
+ if(!fxCv||!fxCtx)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ fxW=window.innerWidth;fxH=window.innerHeight;
+ fxCv.width=Math.floor(fxW*dpr);fxCv.height=Math.floor(fxH*dpr);
+ fxCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+resizeFx();
+addEventListener("resize",resizeFx);
+
+function syncCursorMode(){
+ document.documentElement.classList.toggle("custom-cursor",cursorOn);
+ if(curToggle){
+   curToggle.classList.toggle("on",cursorOn);
+   curToggle.title=cursorOn?"Mouse animation ON (click to restore default pointer)":"Default pointer active (click to enable Mouse FX)";
+ }
+ if(!cursorOn){
+   curVisible=false;trail.length=0;
+   if(curDot)curDot.style.opacity=0;
+   if(curRing)curRing.style.opacity=0;
+   if(fxCtx)fxCtx.clearRect(0,0,fxW,fxH);
+   if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+ }
+}
+if(curToggle){
+ if(!finePointer||rm)curToggle.style.display="none";
+ curToggle.onclick=()=>{
+   cursorOn=!cursorOn;
+   localStorage.setItem("py_hub_cursor",cursorOn?"on":"off");
+   syncCursorMode();
+ };
+}
+syncCursorMode();
+
+function burstSparks(x,y,count=7){
+ if(rm||!finePointer)return;
+ for(let i=0;i<count;i++){
+   const sp=document.createElement("span");
+   sp.className="spark";
+   const ang=(Math.PI*2*i)/count+(Math.random()-.5)*.5;
+   const dist=20+Math.random()*26;
+   sp.style.left=(x-3)+"px";sp.style.top=(y-3)+"px";
+   sp.style.background=COL[i%COL.length];
+   sp.style.setProperty("--tx",(Math.cos(ang)*dist).toFixed(1)+"px");
+   sp.style.setProperty("--ty",(Math.sin(ang)*dist).toFixed(1)+"px");
+   document.body.appendChild(sp);
+   sp.addEventListener("animationend",()=>sp.remove(),{once:true});
+ }
+}
+
+function tickCursor(){
+ if(!cursorOn||!curVisible){rafId=null;return;}
+ rx+=(mx-rx)*0.2;
+ ry+=(my-ry)*0.2;
+ fxAngle=(fxAngle+1.4)%360;
+ curRing.style.transform=`translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0) rotate(${curRing.classList.contains("is-hover")?0:45}deg)`;
+
+ // Draw tapered comet ribbon trail
+ if(fxCtx){
+   fxCtx.clearRect(0,0,fxW,fxH);
+   const now=performance.now();
+   while(trail.length&&now-trail[0].t>320)trail.shift();
+   if(trail.length>1){
+     for(let i=1;i<trail.length;i++){
+       const p0=trail[i-1],p1=trail[i];
+       const age=1-(now-p1.t)/320;
+       const ratio=i/trail.length;
+       fxCtx.beginPath();
+       fxCtx.moveTo(p0.x,p0.y);
+       fxCtx.lineTo(p1.x,p1.y);
+       fxCtx.lineCap="round";
+       fxCtx.lineWidth=Math.max(0.6,ratio*5.5*age);
+       fxCtx.strokeStyle=`hsla(${(200+ratio*130).toFixed(0)},92%,68%,${(ratio*age*0.72).toFixed(3)})`;
+       fxCtx.stroke();
+     }
+   }
+ }
+
+ const moving=Math.abs(mx-rx)>0.25||Math.abs(my-ry)>0.25||trail.length>0;
+ if(moving){
+   rafId=requestAnimationFrame(tickCursor);
+ }else{
+   curRing.style.transform=`translate3d(${mx}px,${my}px,0) rotate(${curRing.classList.contains("is-hover")?0:45}deg)`;
+   rafId=null;
+ }
+}
+
+if(finePointer&&!rm){
+ document.addEventListener("pointermove",e=>{
+   mx=e.clientX;my=e.clientY;
+
+   // Surface spotlight on cards & button sheen
+   const card=e.target.closest(".box,.item,.dash-card");
+   if(card){
+     const r=card.getBoundingClientRect();
+     card.style.setProperty("--mx",(e.clientX-r.left)+"px");
+     card.style.setProperty("--my",(e.clientY-r.top)+"px");
+   }
+   const btn=e.target.closest(".big,.sm-btn");
+   if(btn){
+     const r=btn.getBoundingClientRect();
+     btn.style.setProperty("--bx",(e.clientX-r.left)+"px");
+     btn.style.setProperty("--by",(e.clientY-r.top)+"px");
+   }
+
+   // Magnetic pull on .mag buttons
+   const mag=e.target.closest(".mag");
+   if(activeMag&&activeMag!==mag){activeMag.style.transform="";activeMag=null;}
+   if(mag&&!mag.disabled){
+     const r=mag.getBoundingClientRect();
+     const dx=(e.clientX-(r.left+r.width/2))*0.16;
+     const dy=(e.clientY-(r.top+r.height/2))*0.2;
+     mag.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+     activeMag=mag;
+   }
+
+   // Gentle 3D tilt on Hero code card
+   const hw=e.target.closest("#hero-win");
+   if(activeWin&&activeWin!==hw){activeWin.style.setProperty("--rx","0deg");activeWin.style.setProperty("--ry","0deg");activeWin=null;}
+   if(hw){
+     const r=hw.getBoundingClientRect();
+     const px=((e.clientX-r.left)/r.width-.5)*2;
+     const py=((e.clientY-r.top)/r.height-.5)*2;
+     hw.style.setProperty("--ry",(px*5).toFixed(2)+"deg");
+     hw.style.setProperty("--rx",(-py*4).toFixed(2)+"deg");
+     activeWin=hw;
+   }
+
+   if(!cursorOn)return;
+   if(!curVisible){rx=mx;ry=my;curVisible=true;}
+   trail.push({x:mx,y:my,t:performance.now()});
+   if(trail.length>24)trail.shift();
+
+   curDot.style.opacity=1;curRing.style.opacity=1;
+   curDot.style.transform=`translate3d(${mx}px,${my}px,0) rotate(45deg)`;
+
+   const isInput=!!e.target.closest("input,textarea");
+   const isCode=!!e.target.closest("pre,code");
+   const isInteractive=!!e.target.closest("button,a,[role='button'],.flip");
+   curRing.classList.toggle("is-input",isInput);
+   curRing.classList.toggle("is-code",!isInput&&!isInteractive&&isCode);
+   curRing.classList.toggle("is-hover",!isInput&&isInteractive);
+
+   if(!rafId)rafId=requestAnimationFrame(tickCursor);
+ },{passive:true});
+
+ document.addEventListener("pointerdown",e=>{
+   if(!cursorOn)return;
+   curRing.classList.add("is-down");
+   if(e.target.closest("button,.item,.flip,.logo"))burstSparks(e.clientX,e.clientY,8);
+ });
+ document.addEventListener("pointerup",()=>{if(cursorOn)curRing.classList.remove("is-down");});
+ document.addEventListener("mouseleave",()=>{
+   curVisible=false;trail.length=0;
+   if(curDot)curDot.style.opacity=0;
+   if(curRing)curRing.style.opacity=0;
+   if(fxCtx)fxCtx.clearRect(0,0,fxW,fxH);
+   if(activeMag){activeMag.style.transform="";activeMag=null;}
+   if(activeWin){activeWin.style.setProperty("--rx","0deg");activeWin.style.setProperty("--ry","0deg");activeWin=null;}
+ });
+}
+
+/* ===== SPLIT-FLAP DEPARTURE BOARD ===== */
 const FC=` ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&=;:'"%,./?°`;
 const ACC=[["#dc2626","#b91c1c","#fff"],["#f97316","#ea580c","#fff"],["#facc15","#eab308","#171717"],["#16a34a","#15803d","#fff"],["#2563eb","#1d4ed8","#fff"],["#7c3aed","#6d28d9","#fff"],["#fff","#f5f5f5","#171717"]];
-const MSG=[["WELCOME TO","MY PYTHON PROGRAMS"],["LEARN ONE PROGRAM","AT A TIME"],["INPUT","PROCESS","OUTPUT"],["LEARN, QUIZ & TEST","YOUR PYTHON SKILLS"],["Q1 TO Q38","SOLVED STEP BY STEP"]];
+const MSG=[["WELCOME TO","MY PYTHON PROGRAMS"],["LEARN ONE PROGRAM","AT A TIME"],["INPUT","PROCESS","OUTPUT"],["UNIT IV: LIST, TUPLE","SET, DICT & COMP"],["Q1 TO Q44","SOLVED STEP BY STEP"]];
 let cells=[],bt=null,bi=0;
-function initBoard(){clearInterval(bt);cells.forEach(k=>k.t.forEach(clearTimeout));cells=[];const el=$("#flip");if(!el)return;
- for(let r=0;r<6;r++)for(let c=0;c<22;c++){const d=document.createElement("div");d.className="fc";d.innerHTML='<div class="h t"><i></i></div><div class="h b"><i></i></div><div class="h t f"><i></i></div><div class="h b g"><i></i></div>';el.appendChild(d);cells.push({d,r,c,cur:" ",acc:null,t:[]})}
- bi=0;show(MSG[0]);bt=setInterval(()=>show(MSG[bi=(bi+1)%MSG.length]),6000)}
+function initBoard(){
+ clearInterval(bt);cells.forEach(k=>k.t.forEach(clearTimeout));cells=[];
+ const el=$("#flip");if(!el)return;
+ for(let r=0;r<6;r++)for(let c=0;c<22;c++){
+   const d=document.createElement("div");d.className="fc";
+   d.innerHTML='<div class="h t"><i></i></div><div class="h b"><i></i></div><div class="h t f"><i></i></div><div class="h b g"><i></i></div>';
+   el.appendChild(d);cells.push({d,r,c,cur:" ",acc:null,t:[]});
+ }
+ bi=0;show(MSG[0]);
+ const nextMsg=()=>show(MSG[bi=(bi+1)%MSG.length]);
+ bt=setInterval(nextMsg,6000);
+ el.onclick=()=>{clearInterval(bt);nextMsg();bt=setInterval(nextMsg,6000);};
+}
 function show(L){const g=Array(132).fill(" "),s=Math.floor((6-L.length)/2);L.forEach((ln,i)=>{const o=Math.floor((22-ln.length)/2);[...ln].forEach((ch,j)=>g[(s+i)*22+o+j]=ch)});cells.forEach((k,n)=>flipTo(k,g[n]))}
 function flipTo(k,t){k.t.forEach(clearTimeout);k.t=[];t=FC.includes(t.toUpperCase())?t.toUpperCase():" ";if(t===k.cur)return;if(rm){put(k,t,null,0);return}
  const n=t===" "?8+(Math.random()*8|0):25+(Math.random()*15|0);
@@ -1653,6 +3129,7 @@ function put(k,ch,a,anim){const d=k.d,q=d.querySelectorAll("i"),pa=k.acc,[ts,bs,
  if(!anim)return;d.classList.add("on");tf.getAnimations().forEach(x=>x.cancel());bf.getAnimations().forEach(x=>x.cancel());
  tf.animate([{transform:"rotateX(0)"},{transform:"rotateX(-100deg)"}],{duration:350,easing:"cubic-bezier(.55,.055,.675,.19)",fill:"forwards"});
  bf.animate([{transform:"rotateX(90deg)"},{transform:"rotateX(0)"}],{duration:300,delay:175,easing:"cubic-bezier(.33,1.55,.64,1)",fill:"both"})}
+
 new MutationObserver(()=>{reveal();onScroll();initBoard()}).observe(app,{childList:true});
 render();
 </script>

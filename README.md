@@ -36,7 +36,3 @@ No frameworks, build tools, or installations are required:
 1. Clone or download this repository:
    ```bash
    git clone [https://github.com/](https://github.com/)<your-github-username>/<your-repo-name>.git
-
-
-   checking 0.1
-   
